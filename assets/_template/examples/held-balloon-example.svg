@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HELD: the hand is painted on top afterwards -->
+<path d="M156,208 Q172,170 174,142" stroke="#666" stroke-width="1.5" fill="none"/><ellipse cx="176" cy="118" rx="20" ry="24" fill="#2F7BE8"/><path d="M172,141 L180,141 L176,135 Z" fill="#2F7BE8"/><ellipse cx="169" cy="110" rx="5" ry="8" fill="#fff" opacity=".45"/>
+</svg>

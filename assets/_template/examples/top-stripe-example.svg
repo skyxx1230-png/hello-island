@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- TOP with a pattern: ids are allowed, the app makes them unique -->
+<defs><clipPath id="body"><path d="M64,158 Q100,149 136,158 L139,220 Q100,226 61,220 Z"/></clipPath></defs>
+<g fill="#FFFFFF" stroke="#B1B6BB" stroke-width="2"><rect x="48" y="156" width="19" height="24" rx="8" transform="rotate(14 57 162)"/><rect x="133" y="156" width="19" height="24" rx="8" transform="rotate(-14 143 162)"/></g>
+<path d="M64,158 Q100,149 136,158 L139,220 Q100,226 61,220 Z" fill="#FFFFFF" stroke="#B1B6BB" stroke-width="2" stroke-linejoin="round"/>
+<g clip-path="url(#body)" fill="#2F7BE8"><rect x="55" y="168" width="90" height="6"/><rect x="55" y="182" width="90" height="6"/><rect x="55" y="196" width="90" height="6"/><rect x="55" y="210" width="90" height="6"/></g>
+<path d="M88,154 Q100,165 112,154" fill="none" stroke="#B1B6BB" stroke-width="2"/>
+</svg>

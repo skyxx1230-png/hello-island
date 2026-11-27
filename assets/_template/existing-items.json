@@ -1,0 +1,324 @@
+[
+ {
+  "id": "t-yellow",
+  "slot": "top",
+  "en": "yellow T-shirt",
+  "zh": "黃色 T 恤",
+  "price": 0
+ },
+ {
+  "id": "t-red",
+  "slot": "top",
+  "en": "red T-shirt",
+  "zh": "紅色 T 恤",
+  "price": 10
+ },
+ {
+  "id": "t-blue",
+  "slot": "top",
+  "en": "blue T-shirt",
+  "zh": "藍色 T 恤",
+  "price": 10
+ },
+ {
+  "id": "t-green",
+  "slot": "top",
+  "en": "green T-shirt",
+  "zh": "綠色 T 恤",
+  "price": 10
+ },
+ {
+  "id": "t-pink",
+  "slot": "top",
+  "en": "pink T-shirt",
+  "zh": "粉紅 T 恤",
+  "price": 10
+ },
+ {
+  "id": "t-stripe",
+  "slot": "top",
+  "en": "striped T-shirt",
+  "zh": "條紋 T 恤",
+  "price": 15
+ },
+ {
+  "id": "sw-purple",
+  "slot": "top",
+  "en": "purple sweater",
+  "zh": "紫色毛衣",
+  "price": 15
+ },
+ {
+  "id": "sw-orange",
+  "slot": "top",
+  "en": "orange sweater",
+  "zh": "橘色毛衣",
+  "price": 15
+ },
+ {
+  "id": "d-pink",
+  "slot": "dress",
+  "en": "pink dress",
+  "zh": "粉紅洋裝",
+  "price": 20
+ },
+ {
+  "id": "d-blue",
+  "slot": "dress",
+  "en": "blue dress",
+  "zh": "藍色洋裝",
+  "price": 20
+ },
+ {
+  "id": "d-yellow",
+  "slot": "dress",
+  "en": "yellow dress",
+  "zh": "黃色洋裝",
+  "price": 20
+ },
+ {
+  "id": "d-princess",
+  "slot": "dress",
+  "en": "princess dress",
+  "zh": "公主禮服",
+  "price": 40
+ },
+ {
+  "id": "b-blue",
+  "slot": "bottom",
+  "en": "blue shorts",
+  "zh": "藍色短褲",
+  "price": 0
+ },
+ {
+  "id": "b-red",
+  "slot": "bottom",
+  "en": "red shorts",
+  "zh": "紅色短褲",
+  "price": 10
+ },
+ {
+  "id": "b-jeans",
+  "slot": "bottom",
+  "en": "jeans",
+  "zh": "牛仔褲",
+  "price": 15
+ },
+ {
+  "id": "b-brown",
+  "slot": "bottom",
+  "en": "brown pants",
+  "zh": "咖啡色長褲",
+  "price": 10
+ },
+ {
+  "id": "b-skirt",
+  "slot": "bottom",
+  "en": "pink skirt",
+  "zh": "粉紅裙子",
+  "price": 15
+ },
+ {
+  "id": "b-skirt2",
+  "slot": "bottom",
+  "en": "purple skirt",
+  "zh": "紫色裙子",
+  "price": 15
+ },
+ {
+  "id": "s-red",
+  "slot": "shoes",
+  "en": "red sneakers",
+  "zh": "紅色球鞋",
+  "price": 0
+ },
+ {
+  "id": "s-blue",
+  "slot": "shoes",
+  "en": "blue sneakers",
+  "zh": "藍色球鞋",
+  "price": 10
+ },
+ {
+  "id": "s-pink",
+  "slot": "shoes",
+  "en": "pink sneakers",
+  "zh": "粉紅球鞋",
+  "price": 10
+ },
+ {
+  "id": "s-boots",
+  "slot": "shoes",
+  "en": "brown boots",
+  "zh": "咖啡色靴子",
+  "price": 15
+ },
+ {
+  "id": "s-rain",
+  "slot": "shoes",
+  "en": "rain boots",
+  "zh": "雨鞋",
+  "price": 15
+ },
+ {
+  "id": "h-cap",
+  "slot": "hat",
+  "en": "red cap",
+  "zh": "紅色棒球帽",
+  "price": 15
+ },
+ {
+  "id": "h-sun",
+  "slot": "hat",
+  "en": "sun hat",
+  "zh": "遮陽帽",
+  "price": 15
+ },
+ {
+  "id": "h-bow",
+  "slot": "hat",
+  "en": "pink bow",
+  "zh": "粉紅蝴蝶結",
+  "price": 10
+ },
+ {
+  "id": "h-bunny",
+  "slot": "hat",
+  "en": "bunny ears",
+  "zh": "兔耳朵",
+  "price": 20
+ },
+ {
+  "id": "h-cat",
+  "slot": "hat",
+  "en": "cat ears",
+  "zh": "貓耳朵",
+  "price": 20
+ },
+ {
+  "id": "h-crown",
+  "slot": "hat",
+  "en": "crown",
+  "zh": "皇冠",
+  "price": 50
+ },
+ {
+  "id": "k-blue",
+  "slot": "back",
+  "en": "blue backpack",
+  "zh": "藍色書包",
+  "price": 20
+ },
+ {
+  "id": "k-pink",
+  "slot": "back",
+  "en": "pink backpack",
+  "zh": "粉紅書包",
+  "price": 20
+ },
+ {
+  "id": "k-cape",
+  "slot": "back",
+  "en": "red cape",
+  "zh": "紅色披風",
+  "price": 30
+ },
+ {
+  "id": "k-wings",
+  "slot": "back",
+  "en": "butterfly wings",
+  "zh": "蝴蝶翅膀",
+  "price": 40
+ },
+ {
+  "id": "f-glasses",
+  "slot": "face",
+  "en": "glasses",
+  "zh": "眼鏡",
+  "price": 15
+ },
+ {
+  "id": "f-sun",
+  "slot": "face",
+  "en": "sunglasses",
+  "zh": "太陽眼鏡",
+  "price": 20
+ },
+ {
+  "id": "o-balloon",
+  "slot": "held",
+  "en": "red balloon",
+  "zh": "紅色氣球",
+  "price": 10
+ },
+ {
+  "id": "o-lolly",
+  "slot": "held",
+  "en": "lollipop",
+  "zh": "棒棒糖",
+  "price": 15
+ },
+ {
+  "id": "o-teddy",
+  "slot": "held",
+  "en": "teddy bear",
+  "zh": "泰迪熊",
+  "price": 25
+ },
+ {
+  "id": "o-wand",
+  "slot": "held",
+  "en": "magic wand",
+  "zh": "魔法棒",
+  "price": 30
+ },
+ {
+  "id": "hr-short",
+  "slot": "hair",
+  "en": "short hair",
+  "zh": "短髮",
+  "price": 15
+ },
+ {
+  "id": "hr-bob",
+  "slot": "hair",
+  "en": "bob",
+  "zh": "鮑伯頭",
+  "price": 15
+ },
+ {
+  "id": "hr-long",
+  "slot": "hair",
+  "en": "long hair",
+  "zh": "長髮",
+  "price": 15
+ },
+ {
+  "id": "hr-ponytail",
+  "slot": "hair",
+  "en": "ponytail",
+  "zh": "馬尾",
+  "price": 15
+ },
+ {
+  "id": "hr-pigtails",
+  "slot": "hair",
+  "en": "pigtails",
+  "zh": "雙馬尾",
+  "price": 15
+ },
+ {
+  "id": "hr-bun",
+  "slot": "hair",
+  "en": "bun",
+  "zh": "包包頭",
+  "price": 15
+ },
+ {
+  "id": "hr-curly",
+  "slot": "hair",
+  "en": "curly hair",
+  "zh": "捲髮",
+  "price": 15
+ }
+]

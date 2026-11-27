@@ -1475,30 +1475,40 @@ function avatarSVG(av, w, vb) {
   const hairIt = g('hair'), hair = hairIt ? hairIt.c : av.hair;
   const dress = g('dress'), top = dress ? null : (g('top') || ITEM['t-yellow']), bottom = dress ? null : g('bottom');
   const shoes = g('shoes'), hat = g('hat'), back = g('back'), face = g('face'), held = g('held');
+  // items drawn from asset files carry their own SVG markup (it.svg, plus it.svgFront for straps / front hair);
+  // ids inside them get a per-render prefix so several avatars on one page never clash
+  const uid = s => { if (!/\sid="/.test(s)) return s; const p = 'u' + (++AVU) + '-';
+    return s.replace(/(\sid=")([^"]+)"/g, `$1${p}$2"`).replace(/url\(#([^)]+)\)/g, `url(#${p}$1)`).replace(/href="#([^"]+)"/g, `href="#${p}$1"`); };
+  const own = s => `<g>${uid(s)}</g>`, ownHair = s => `<g color="${H}">${uid(s)}</g>`;   // hair files paint with currentColor
   const o = [];
   // things behind the body
-  if (back) {
+  if (back && back.svg) o.push(own(back.svg));
+  else if (back) {
     const c = back.c, d = shade(c, -0.2);
     if (back.k === 'pack') o.push(`<rect x="52" y="156" width="96" height="66" rx="16" fill="${c}" stroke="${d}" stroke-width="2"/>`);
     if (back.k === 'cape') o.push(`<path d="M66,154 L134,154 L158,258 Q100,270 42,258 Z" fill="${c}" stroke="${d}" stroke-width="2"/>`);
     if (back.k === 'wings') o.push(`<g fill="${c}" fill-opacity=".92" stroke="${d}" stroke-width="2"><ellipse cx="54" cy="170" rx="30" ry="40" transform="rotate(-28 54 170)"/><ellipse cx="146" cy="170" rx="30" ry="40" transform="rotate(28 146 170)"/><ellipse cx="60" cy="220" rx="19" ry="24" transform="rotate(22 60 220)"/><ellipse cx="140" cy="220" rx="19" ry="24" transform="rotate(-22 140 220)"/></g><circle cx="46" cy="160" r="6" fill="#fff" opacity=".7"/><circle cx="154" cy="160" r="6" fill="#fff" opacity=".7"/>`);
   }
-  o.push(hairBack(hair, H));
+  o.push(hairIt && hairIt.svg ? ownHair(hairIt.svg) : hairBack(hair, H));
   // legs, bottoms, shoes
   o.push(`<rect x="80" y="212" width="16" height="58" rx="7" fill="${S}"/><rect x="104" y="212" width="16" height="58" rx="7" fill="${S}"/>`);
-  if (bottom) {
+  if (bottom && bottom.svg) o.push(own(bottom.svg));
+  else if (bottom) {
     const c = bottom.c, d = shade(c, -0.18);
     const p = { shorts: 'M62,210 L138,210 L140,240 L103,240 L100,226 L97,240 L60,240 Z', pants: 'M62,210 L138,210 L135,266 L103,266 L100,230 L97,266 L65,266 Z', skirt: 'M64,208 L136,208 L150,246 Q100,256 50,246 Z' }[bottom.k];
     o.push(`<path d="${p}" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>`);
   }
-  if (shoes) {
+  if (shoes && shoes.svg) o.push(own(shoes.svg));
+  else if (shoes) {
     const c = shoes.c, d = shade(c, -0.25);
     if (shoes.k === 'boot') o.push(`<g fill="${c}" stroke="${d}" stroke-width="2"><rect x="77" y="242" width="21" height="30" rx="5"/><ellipse cx="86" cy="272" rx="14" ry="8"/><rect x="102" y="242" width="21" height="30" rx="5"/><ellipse cx="114" cy="272" rx="14" ry="8"/></g>`);
     else o.push(`<g fill="${c}" stroke="${d}" stroke-width="2"><ellipse cx="86" cy="271" rx="14" ry="8"/><ellipse cx="114" cy="271" rx="14" ry="8"/></g><rect x="72" y="274" width="28" height="5" rx="2.5" fill="#fff"/><rect x="100" y="274" width="28" height="5" rx="2.5" fill="#fff"/>`);
   } else o.push(`<ellipse cx="86" cy="271" rx="11" ry="6" fill="${S}"/><ellipse cx="114" cy="271" rx="11" ry="6" fill="${S}"/>`);
   // arms, neck, sleeves, torso
   o.push(`<g fill="${S}"><rect x="49" y="158" width="17" height="56" rx="8.5" transform="rotate(14 57 162)"/><rect x="134" y="158" width="17" height="56" rx="8.5" transform="rotate(-14 143 162)"/><rect x="92" y="138" width="16" height="24"/></g>`);
-  if (dress) {
+  if (dress && dress.svg) o.push(own(dress.svg));
+  else if (top && top.svg) o.push(own(top.svg));
+  else if (dress) {
     const c = dress.c, d = shade(c, -0.18);
     o.push(`<circle cx="63" cy="166" r="12" fill="${c}" stroke="${d}" stroke-width="2"/><circle cx="137" cy="166" r="12" fill="${c}" stroke="${d}" stroke-width="2"/>`);
     o.push(`<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><rect x="63" y="192" width="74" height="8" rx="4" fill="${d}"/><path d="M88,154 Q100,164 112,154" fill="none" stroke="${d}" stroke-width="2"/>`);
@@ -1513,10 +1523,12 @@ function avatarSVG(av, w, vb) {
     if (long) o.push(`<rect x="61" y="212" width="78" height="9" rx="4" fill="${shade(c, -0.12)}"/>`);
     o.push(`<path d="M88,154 Q100,165 112,154" fill="none" stroke="${d}" stroke-width="2"/>`);
   }
+  if (back && back.svgFront) o.push(own(back.svgFront));
   if (back && back.k === 'pack') { const d = shade(back.c, -0.22); o.push(`<path d="M76,158 Q71,186 74,212 M124,158 Q129,186 126,212" stroke="${d}" stroke-width="7" fill="none" stroke-linecap="round"/>`); }
   if (back && back.k === 'cape') o.push('<circle cx="100" cy="158" r="6" fill="#FFC42E" stroke="#C99400" stroke-width="2"/>');
   // held item, then hands on top so it looks gripped
-  if (held) {
+  if (held && held.svg) o.push(own(held.svg));
+  else if (held) {
     if (held.k === 'balloon') o.push(`<path d="M156,208 Q172,170 174,142" stroke="#666" stroke-width="1.5" fill="none"/><ellipse cx="176" cy="118" rx="20" ry="24" fill="${held.c}"/><path d="M172,141 L180,141 L176,135 Z" fill="${held.c}"/><ellipse cx="169" cy="110" rx="5" ry="8" fill="#fff" opacity=".45"/>`);
     else if (held.k === 'wand') o.push(`<path d="M155,214 L176,170" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><path d="M178,148 L182,160 L195,160 L185,168 L189,181 L178,173 L167,181 L171,168 L161,160 L174,160 Z" fill="${held.c}" stroke="#C99400" stroke-width="1.5"/>`);
     else o.push(`<text x="166" y="226" font-size="40" text-anchor="middle">${held.c}</text>`);
@@ -1529,12 +1541,14 @@ function avatarSVG(av, w, vb) {
   o.push(`<g fill="${E}"><ellipse cx="78" cy="112" rx="7" ry="9"/><ellipse cx="122" cy="112" rx="7" ry="9"/></g><g fill="#fff"><circle cx="80.5" cy="108" r="2.7"/><circle cx="124.5" cy="108" r="2.7"/><circle cx="76.5" cy="116" r="1.2"/><circle cx="120.5" cy="116" r="1.2"/></g>`);
   o.push(`<g fill="#FF7A7A" opacity=".35"><ellipse cx="64" cy="128" rx="9" ry="5.5"/><ellipse cx="136" cy="128" rx="9" ry="5.5"/></g><ellipse cx="100" cy="122" rx="2.6" ry="1.8" fill="${sd}"/><path d="M91,131 Q100,140 109,131" stroke="#9C4A3A" stroke-width="3" fill="none" stroke-linecap="round"/>`);
   o.push(`<path d="M70,97 Q78,92 86,97 M114,97 Q122,92 130,97" stroke="${H}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`);
-  o.push(hairFront(hair, H));
-  if (face) {
+  o.push(hairIt && hairIt.svg ? ownHair(hairIt.svgFront || '') : hairFront(hair, H));
+  if (face && face.svg) o.push(own(face.svg));
+  else if (face) {
     if (face.k === 'sunglasses') o.push(`<g stroke="${face.c}" stroke-width="3"><circle cx="78" cy="112" r="13" fill="${face.c}" fill-opacity=".9"/><circle cx="122" cy="112" r="13" fill="${face.c}" fill-opacity=".9"/><path d="M91,110 Q100,104 109,110" fill="none"/></g><circle cx="73" cy="107" r="3" fill="#fff" opacity=".5"/><circle cx="117" cy="107" r="3" fill="#fff" opacity=".5"/>`);
     else o.push(`<g fill="none" stroke="${face.c}" stroke-width="3"><circle cx="78" cy="112" r="13"/><circle cx="122" cy="112" r="13"/><path d="M91,110 Q100,104 109,110"/></g>`);
   }
-  if (hat) {
+  if (hat && hat.svg) o.push(own(hat.svg));
+  else if (hat) {
     const c = hat.c, d = shade(c === '#FFFFFF' ? '#E6DDE6' : c, -0.2);
     switch (hat.k) {
       case 'cap': o.push(`<path d="M46,80 Q48,24 100,22 Q152,24 154,80 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M100,74 Q150,66 180,80 Q152,92 100,84 Z" fill="${d}"/><circle cx="100" cy="24" r="4" fill="${d}"/>`); break;

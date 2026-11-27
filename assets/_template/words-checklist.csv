@@ -1,0 +1,133 @@
+﻿slug,en,zh,priority,used_in,notes
+airplane,airplane,飛機,P1,交通工具,
+angry,angry,生氣,P1,心情,主角小孩：皺眉、嘟嘴、臉紅
+apple,apple,蘋果,P1,食物 / ABC / Count / Where is it,
+baby,baby,小寶寶,P1,家人,家人角色：小寶寶，包尿布
+banana,banana,香蕉,P1,食物 / Count,一根香蕉
+bear,bear,熊,P1,動物 / ABC / Read it,咖啡色真的熊（不要像玩偶，玩偶是 teddy bear）
+bike,bike,腳踏車,P1,交通工具,腳踏車，沒有人騎
+bird,bird,小鳥,P1,動物,藍色小鳥
+boat,boat,船,P1,交通工具 / Read it,小帆船（跟 ship 大輪船要明顯不同）
+bread,bread,麵包,P1,食物,一片吐司
+brother,brother,哥哥 / 弟弟,P1,家人,家人角色：哥哥，約 8 歲男孩（長得跟主角小孩不一樣）
+bus,bus,公車,P1,交通工具 / Read it,黃色公車，側面，車身不能有字
+cake,cake,蛋糕,P1,食物,一塊草莓奶油蛋糕
+car,car,汽車,P1,交通工具 / Count / Read it,紅色小汽車，側面
+carrot,carrot,紅蘿蔔,P1,食物,
+cat,cat,貓咪,P1,動物 / ABC / Count / Where is it / Read it,橘色小貓，全身坐姿
+chicken,chicken,雞,P1,動物,白色雞、紅雞冠（跟 hen 不同張）
+clap,clap,拍手,P1,動作,主角小孩：拍手＋動作線
+cloudy,cloudy,多雲,P1,天氣,兩朵灰白雲
+coat,coat,外套,P1,衣服 / Read it,一件冬天外套
+cold,cold,好冷,P1,天氣,主角小孩發抖、戴圍巾，旁邊雪花
+cook,cook,煮飯,P1,動作,主角小孩：拿鍋子和鍋鏟煮飯
+cookie,cookie,餅乾,P1,食物 / Count,一片巧克力豆餅乾
+corn,corn,玉米,P1,食物,
+cow,cow,牛,P1,動物,黑白花乳牛，全身
+dad,dad,爸爸,P1,家人,家人角色：爸爸，半身
+dance,dance,跳舞,P1,動作,主角小孩：跳舞＋音符
+dog,dog,狗狗,P1,動物 / ABC / Count / Where is it,米色或咖啡色小狗，全身
+dress,dress,洋裝,P1,衣服,一件洋裝，平放
+duck,duck,鴨子,P1,動物 / Count / Where is it,黃色小鴨，全身側面
+ear,ear,耳朵,P1,身體 / Read it,一隻耳朵
+egg,egg,蛋,P1,食物 / ABC / Read it,一顆完整白色雞蛋（不要煎蛋）
+elephant,elephant,大象,P1,動物,灰藍色大象，長鼻子要明顯
+eye,eye,眼睛,P1,身體,一隻大眼睛＋睫毛，可愛化
+fire-truck,fire truck,消防車,P1,交通工具,紅色消防車，有梯子
+fish,fish,魚,P1,動物 / ABC / Count / Read it,橘色小魚，側面
+foot,foot,腳,P1,身體,一隻腳掌，腳趾清楚（跟 leg 區分）
+frog,frog,青蛙,P1,動物 / Count,
+glasses,glasses,眼鏡,P1,衣服,一副眼鏡（不是墨鏡）
+gloves,gloves,手套,P1,衣服,一雙手套（五根手指）
+grandma,grandma,奶奶 / 外婆,P1,家人,家人角色：奶奶，灰白頭髮
+grandpa,grandpa,爺爺 / 外公,P1,家人,家人角色：爺爺，灰白頭髮
+grapes,grapes,葡萄,P1,食物 / ABC,一串紫葡萄
+hand,hand,手,P1,身體,張開的手掌
+happy,happy,開心,P1,心情,主角小孩：大笑
+hat,hat,帽子,P1,衣服 / ABC / Read it,有一圈帽沿的遮陽帽（跟 cap 棒球帽不同）
+helicopter,helicopter,直升機,P1,交通工具,
+horse,horse,馬,P1,動物 / Read it,咖啡色馬，全身側面
+hot,hot,好熱,P1,天氣,主角小孩滿頭大汗、拿扇子，旁邊大太陽
+ice-cream,ice cream,冰淇淋,P1,食物 / ABC,甜筒冰淇淋
+leg,leg,腿,P1,身體 / Read it,一整條腿，大腿到腳
+lion,lion,獅子,P1,動物 / ABC,有大鬃毛的公獅
+milk,milk,牛奶,P1,食物,一杯牛奶（不要紙盒，避免盒上有字）
+mom,mom,媽媽,P1,家人,家人角色：媽媽，半身
+monkey,monkey,猴子,P1,動物 / ABC,
+mouth,mouth,嘴巴,P1,身體,微笑的嘴唇
+nose,nose,鼻子,P1,身體 / ABC,一個鼻子，可愛化
+orange,orange,柳橙,P1,食物 / ABC,整顆柳橙＋一片葉（是水果，不是顏色）
+pants,pants,褲子,P1,衣服,一件長褲，平放
+pig,pig,豬,P1,動物 / ABC / Read it,
+police-car,police car,警車,P1,交通工具,白藍警車，車頂警示燈；車身不能寫 POLICE
+rabbit,rabbit,兔子,P1,動物 / ABC / Where is it,白色兔子，長耳朵
+rainbow,rainbow,彩虹,P1,天氣,彩虹，兩端各一朵雲
+rainy,rainy,下雨,P1,天氣,雲＋雨滴
+read,read,看書,P1,動作,主角小孩：坐著看書
+ride-a-bike,ride a bike,騎腳踏車,P1,動作,主角小孩：騎腳踏車
+rocket,rocket,火箭,P1,交通工具,
+run,run,跑步,P1,動作,主角小孩：跑步＋速度線
+sad,sad,難過,P1,心情,主角小孩：流眼淚
+scared,scared,害怕,P1,心情,主角小孩：發抖、張嘴、抱著自己
+scarf,scarf,圍巾,P1,衣服,一條圍巾
+shirt,shirt,上衣,P1,衣服,T 恤，平放
+shoes,shoes,鞋子,P1,衣服,一雙球鞋
+sick,sick,生病,P1,心情,主角小孩：發燒，含溫度計、額頭冰袋
+silly,silly,調皮,P1,心情,主角小孩：吐舌頭做鬼臉
+sing,sing,唱歌,P1,動作,主角小孩：拿麥克風唱歌＋音符
+sister,sister,姊姊 / 妹妹,P1,家人,家人角色：姊姊，約 8 歲女孩（長得跟主角小孩不一樣）
+sleep,sleep,睡覺,P1,動作,主角小孩：蓋被子睡覺，閉眼，旁邊月亮星星
+sleepy,sleepy,想睡,P1,心情,主角小孩：打哈欠、半閉眼（不要畫 Zzz 字母）
+snowy,snowy,下雪,P1,天氣,雲＋雪花
+socks,socks,襪子,P1,衣服,一雙襪子
+stormy,stormy,暴風雨,P1,天氣,深灰雲＋閃電＋雨
+strawberry,strawberry,草莓,P1,食物 / Count,
+sunny,sunny,晴天,P1,天氣,笑臉太陽＋一小朵白雲
+surprised,surprised,驚訝,P1,心情,主角小孩：圓眼睛、O 形嘴
+swim,swim,游泳,P1,動作,主角小孩：在水裡游泳，水花
+taxi,taxi,計程車,P1,交通工具,黃色計程車；車頂不能寫 TAXI
+tiger,tiger,老虎,P1,動物 / ABC,橘色黑條紋
+tooth,tooth,牙齒,P1,身體,一顆白色牙齒，可加小笑臉
+train,train,火車,P1,交通工具,火車頭＋一節車廂
+truck,truck,卡車,P1,交通工具,卡車，側面
+watermelon,watermelon,西瓜,P1,食物 / ABC,一片三角形西瓜
+windy,windy,颳風,P1,天氣,風的漩渦線＋被吹起的葉子
+write,write,寫字,P1,動作,主角小孩：拿鉛筆寫字，紙上只畫波浪線不能有字
+ball,ball,球,P2,Where is it,彩色海灘球
+balloon,balloon,氣球,P2,Count,紅色氣球（會很小、重複出現）
+bat,bat,蝙蝠,P2,Read it,可愛的蝙蝠（動物，不是球棒）
+bed,bed,床,P2,Read it,一張床（沒有人）
+bee,bee,蜜蜂,P2,Read it,蜜蜂
+box,box,箱子,P2,ABC / Read it,一個咖啡色紙箱
+bug,bug,小蟲,P2,Read it,綠色毛毛蟲
+can,can,罐頭,P2,Read it,罐頭，標籤上不能有字
+cap,cap,棒球帽,P2,Read it,棒球帽
+cup,cup,杯子,P2,Read it,馬克杯
+dish,dish,盤子,P2,Read it,一個空盤子
+flower,flower,花,P2,Count,粉紅五瓣花（會很小、重複出現）
+fox,fox,狐狸,P2,Read it,橘色狐狸
+goat,goat,山羊,P2,Read it,有小鬍子和小角的山羊
+hen,hen,母雞,P2,Read it,咖啡色母雞，坐在窩上
+house,house,房子,P2,Read it,紅屋頂小房子
+juice,juice,果汁,P2,ABC,果汁盒＋吸管，盒子上不能有字
+key,key,鑰匙,P2,Read it,一把鑰匙
+king,king,國王,P2,Read it,戴皇冠的國王，半身
+kite,kite,風箏,P2,ABC / Read it,菱形風箏＋飄帶尾巴
+ladybug,ladybug,瓢蟲,P2,Count,紅底黑點瓢蟲（會很小、重複出現）
+mouse,mouse,小老鼠,P2,Read it,灰色小老鼠，大圓耳朵
+ox,ox,公牛,P2,Read it,有角的咖啡色公牛
+pear,pear,西洋梨,P2,Read it,綠色西洋梨
+pen,pen,原子筆,P2,Read it,原子筆
+pin,pin,圖釘,P2,Read it,紅色圖釘
+queen,queen,女王,P2,ABC,戴皇冠的女王，半身
+rat,rat,大老鼠,P2,Read it,大老鼠：灰褐色、長尾巴，比 mouse 大
+ring,ring,戒指,P2,Read it,鑽石戒指
+ship,ship,大輪船,P2,Read it,大輪船（跟 boat 小帆船要明顯不同）
+star,star,星星,P2,Count,黃色星星（會很小、重複出現，線條要粗、形狀簡單）
+sun,sun,太陽,P2,ABC / Read it,太陽（可以和 sunny 很像，但要另存一張）
+teddy-bear,teddy bear,泰迪熊,P2,Where is it,泰迪熊玩偶，脖子有蝴蝶結（跟 bear 真熊區分）
+tree,tree,樹,P2,Read it,一棵綠色大樹
+umbrella,umbrella,雨傘,P2,ABC,打開的雨傘
+violin,violin,小提琴,P2,ABC,小提琴＋琴弓
+yo-yo,yo-yo,溜溜球,P2,ABC,溜溜球＋線
+zebra,zebra,斑馬,P2,ABC,斑馬，全身

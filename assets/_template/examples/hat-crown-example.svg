@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAT -->
+<path d="M62,54 L68,18 L86,38 L100,10 L114,38 L132,18 L138,54 Z" fill="#FFC42E" stroke="#CC9D25" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="100" cy="42" r="5" fill="#E8382F"/><circle cx="80" cy="46" r="3.5" fill="#2F7BE8"/><circle cx="120" cy="46" r="3.5" fill="#3DB350"/>
+</svg>

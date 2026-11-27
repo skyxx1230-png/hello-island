@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- DRESS: puff sleeves + dress body -->
+<circle cx="63" cy="166" r="12" fill="#FF7EB6" stroke="#D16795" stroke-width="2"/><circle cx="137" cy="166" r="12" fill="#FF7EB6" stroke="#D16795" stroke-width="2"/>
+<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="#FF7EB6" stroke="#D16795" stroke-width="2" stroke-linejoin="round"/>
+<rect x="63" y="192" width="74" height="8" rx="4" fill="#D16795"/>
+<path d="M88,154 Q100,164 112,154" fill="none" stroke="#D16795" stroke-width="2"/>
+</svg>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello Island 素材預覽</title>
+<style>
+  :root{--ink:#22354A;--soft:#5A6E84;--paper:#FFFDF6;--edge:#E3D7B8;--sky:#DDF4FF;--bad:#E8382F;--ok:#2E8B3E}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 system-ui,"Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--sky)}
+  header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #cfe3ef;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0 12px 0 0}
+  button,select,label.chk{font:inherit;border:1px solid #b9cfdd;background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer}
+  button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #sum{margin-left:auto;color:var(--soft)}
+  main{padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  main.words{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 0 #cfe3ef}
+  .card.err{outline:3px solid var(--bad)}
+  .card h3{margin:0 0 2px;font-size:16px}
+  .meta{color:var(--soft);font-size:13px}
+  .avs{display:grid;grid-template-columns:repeat(3,1fr) 1fr;gap:6px;align-items:end;margin:8px 0}
+  .avs svg{width:100%;height:auto;display:block;background:var(--paper);border-radius:10px}
+  .avs .crop svg{border:2px dashed var(--edge)}
+  .avs small{display:block;text-align:center;color:var(--soft);font-size:11px}
+  ul.warn{margin:6px 0 0;padding-left:18px;color:var(--bad);font-size:13px}
+  .okline{color:var(--ok);font-size:13px;margin-top:4px}
+  .sizes{display:flex;gap:10px;align-items:end;margin:8px 0}
+  .tile{background:var(--paper);border-radius:18px;box-shadow:0 4px 0 var(--edge);display:grid;place-items:center}
+  .tile img{width:82%;height:82%;object-fit:contain}
+  .missing{color:var(--bad);font-weight:700}
+  .hint{padding:24px;background:#fff;border-radius:14px;grid-column:1/-1}
+  code{background:#eef4f8;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏝️ 素材預覽</h1>
+  <button id="tClothes" aria-pressed="true">👗 衣服 clothes</button>
+  <button id="tWords" aria-pressed="false">🖼️ 單字圖 words</button>
+  <select id="src" title="衣服來源">
+    <option value="../assets/clothes/">assets/clothes/（新做的）</option>
+    <option value="../assets/_template/examples/">_template/examples/（格式範例）</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="onlyBad"> 只看有問題的</label>
+  <span id="sum"></span>
+</header>
+<main id="out"><div class="hint">載入中…<br>如果一直停在這裡：請在 hello-island 資料夾執行 <code>python -m http.server 8000</code>，再打開 <code>http://localhost:8000/tools/preview.html</code>（不能直接雙擊開檔）。</div></main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let AV = null, VIEW = 'clothes';
+
+// the real avatar painter, taken from the game itself so the preview matches the app exactly
+async function loadPainter() {
+  const src = await (await fetch('../index.html', { cache: 'no-store' })).text();
+  const a = src.indexOf('/* ================= AVATAR: data'), b = src.indexOf('/* ================= COINS & WARDROBE');
+  if (a < 0 || b < 0) throw new Error('index.html 裡找不到 avatar 程式碼');
+  return new Function('store', 'an', src.slice(a, b) + '\nreturn {avatarSVG, ITEMS, ITEM, SLOTS, AV_VB};')
+    ({ get: (k, d) => d }, w => /^[aeiou]/i.test(w) ? 'an' : 'a');
+}
+
+/* ---------------- clothes ---------------- */
+const SLOT_IDS = ['top', 'dress', 'bottom', 'shoes', 'hat', 'back', 'face', 'held', 'hair'];
+const BAD_TAGS = /<\s*(script|style|image|text|foreignObject|iframe|a|use|filter|mask|animate\w*|set)\b/i;
+const VARIANTS = [
+  [{ skin: 'light', hairColor: 'black', hair: 'bob', eyes: 'dark brown' }, { top: 't-yellow', bottom: 'b-blue', shoes: 's-red' }, '預設'],
+  [{ skin: 'dark', hairColor: 'brown', hair: 'long', eyes: 'brown' }, { top: 't-pink', bottom: 'b-skirt', shoes: 's-pink' }, '長髮'],
+  [{ skin: 'tan', hairColor: 'blonde', hair: 'curly', eyes: 'blue' }, { top: 'sw-purple', bottom: 'b-jeans', shoes: 's-boots' }, '捲髮']
+];
+function wearWith(base, it) {
+  const w = { ...base };
+  if (it.slot === 'dress') { w.dress = it.id; w.top = null; w.bottom = null; }
+  else if (it.slot === 'top' || it.slot === 'bottom') { w[it.slot] = it.id; w.dress = null; }
+  else w[it.slot] = it.id;
+  return w;
+}
+async function readSvg(base, file, warn) {
+  if (!file) return '';
+  const r = await fetch(base + file, { cache: 'no-store' });
+  if (!r.ok) { warn.push(`找不到檔案 ${file}`); return ''; }
+  const t = await r.text();
+  if (t.length > 8192) warn.push(`${file} 太大（${t.length} bytes，上限 8192）`);
+  const vb = (t.match(/<svg\b[^>]*\bviewBox="([^"]+)"/) || [])[1];
+  if (vb !== AV.AV_VB) warn.push(`${file} 的 viewBox 是 "${vb}"，必須是 "${AV.AV_VB}"`);
+  if (BAD_TAGS.test(t)) warn.push(`${file} 用了不允許的標籤：${t.match(BAD_TAGS)[1]}`);
+  if (/\son\w+\s*=|javascript:|https?:\/\//i.test(t.replace(/xmlns(:\w+)?="[^"]*"/g, ''))) warn.push(`${file} 有事件屬性或外部連結`);
+  if (/<(linearGradient|radialGradient)\b/.test(t)) warn.push(`${file} 用了漸層（風格要平塗）`);
+  return t.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+}
+async function showClothes() {
+  const base = $('#src').value, out = $('#out');
+  let list;
+  try {
+    const r = await fetch(base + 'clothes.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('沒有 clothes.json');
+    list = (await r.json()).items;
+    if (!Array.isArray(list)) throw new Error('clothes.json 要長這樣：{"items":[ … ]}');
+  } catch (e) { out.className = ''; out.innerHTML = `<div class="hint">${esc(base)}clothes.json 讀不到：${esc(e.message)}</div>`; $('#sum').textContent = ''; return; }
+  const existing = new Set(AV.ITEMS.map(i => i.id)), seen = new Set();
+  const cards = [];
+  for (const meta of list) {
+    const warn = [];
+    if (!/^(top|dress|bottom|shoes|hat|back|face|held|hair)-[a-z0-9]+(-[a-z0-9]+)*$/.test(meta.id || '')) warn.push(`id "${meta.id}" 格式不對：要用 slot 開頭，例如 top-raincoat-yellow`);
+    if (existing.has(meta.id)) warn.push('id 跟遊戲裡現有的衣服重複');
+    if (seen.has(meta.id)) warn.push('id 在 clothes.json 裡重複'); seen.add(meta.id);
+    if (!SLOT_IDS.includes(meta.slot)) warn.push(`slot "${meta.slot}" 不存在`);
+    else if (!String(meta.id).startsWith(meta.slot + '-')) warn.push('id 開頭要跟 slot 一樣');
+    if (!meta.en || meta.en !== meta.en.trim() || /[A-Z]/.test(meta.en.replace(/T-shirt/g, ''))) warn.push('en 要小寫英文（T-shirt 例外）');
+    if (!meta.zh) warn.push('缺 zh 中文名稱');
+    if (!Number.isInteger(meta.price) || meta.price < 5 || meta.price > 80) warn.push('price 要是 5–80 的整數');
+    if (meta.file !== meta.id + '.svg') warn.push(`file 應該叫 ${meta.id}.svg`);
+    if (meta.front && meta.front !== meta.id + '.front.svg') warn.push(`front 應該叫 ${meta.id}.front.svg`);
+    if (meta.front && !['back', 'hair'].includes(meta.slot)) warn.push('只有 back 和 hair 可以有 front 檔');
+    if (meta.slot === 'hair' && !meta.front) warn.push('髮型一定要有前髮 .front.svg');
+    const svg = await readSvg(base, meta.file, warn), svgFront = await readSvg(base, meta.front, warn);
+    if (meta.slot === 'hair' && !/currentColor/.test(svg + svgFront)) warn.push('髮型要用 fill="currentColor"，才能換髮色');
+    const it = { ...meta, svg: svg || ' ', svgFront, c: meta.id };
+    AV.ITEM[it.id] = it;
+    const slot = AV.SLOTS.find(s => s.id === meta.slot);
+    const avs = VARIANTS.map(([a, w, name]) => `<div>${AV.avatarSVG(a, wearWith(w, it))}<small>${name}</small></div>`).join('');
+    const crop = slot ? `<div class="crop">${AV.avatarSVG(VARIANTS[0][0], wearWith(VARIANTS[0][1], it), slot.vb)}<small>商店縮圖</small></div>` : '';
+    cards.push({ bad: warn.length > 0, html: `<div class="card${warn.length ? ' err' : ''}"><h3>${esc(meta.en)} <span class="meta">${esc(meta.zh || '')}</span></h3>
+      <div class="meta">${esc(meta.id)} · ${esc(meta.slot)} · ${esc(meta.price)} coins${meta.plural ? ' · plural' : ''}${meta.mass ? ' · mass' : ''}</div>
+      <div class="avs">${avs}${crop}</div>
+      ${warn.length ? `<ul class="warn">${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : '<div class="okline">✓ 格式檢查通過，請用眼睛確認有沒有對齊</div>'}</div>` });
+  }
+  render(cards, `${list.length} 件衣服，${cards.filter(c => c.bad).length} 件有問題`);
+}
+
+/* ---------------- words ---------------- */
+function parseCSV(t) {
+  const rows = []; let row = [], cell = '', q = false;
+  t = t.replace(/^﻿/, '');
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+}
+function loadImg(src) { return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+async function checkImg(slug) {
+  for (const ext of ['webp', 'png']) {
+    const src = `../assets/words/${slug}.${ext}`, im = await loadImg(src + '?t=' + Date.now());
+    if (!im) continue;
+    const warn = [];
+    if (ext !== 'webp') warn.push('還不是 .webp');
+    if (im.naturalWidth !== 512 || im.naturalHeight !== 512) warn.push(`尺寸 ${im.naturalWidth}×${im.naturalHeight}，要 512×512`);
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 64;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0, 64, 64);
+      const px = g.getImageData(0, 0, 64, 64).data, A = (x, y) => px[(y * 64 + x) * 4 + 3];
+      if ([A(0, 0), A(63, 0), A(0, 63), A(63, 63), A(32, 0), A(0, 32)].some(a => a > 8)) warn.push('背景不是透明的');
+      let minX = 64, minY = 64, maxX = -1, maxY = -1;
+      for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (A(x, y) > 40) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+      const big = Math.max(maxX - minX, maxY - minY) / 64;
+      if (maxX >= 0 && (big < 0.7 || big > 0.95)) warn.push(`主體佔畫面 ${Math.round(big * 100)}%，建議 80–90%`);
+    } catch (e) { /* opened from file:// – skip pixel checks */ }
+    return { src, warn };
+  }
+  return null;
+}
+async function showWords() {
+  let rows;
+  try { rows = parseCSV(await (await fetch('../assets/_template/words-checklist.csv', { cache: 'no-store' })).text()); }
+  catch (e) { $('#out').innerHTML = `<div class="hint">讀不到 words-checklist.csv：${esc(e.message)}</div>`; return; }
+  const cards = await Promise.all(rows.map(async r => {
+    const f = await checkImg(r.slug);
+    const tiles = f ? [150, 90, 40].map(s => `<div class="tile" style="width:${s}px;height:${s}px;border-radius:${s / 7}px"><img src="${esc(f.src)}" alt=""></div>`).join('') : '<span class="missing">還沒有圖</span>';
+    const warn = f ? f.warn : [];
+    return { bad: !f || warn.length > 0, html: `<div class="card${f && warn.length ? ' err' : ''}"><h3>${esc(r.en)} <span class="meta">${esc(r.zh)} · ${esc(r.priority)}</span></h3>
+      <div class="meta">${esc(r.slug)}.webp · ${esc(r.used_in)}</div><div class="sizes">${tiles}</div>
+      ${r.notes ? `<div class="meta">📝 ${esc(r.notes)}</div>` : ''}
+      ${warn.length ? `<ul class="warn">${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}</div>` };
+  }));
+  const done = cards.filter(c => !c.html.includes('還沒有圖')).length;
+  render(cards, `完成 ${done} / ${rows.length} 張`, 'words');
+}
+
+function render(cards, summary, cls = '') {
+  const only = $('#onlyBad').checked;
+  $('#out').className = cls;
+  $('#out').innerHTML = cards.filter(c => !only || c.bad).map(c => c.html).join('') || '<div class="hint">沒有東西可以顯示。</div>';
+  $('#sum').textContent = summary;
+}
+function go(v) {
+  VIEW = v;
+  $('#tClothes').setAttribute('aria-pressed', String(v === 'clothes'));
+  $('#tWords').setAttribute('aria-pressed', String(v === 'words'));
+  $('#src').hidden = v !== 'clothes';
+  (v === 'clothes' ? showClothes() : showWords()).catch(e => { $('#out').innerHTML = `<div class="hint">出錯了：${esc(e.message)}</div>`; });
+}
+$('#tClothes').onclick = () => go('clothes');
+$('#tWords').onclick = () => go('words');
+$('#src').onchange = () => go('clothes');
+$('#onlyBad').onchange = () => go(VIEW);
+const qs = new URLSearchParams(location.search);
+if (qs.get('src') === 'examples') $('#src').selectedIndex = 1;
+loadPainter().then(p => { AV = p; go(qs.get('view') === 'words' ? 'words' : 'clothes'); })
+  .catch(e => { $('#out').innerHTML = `<div class="hint">${esc(e.message)}<br>請在 hello-island 資料夾執行 <code>python -m http.server 8000</code>，再打開 <code>http://localhost:8000/tools/preview.html</code>。</div>`; });
+</script>
+</body>
+</html>

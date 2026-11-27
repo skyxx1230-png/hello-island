@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAIR front part: over the face, keep eyebrows visible -->
+<path fill="currentColor" d="M42,106 Q40,42 100,40 Q160,42 158,106 Q150,82 136,72 Q120,88 98,82 Q76,90 60,78 Q48,88 42,106 Z"/>
+<path fill="currentColor" d="M42,100 Q38,132 48,152 L60,152 Q52,126 56,96 Z"/><path fill="currentColor" d="M158,100 Q162,132 152,152 L140,152 Q148,126 144,96 Z"/>
+<path d="M64,60 Q80,48 98,47" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>

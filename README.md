@@ -18,3 +18,10 @@
 - `index.html` 是主程式（也發佈在 claude.ai）。
 - 改完後執行 `python build.py`，會產生 `docs/index.html`（GitHub Pages 用）和 `英文小島.html`（離線用）。
 - 用照片自動產生 Q 版小人的功能只有在 claude.ai 上能用；GitHub Pages 版可以手動調整外型。
+
+## 素材（圖片、衣服）
+
+- 交給 Antigravity 等 AI 代理做素材：照 `素材交辦手冊.md`。
+- `assets/_template/` 是參考資料，由 `node tools/make_templates.mjs` 從 `index.html` 產生（改了單字或衣服後重跑一次）。
+- `python tools/check_assets.py` 檢查交件；`python -m http.server 8000` 後開 `http://localhost:8000/tools/preview.html` 預覽。
+- `python tools/finalize_words.py` 把 `assets-src/words/` 的原圖去背、置中、轉成 `assets/words/*.webp`（需要 Pillow）。

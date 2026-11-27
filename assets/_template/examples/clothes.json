@@ -1,0 +1,97 @@
+{
+  "items": [
+    {
+      "id": "top-tee-yellow-example",
+      "slot": "top",
+      "en": "yellow T-shirt",
+      "zh": "黃色 T 恤（範例）",
+      "price": 10,
+      "plural": false,
+      "file": "top-tee-yellow-example.svg"
+    },
+    {
+      "id": "top-stripe-example",
+      "slot": "top",
+      "en": "striped T-shirt",
+      "zh": "條紋 T 恤（範例，用 clipPath）",
+      "price": 15,
+      "plural": false,
+      "file": "top-stripe-example.svg"
+    },
+    {
+      "id": "dress-pink-example",
+      "slot": "dress",
+      "en": "pink dress",
+      "zh": "粉紅洋裝（範例）",
+      "price": 20,
+      "plural": false,
+      "file": "dress-pink-example.svg"
+    },
+    {
+      "id": "bottom-skirt-example",
+      "slot": "bottom",
+      "en": "purple skirt",
+      "zh": "紫色裙子（範例）",
+      "price": 15,
+      "plural": false,
+      "file": "bottom-skirt-example.svg"
+    },
+    {
+      "id": "shoes-sneakers-example",
+      "slot": "shoes",
+      "en": "green sneakers",
+      "zh": "綠色球鞋（範例）",
+      "price": 10,
+      "plural": true,
+      "file": "shoes-sneakers-example.svg"
+    },
+    {
+      "id": "hat-crown-example",
+      "slot": "hat",
+      "en": "crown",
+      "zh": "皇冠（範例）",
+      "price": 50,
+      "plural": false,
+      "file": "hat-crown-example.svg"
+    },
+    {
+      "id": "back-backpack-example",
+      "slot": "back",
+      "en": "green backpack",
+      "zh": "綠色書包（範例，有 .front.svg 揹帶）",
+      "price": 20,
+      "plural": false,
+      "file": "back-backpack-example.svg",
+      "front": "back-backpack-example.front.svg"
+    },
+    {
+      "id": "face-glasses-example",
+      "slot": "face",
+      "en": "red glasses",
+      "zh": "紅色眼鏡（範例）",
+      "price": 15,
+      "plural": true,
+      "file": "face-glasses-example.svg"
+    },
+    {
+      "id": "held-balloon-example",
+      "slot": "held",
+      "en": "blue balloon",
+      "zh": "藍色氣球（範例）",
+      "price": 10,
+      "plural": false,
+      "file": "held-balloon-example.svg"
+    },
+    {
+      "id": "hair-bob-example",
+      "slot": "hair",
+      "en": "bob",
+      "zh": "鮑伯頭（範例，後髮＋前髮）",
+      "price": 15,
+      "plural": false,
+      "mass": false,
+      "file": "hair-bob-example.svg",
+      "front": "hair-bob-example.front.svg"
+    }
+  ]
+}

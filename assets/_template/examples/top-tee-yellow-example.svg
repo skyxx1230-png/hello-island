@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- TOP: two sleeves + torso + neckline -->
+<g fill="#FFD21F" stroke="#D1AC19" stroke-width="2"><rect x="48" y="156" width="19" height="24" rx="8" transform="rotate(14 57 162)"/><rect x="133" y="156" width="19" height="24" rx="8" transform="rotate(-14 143 162)"/></g>
+<path d="M64,158 Q100,149 136,158 L139,220 Q100,226 61,220 Z" fill="#FFD21F" stroke="#D1AC19" stroke-width="2" stroke-linejoin="round"/>
+<path d="M88,154 Q100,165 112,154" fill="none" stroke="#D1AC19" stroke-width="2"/>
+</svg>
