@@ -1,0 +1,1874 @@
+<title>Hello Island 英文小島</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* Layout: one-screen toy app. A sunny sky over a teal sea; every screen is a stack of chunky,
+   pressable "toy" buttons sized in vmin so a 4-year-old's finger always lands. Single bright theme by choice. */
+:root{
+  --sky:#DDF4FF; --sky2:#C3EBFB; --sea:#22A9BA; --sea-deep:#147F8F; --foam:#E9FBFD;
+  --sand:#FFE6A8; --sun:#FFB21E; --coral:#FF6A58; --leaf:#46B862; --grape:#8A68D8; --berry:#E8559A;
+  --ink:#22354A; --ink-soft:#5A6E84; --paper:#FFFDF6; --edge:#E3D7B8; --shade:rgba(34,53,74,.16);
+  --f-display:"Fredoka","Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-body:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  color-scheme: light;
+}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--f-body);overflow:hidden;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+
+/* ---------- scenery ---------- */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 78%)}
+.scene .sun{position:absolute;top:-6vmin;right:-4vmin;width:30vmin;height:30vmin;border-radius:50%;
+  background:radial-gradient(circle,#FFE07A 0 55%,#FFD04A 56% 62%,transparent 63%);opacity:.9}
+.scene .cloud{position:absolute;width:24vmin;height:8vmin;border-radius:8vmin;background:#fff;opacity:.85}
+.scene .cloud::before,.scene .cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.scene .cloud::before{width:10vmin;height:10vmin;left:4vmin;top:-5vmin}
+.scene .cloud::after{width:8vmin;height:8vmin;left:12vmin;top:-3.5vmin}
+.scene .c1{top:9vh;left:6vw;animation:drift 60s linear infinite alternate}
+.scene .c2{top:22vh;left:58vw;transform:scale(.7);animation:drift 80s linear infinite alternate-reverse}
+.scene .sea{position:absolute;left:0;right:0;bottom:0;height:13vh;background:var(--sea)}
+.scene .sea::before{content:"";position:absolute;left:0;right:0;top:-3vmin;height:6vmin;
+  background:radial-gradient(circle at 3vmin 3vmin,var(--sea) 2.9vmin,transparent 3vmin) 0 0/6vmin 6vmin repeat-x}
+.scene .sea::after{content:"";position:absolute;left:0;right:0;top:3vh;height:1.2vmin;border-radius:1vmin;
+  background:repeating-linear-gradient(90deg,var(--foam) 0 6vmin,transparent 6vmin 14vmin);opacity:.5}
+@keyframes drift{to{translate:14vw 0}}
+
+/* ---------- app shell ---------- */
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 14px}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:2vmin}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.bar .grow{flex:1;min-width:0}
+.bar h2{margin:0;font:600 clamp(22px,4.6vmin,40px)/1.1 var(--f-display);text-wrap:balance}
+.bar h2 small{display:block;font:500 clamp(13px,2.2vmin,18px)/1.3 var(--f-body);color:var(--ink-soft)}
+
+.toy{appearance:none;border:0;cursor:pointer;background:var(--paper);border-radius:28px;
+  box-shadow:0 6px 0 var(--edge),0 10px 18px var(--shade);transition:transform .1s,box-shadow .1s}
+.toy:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge),0 3px 8px var(--shade)}
+.toy:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
+.round{width:clamp(56px,10vmin,76px);height:clamp(56px,10vmin,76px);border-radius:50%;flex:none;
+  display:grid;place-items:center;font-size:clamp(26px,5vmin,38px);line-height:1}
+.round.speak{background:var(--sun);--edge:#D98F00}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:clamp(14px,2.6vmin,22px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);
+  box-shadow:inset 0 0 0 3px rgba(34,53,74,.15)}
+.dots i.on{background:var(--sun);box-shadow:inset 0 0 0 3px #D98F00;animation:pop .35s}
+
+/* ---------- home ---------- */
+.hello{display:flex;align-items:center;gap:2vmin}
+.hello .mascot{font-size:clamp(44px,10vmin,84px);line-height:1;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 80%}
+.hello h1{margin:0;font:700 clamp(30px,7vmin,64px)/1 var(--f-display);color:var(--ink);letter-spacing:.5px}
+.hello h1 span{color:var(--coral)}
+.hello p{margin:.3em 0 0;font-size:clamp(13px,2.3vmin,18px);color:var(--ink-soft)}
+.starcount{margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+  background:var(--paper);font:600 clamp(18px,3.4vmin,28px) var(--f-display);box-shadow:0 4px 0 var(--edge)}
+.gear{width:52px;height:52px;border-radius:50%;border:0;background:transparent;cursor:pointer;position:relative;
+  font-size:26px;display:grid;place-items:center;opacity:.75;flex:none}
+.gear::before{content:"";position:absolute;inset:2px;border-radius:50%;
+  background:conic-gradient(var(--grape) calc(var(--p,0)*1turn),transparent 0);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.gear:focus-visible{outline:3px solid var(--grape)}
+.hint-hold{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:70px;background:var(--ink);color:#fff;
+  font-size:14px;padding:6px 10px;border-radius:10px;z-index:5}
+
+.grid{flex:1;min-height:0;display:grid;gap:clamp(12px,2.6vmin,26px);grid-template-columns:repeat(3,1fr);
+  grid-auto-rows:1fr;padding-block:1vmin 3vh}
+@media (orientation:portrait){.grid{grid-template-columns:repeat(2,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vmin;min-height:0;padding:10px;
+  background:var(--tile,var(--paper));--edge:var(--tile-edge,#E3D7B8);overflow:hidden}
+.tile .em{font-size:clamp(40px,11vmin,108px);line-height:1.05;filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
+.tile b{font:600 clamp(19px,4.2vmin,38px)/1.1 var(--f-display);color:var(--ink)}
+.tile small{font-size:clamp(13px,2.3vmin,19px);color:var(--ink-soft)}
+.t-words{--tile:#FFF1C9;--tile-edge:#EDCB73}
+.t-find{--tile:#D8F5DF;--tile-edge:#8FD3A0}
+.t-pop{--tile:#DCEBFF;--tile-edge:#94BCF0}
+.t-memo{--tile:#FFE0DA;--tile-edge:#F3A597}
+.t-count{--tile:#EDE3FF;--tile-edge:#BBA4EE}
+.t-stick{--tile:#FFE3F0;--tile-edge:#F2A2C7}
+.t-abc{--tile:#E2F6F8;--tile-edge:#8ED3DC}
+.t-read{--tile:#FFF6DE;--tile-edge:#E9D08E}
+.t-odd{--tile:#E8F5D0;--tile-edge:#AFD47A}
+
+/* ---------- category picker ---------- */
+.cats{flex:1;min-height:0;display:grid;gap:clamp(12px,2.4vmin,22px);grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;padding-block:1vmin 3vh}
+@media (orientation:portrait){.cats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- art (sized by font-size: everything is in em) ---------- */
+.art{display:inline-grid;place-items:center;line-height:1;font-size:var(--art,14vmin)}
+.art .emo{font-size:1em;line-height:1.1}
+.art .blob{width:1em;height:1em;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:var(--c);
+  box-shadow:inset -.08em -.1em 0 rgba(0,0,0,.14),inset .08em .08em 0 rgba(255,255,255,.35)}
+.art .blob.white{box-shadow:inset 0 0 0 .04em #C9D3DC,inset -.08em -.1em 0 rgba(0,0,0,.08)}
+.art svg{width:1.05em;height:1.05em;overflow:visible}
+.art .num{display:flex;flex-direction:column;align-items:center;gap:.08em}
+.art .num b{font:700 .78em/1 var(--f-display);color:var(--ink)}
+.art .num .pips{display:grid;grid-template-columns:repeat(5,.14em);gap:.04em}
+.art .num .pips i{width:.14em;height:.14em;border-radius:50%;background:var(--coral)}
+.art .letter{display:flex;flex-direction:column;align-items:center;gap:.06em}
+.art .letter b{font:700 .74em/1 var(--f-display);color:var(--grape);letter-spacing:.02em}
+.art .letter .emo{font-size:.42em}
+
+/* ---------- flashcards ---------- */
+.flash{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:2.4vmin}
+.card-big{flex:1;max-width:min(78vmin,720px);height:100%;max-height:min(70vh,640px);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2vmin;padding:3vmin;--art:min(34vmin,280px)}
+.word{font:600 clamp(34px,8vmin,84px)/1 var(--f-display);color:var(--ink);letter-spacing:.5px;text-align:center}
+.zh{font-size:clamp(14px,2.6vmin,22px);color:var(--ink-soft)}
+.arrow{width:clamp(60px,11vmin,92px);height:clamp(60px,11vmin,92px);border-radius:50%;font-size:clamp(28px,5.5vmin,44px);
+  display:grid;place-items:center;flex:none;background:var(--leaf);--edge:#2F8A47;color:#fff}
+
+/* ---------- find / count ---------- */
+.prompt{display:flex;flex-direction:column;align-items:center;gap:.4vmin;text-align:center;min-height:clamp(54px,11vmin,96px);justify-content:center}
+.prompt .en{font:600 clamp(24px,5.4vmin,52px)/1.1 var(--f-display);text-wrap:balance}
+.choices{flex:1;min-height:0;display:grid;gap:clamp(12px,3vmin,30px);grid-template-columns:repeat(var(--n,3),minmax(0,1fr));
+  align-content:center;justify-items:center;padding-block:1vmin 3vh}
+@media (orientation:portrait){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.n2{grid-template-columns:1fr}}
+.choice{width:100%;max-width:min(40vmin,300px);aspect-ratio:1;display:grid;place-items:center;--art:min(22vmin,170px)}
+.choice.right{background:#DFF7E4;--edge:#7BCB8E}
+.choice.dim{opacity:.35}
+.choice .numtxt{font:700 min(20vmin,150px)/1 var(--f-display);color:var(--ink)}
+.count-tray{flex:1.3;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.6vmin 2.4vmin;
+  padding:2vmin;background:rgba(255,253,246,.7);border-radius:32px;font-size:var(--cs,11vmin)}
+.count-tray span{line-height:1.1;transition:transform .2s}
+.count-tray span.lit{transform:scale(1.3);filter:drop-shadow(0 0 .15em #FFD24A)}
+.count-row{flex:1;min-height:0;display:grid;gap:clamp(12px,3vmin,30px);grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:center}
+.count-row .choice{max-width:min(26vmin,210px)}
+
+/* ---------- pop ---------- */
+.pond{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:32px;background:rgba(255,255,255,.35);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.6)}
+.bubble{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 12%,transparent 13%),
+             radial-gradient(circle at 50% 50%,var(--c) 0 62%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+  box-shadow:0 .4vmin 1.2vmin var(--shade),inset 0 0 0 3px rgba(255,255,255,.35);will-change:transform}
+.bubble{border-radius:50% 50% 47% 53%/56% 56% 44% 44%;height:calc(var(--s)*1.18)}
+.bubble::before{content:"";position:absolute;left:50%;top:99%;width:12%;height:7%;translate:-50% 0;
+  background:color-mix(in srgb,var(--c) 75%,#000);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bubble::after{content:"";position:absolute;left:50%;top:105%;width:2px;height:45%;background:rgba(34,53,74,.35)}
+.bubble.white{background:radial-gradient(circle at 32% 28%,#fff 0 12%,transparent 13%),radial-gradient(circle,#fff 0 62%,#D5DEE6 100%)}
+.bubble.burst{animation:burst .28s ease-out forwards;pointer-events:none}
+
+/* ---------- memory ---------- */
+.board{flex:1;min-height:0;display:grid;gap:clamp(10px,2.4vmin,24px);grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);padding-block:1vmin 3vh}
+.mcard{position:relative;border-radius:24px;cursor:pointer;perspective:800px;border:0;background:transparent;padding:0;min-height:0}
+.mcard .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.mcard.up .in{transform:rotateY(180deg)}
+.mcard .f,.mcard .b{position:absolute;inset:0;border-radius:24px;display:grid;place-items:center;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;box-shadow:0 5px 0 var(--edge),0 8px 14px var(--shade)}
+.mcard .b{background:var(--grape);--edge:#5D41A8;background-image:radial-gradient(circle,rgba(255,255,255,.25) 0 18%,transparent 19%);background-size:28px 28px}
+.mcard .b::after{content:"?";font:700 clamp(28px,7vmin,64px) var(--f-display);color:rgba(255,255,255,.9)}
+.mcard .f{background:var(--paper);transform:rotateY(180deg);font-size:clamp(34px,var(--mf,12vmin),120px)}
+.mcard.done .f{background:#DFF7E4;--edge:#7BCB8E}
+
+/* ---------- stickers ---------- */
+.book{flex:1;min-height:0;overflow:auto;display:grid;gap:clamp(8px,2vmin,18px);grid-template-columns:repeat(auto-fill,minmax(clamp(64px,13vmin,120px),1fr));
+  align-content:start;padding:2vmin;background:rgba(255,253,246,.8);border-radius:28px}
+.stk{aspect-ratio:1;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;position:relative;
+  font-size:clamp(34px,8vmin,72px);background:#fff;box-shadow:0 4px 0 #EBDDBE}
+.stk.no{background:rgba(34,53,74,.07);box-shadow:none;cursor:default;font:600 clamp(20px,4vmin,34px) var(--f-display);color:rgba(34,53,74,.25)}
+.stk sup{position:absolute;right:2%;top:2%;font:600 14px var(--f-display);background:var(--coral);color:#fff;border-radius:999px;padding:2px 7px}
+.stk-name{text-align:center;font:600 clamp(20px,4vmin,34px) var(--f-display);min-height:1.3em}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(34,53,74,.55);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.panel{background:var(--paper);border-radius:32px;padding:clamp(18px,4vmin,40px);max-width:min(640px,100%);width:100%;
+  text-align:center;box-shadow:0 10px 0 var(--edge),0 20px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:2vmin}
+.panel h3{margin:0;font:600 clamp(26px,6vmin,52px)/1.1 var(--f-display)}
+.panel .big{font-size:clamp(80px,26vmin,220px);line-height:1;animation:spinIn .8s cubic-bezier(.2,1.6,.4,1)}
+.btnrow{display:flex;gap:2vmin;flex-wrap:wrap;justify-content:center}
+.pill{padding:14px 22px;border-radius:999px;display:flex;align-items:center;gap:10px;font:600 clamp(17px,3vmin,24px) var(--f-display)}
+.pill.go{background:var(--leaf);--edge:#2F8A47;color:#fff}
+.start .panel{gap:3vmin}
+.start .mascot{font-size:clamp(70px,20vmin,160px);line-height:1;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 80%}
+.play{width:clamp(110px,26vmin,190px);height:clamp(110px,26vmin,190px);border-radius:50%;background:var(--coral);--edge:#C94233;
+  color:#fff;font-size:clamp(46px,11vmin,84px);display:grid;place-items:center;padding-left:.12em}
+.note{font-size:14px;color:var(--ink-soft);line-height:1.6;max-width:46ch}
+.warn{background:#FFF0D6;color:#7A4B00;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5;text-align:left}
+
+/* parent sheet */
+.sheet{text-align:left;align-items:stretch;max-height:100%;overflow:auto;gap:14px;font-size:16px}
+.sheet h3{font-size:28px}
+.row{display:flex;flex-direction:column;gap:8px}
+.row > span{font-weight:600}
+.row > span em{font-style:normal;font-weight:400;color:var(--ink-soft);font-size:14px;margin-left:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.chip{border:2px solid #D8CFB6;background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet select{font:inherit;padding:9px 12px;border-radius:12px;border:2px solid #D8CFB6;background:#fff;max-width:100%}
+.sheet .tips{background:#EEF8FB;border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.7;color:var(--ink)}
+.sheet .tips ul{margin:4px 0 0;padding-left:20px}
+.danger{color:#B3261E;border-color:#F0B8B3 !important}
+.danger.armed{background:#B3261E !important;color:#fff;border-color:#B3261E !important}
+
+.nozh .zh{display:none}
+
+/* ---------- v2: levels, stage, reading ---------- */
+.lvl{font-size:clamp(13px,2.4vmin,20px);white-space:nowrap;letter-spacing:-2px;flex:none}
+.tile .lvl{margin-top:2px}
+.grid{grid-template-columns:repeat(3,1fr)}
+@media (orientation:portrait){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid .tile .em{font-size:clamp(34px,9vmin,92px)}
+.cats{grid-template-columns:repeat(auto-fill,minmax(clamp(118px,19vmin,190px),1fr));grid-auto-rows:clamp(110px,21vmin,180px);
+  overflow:auto;align-content:start;padding:1vmin 4px 3vh}
+@media (orientation:portrait){.cats{grid-template-columns:repeat(auto-fill,minmax(clamp(118px,19vmin,190px),1fr))}}
+.stage{display:flex;align-items:center;justify-content:center;gap:3vmin;--art:min(20vmin,20vh,170px);
+  background:rgba(255,253,246,.75);border-radius:28px;padding:1.4vmin 4vmin;align-self:center}
+.stage .word{font-size:clamp(30px,7vmin,70px)}
+.stage .word u{text-decoration:none;display:inline-block;min-width:.6em;border-bottom:.08em solid var(--coral);color:transparent}
+.has-stage .choice{max-width:min(24vmin,24vh,190px)}
+.has-stage .choices{padding-block:0 2vh}
+.choice .lettxt{font:700 min(15vmin,15vh,120px)/1 var(--f-display);color:var(--grape)}
+.choice.wordbtn{aspect-ratio:auto;min-height:min(20vmin,20vh,150px);max-width:min(34vmin,280px);padding:2vmin 3vmin}
+.choice.wordbtn span{font:600 clamp(28px,7vmin,66px)/1 var(--f-display);color:var(--ink);letter-spacing:.02em}
+.multi{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;max-width:2.3em;font-size:calc(var(--art) * .5);line-height:1.08}
+.count-tray .plus{font:700 1em/1 var(--f-display);color:var(--coral);padding-inline:.15em}
+.count-tray .grp{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vmin;max-width:45%}
+.bubble .lbl{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--s)*.5)/1 var(--f-display);color:#fff;
+  text-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
+.mcard .f .wtxt{font:600 clamp(18px,4.4vmin,40px)/1 var(--f-display);color:var(--ink)}
+.lvlup{font:600 clamp(18px,3.6vmin,30px) var(--f-display);color:var(--coral)}
+.lvlinfo{font-size:14px;color:var(--ink-soft);line-height:1.7}
+
+/* ---------- v3: prepositions ---------- */
+.t-prep{--tile:#FDE7CF;--tile-edge:#EDB57A}
+.choice.pscene{aspect-ratio:5/4;max-width:min(36vmin,320px);padding:1vmin}
+.choice.pscene svg{width:100%;height:auto;display:block}
+.stage .scene-big svg{width:min(48vmin,40vh,380px);height:auto;display:block}
+.card-big .art svg.prep{width:1.5em;height:auto}
+
+/* ---------- v3: avatar, coins, shop, closet ---------- */
+.me-btn{border:0;background:transparent;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;flex:none;color:inherit}
+.me-btn svg{width:clamp(58px,13vmin,112px);height:auto;display:block;animation:bob 2.6s ease-in-out infinite}
+.me-tag{font:600 clamp(11px,1.9vmin,15px) var(--f-display);background:var(--berry);color:#fff;border-radius:999px;padding:3px 10px;margin-top:-4px;white-space:nowrap}
+.me-btn:focus-visible{outline:4px solid var(--grape);outline-offset:4px;border-radius:16px}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.coins{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;flex:none;
+  font:600 clamp(18px,3.4vmin,28px) var(--f-display);background:#FFF6D6;--edge:#E9C46A}
+.hello .coins{margin-left:auto}
+.coin{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23FFF6B8'/%3E%3Cstop offset='.45' stop-color='%23FFD23F'/%3E%3Cstop offset='1' stop-color='%23F2A300'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='35' r='28' fill='%23B97700'/%3E%3Ccircle cx='32' cy='31' r='28' fill='url(%23g)' stroke='%23D98E00' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='31' r='20' fill='none' stroke='%23E9A200' stroke-width='2.5'/%3E%3Cpath d='M32 17.5l4.1 8.6 9.4 1.1-6.9 6.5 1.8 9.3L32 38.4l-8.4 4.6 1.8-9.3-6.9-6.5 9.4-1.1z' fill='%23F7B500' stroke='%23D08A00' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M14 22a20 20 0 0 1 14-10' stroke='%23fff' stroke-opacity='.75' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.room{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2.4vmin;padding-bottom:2vh}
+@media (orientation:portrait){.room{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}}
+.mirror{background:rgba(255,253,246,.88);border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.2vmin;padding:2vmin;min-height:0;min-width:0}
+.mirror .av{border:0;background:transparent;padding:0;cursor:pointer;display:block;min-height:0}
+.mirror .av svg{height:min(54vh,440px);width:auto;max-width:100%;display:block}
+@media (orientation:portrait){.mirror{flex-direction:row}.mirror .av svg{height:min(28vh,240px)}}
+.minfo{display:flex;flex-direction:column;align-items:center;gap:1vmin;text-align:center;min-width:0}
+.minfo .iname{font:600 clamp(22px,4.4vmin,40px)/1.1 var(--f-display);text-wrap:balance}
+.minfo .tip{font:500 clamp(16px,2.8vmin,22px)/1.3 var(--f-display);color:var(--ink-soft)}
+.buy.poor{background:#E4E0D6;color:#7A7468;--edge:#C9C2B2}
+.shopside{display:flex;flex-direction:column;gap:1.4vmin;min-height:0;min-width:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;flex:none}
+.tab{flex:none;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.85);cursor:pointer;
+  font:600 clamp(14px,2.4vmin,19px) var(--f-display);display:flex;gap:6px;align-items:center;box-shadow:0 3px 0 rgba(34,53,74,.12)}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+.modes{display:flex;gap:10px;flex-wrap:wrap}
+.modes .tab{font-size:clamp(16px,3vmin,24px);padding:10px 18px}
+.items{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,16vmin,150px),1fr));
+  gap:clamp(10px,2vmin,18px);align-content:start;padding:6px 6px 14px}
+.item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:22px;position:relative;min-width:0}
+.item svg{width:100%;height:auto;aspect-ratio:1;background:#EEF6FA;border-radius:16px;display:block}
+.item .none{width:100%;aspect-ratio:1;background:#EEF6FA;border-radius:16px;display:grid;place-items:center;font-size:clamp(30px,7vmin,54px);color:var(--ink-soft)}
+.item b{font:600 clamp(13px,2.2vmin,17px)/1.15 var(--f-display);text-align:center}
+.item .pr{font:600 13px var(--f-display);color:#9A6B00}
+.item.own .pr{color:#2F8A47}
+.item.sel{box-shadow:0 0 0 4px var(--grape),0 6px 0 var(--edge)}
+.item.wearing::after{content:"✓";position:absolute;top:6px;right:8px;background:var(--leaf);color:#fff;border-radius:50%;
+  width:26px;height:26px;display:grid;place-items:center;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;font:600 clamp(18px,3.2vmin,26px) var(--f-display);color:var(--ink-soft);padding:6vmin 2vmin}
+.parent-hint{background:#FFF0D6;color:#7A4B00;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.5}
+
+/* maker */
+.makerside{min-height:0;overflow:auto;background:rgba(255,253,246,.92);border-radius:28px;padding:clamp(14px,2.6vmin,24px);
+  display:flex;flex-direction:column;gap:14px;font-size:16px}
+.makerside .row > span{font-weight:600}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #D8CFB6;cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 4px var(--ink)}
+.sw:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+.makerside input[type=text]{font:inherit;font-size:18px;padding:10px 14px;border-radius:12px;border:2px solid #D8CFB6;background:#fff;max-width:100%}
+.photo-btn{background:var(--grape);--edge:#5D41A8;color:#fff}
+.photo-btn[disabled]{opacity:.5;cursor:default}
+.mkstatus{font-size:15px;line-height:1.6;color:var(--ink)}
+.mknote{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+
+/* ---------- motion ---------- */
+.wiggle{animation:wiggle .45s}
+.bounce{animation:bounce .6s}
+.popin{animation:pop .4s}
+@keyframes wiggle{20%{transform:translateX(-10px) rotate(-4deg)}40%{transform:translateX(10px) rotate(4deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:scale(1.15) translateY(-10px)}60%{transform:scale(.95)}100%{transform:none}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes burst{to{transform:var(--t) scale(1.6);opacity:0}}
+@keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(10deg)}}
+@keyframes spinIn{from{transform:scale(0) rotate(-200deg)}to{transform:none}}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti span{position:absolute;top:-8vmin;font-size:clamp(22px,5vmin,44px);animation:fall var(--d,1.6s) ease-in forwards}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .confetti{display:none}
+}
+</style>
+
+<div class="scene" aria-hidden="true"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="sea"></div></div>
+
+<main id="app">
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <div class="hello">
+      <button class="me-btn" id="meBtn" type="button" aria-label="我的更衣室"><span id="meAv"></span><span class="me-tag">👗 My Room</span></button>
+      <div><h1 id="helloH">Hello<span>!</span></h1><p>英文小島 · 玩遊戲學英文</p></div>
+      <button class="toy coins" id="coinBtn" type="button" aria-label="金幣，去商店"><i class="coin" aria-hidden="true"></i><span class="coinN">0</span></button>
+      <button class="gear" id="gear" aria-label="家長設定（長按兩秒）">⚙️</button>
+    </div>
+    <div class="grid" id="homeGrid"></div>
+  </section>
+
+  <!-- CATEGORY PICKER -->
+  <section class="screen" id="s-cats" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <div class="grow"><h2 id="catsTitle">Pick one!</h2></div>
+    </div>
+    <div class="cats" id="catGrid"></div>
+  </section>
+
+  <!-- WORDS -->
+  <section class="screen" id="s-words" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <div class="grow"><h2 id="wTitle"></h2></div>
+      <div class="dots" id="wDots" aria-hidden="true"></div>
+    </div>
+    <div class="flash">
+      <button class="toy arrow" id="wPrev" aria-label="上一張">◀</button>
+      <button class="toy card-big" id="wCard" aria-label="再聽一次">
+        <div class="art" id="wArt"></div>
+        <div class="word" id="wWord"></div>
+        <div class="zh" id="wZh"></div>
+      </button>
+      <button class="toy arrow" id="wNext" aria-label="下一張">▶</button>
+    </div>
+  </section>
+
+  <!-- FIND IT -->
+  <section class="screen" id="s-find" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <div class="grow prompt"><div class="en" id="fPrompt"></div><div class="zh" id="fZh"></div></div>
+      <div class="lvl" id="fLvl" aria-hidden="true"></div>
+      <div class="dots" id="fDots" aria-hidden="true"></div>
+      <button class="toy round speak" id="fSay" aria-label="再聽一次">🔊</button>
+    </div>
+    <div class="stage" id="fStage" hidden></div>
+    <div class="choices" id="fChoices"></div>
+  </section>
+
+  <!-- POP -->
+  <section class="screen" id="s-pop" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <div class="grow prompt"><div class="en" id="pPrompt"></div><div class="zh" id="pZh"></div></div>
+      <div class="lvl" id="pLvl" aria-hidden="true"></div>
+      <div class="dots" id="pDots" aria-hidden="true"></div>
+      <button class="toy round speak" id="pSay" aria-label="再聽一次">🔊</button>
+    </div>
+    <div class="pond" id="pond"></div>
+  </section>
+
+  <!-- MEMORY -->
+  <section class="screen" id="s-memo" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <div class="grow prompt"><div class="en" id="mPrompt">Find the pairs!</div><div class="zh" id="mZh">翻兩張一樣的牌</div></div>
+      <div class="lvl" id="mLvl" aria-hidden="true"></div>
+      <div class="dots" id="mDots" aria-hidden="true"></div>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- COUNT -->
+  <section class="screen" id="s-count" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <div class="grow prompt"><div class="en" id="cPrompt"></div><div class="zh" id="cZh"></div></div>
+      <div class="lvl" id="cLvl" aria-hidden="true"></div>
+      <div class="dots" id="cDots" aria-hidden="true"></div>
+      <button class="toy round speak" id="cSay" aria-label="再聽一次">🔊</button>
+    </div>
+    <div class="count-tray" id="cTray"></div>
+    <div class="count-row" id="cChoices"></div>
+  </section>
+
+  <!-- SHOP & CLOSET -->
+  <section class="screen" id="s-shop" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <div class="grow modes">
+        <button class="tab" id="modeShop" type="button">🛍️ Shop 商店</button>
+        <button class="tab" id="modeCloset" type="button">👗 Closet 更衣室</button>
+      </div>
+      <div class="coins" aria-label="金幣"><i class="coin" aria-hidden="true"></i><span class="coinN">0</span></div>
+      <button class="toy round" id="toMaker" aria-label="調整 Q 版外型（家長）">✏️</button>
+    </div>
+    <div class="room">
+      <div class="mirror">
+        <button class="av" id="mirrorAv" type="button" aria-label="聽聽我穿什麼"></button>
+        <div class="minfo" id="mirrorInfo"></div>
+      </div>
+      <div class="shopside">
+        <div class="parent-hint" id="shopHint" hidden>家長：點右上角 ✏️，可以用孩子的照片做出專屬的 Q 版小人。</div>
+        <div class="tabs" id="slotTabs" role="toolbar" aria-label="衣服種類"></div>
+        <div class="items" id="items"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVATAR MAKER (parents) -->
+  <section class="screen" id="s-make" hidden>
+    <div class="bar">
+      <button class="toy round" id="mkBack" aria-label="不儲存，返回更衣室">↩️</button>
+      <div class="grow"><h2>Make me!<small>做孩子的 Q 版小人（家長操作）</small></h2></div>
+      <button class="toy pill go" id="mkDone" type="button">完成 Done</button>
+    </div>
+    <div class="room">
+      <div class="mirror"><div class="av" id="mkAv"></div></div>
+      <div class="makerside">
+        <div class="row"><span>📸 用照片自動產生</span>
+          <div class="seg"><button class="toy pill photo-btn" id="mkPhoto" type="button">選擇孩子的照片</button></div>
+          <input type="file" id="mkFile" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="mkstatus" id="mkStatus" aria-live="polite"></div>
+          <div class="mknote" id="mkNote"></div></div>
+        <div class="row"><span>名字 Name<em>遊戲會用英文叫她</em></span><input type="text" id="mkName" maxlength="16" placeholder="例如 Mia" autocomplete="off"></div>
+        <div class="row"><span>膚色 Skin</span><div class="sws" id="mkSkin"></div></div>
+        <div class="row"><span>髮色 Hair color</span><div class="sws" id="mkHairC"></div></div>
+        <div class="row"><span>髮型 Hair</span><div class="seg" id="mkHair"></div></div>
+        <div class="row"><span>眼睛 Eyes</span><div class="sws" id="mkEyes"></div></div>
+        <div class="row"><span>眼鏡 Glasses<em>平常有戴眼鏡就選「有」</em></span><div class="seg" id="mkGlasses"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- START (unlocks sound on tablets) -->
+<div class="overlay start" id="ov-start">
+  <div class="panel">
+    <div class="mascot" aria-hidden="true">🐳</div>
+    <h3>Hello Island</h3>
+    <button class="toy play" id="startBtn" aria-label="開始">▶</button>
+    <p class="note">英文小島：給 3–6 歲小朋友的英文遊戲。<br>請先把音量打開，點 ▶ 開始。</p>
+    <div class="warn" id="noVoice" hidden>這個瀏覽器找不到英文語音，遊戲會沒有聲音。請改用 Chrome、Edge 或 Safari 開啟，或在系統設定中安裝英文語音。</div>
+  </div>
+</div>
+
+<!-- REWARD -->
+<div class="overlay" id="ov-reward" hidden>
+  <div class="panel">
+    <h3 id="rTitle">You did it!</h3>
+    <div class="big" id="rSticker"></div>
+    <div class="word" id="rName" style="font-size:clamp(26px,6vmin,48px)"></div>
+    <div class="zh" id="rZh">得到一張新貼紙！</div>
+    <div class="lvlup" id="rLevel" hidden></div>
+    <div class="btnrow">
+      <button class="toy pill go" id="rAgain">🔁 Again 再玩</button>
+      <button class="toy pill" id="rBook">🛍️ Shop 商店</button>
+      <button class="toy pill" id="rHome">🏠 Home 首頁</button>
+    </div>
+  </div>
+</div>
+
+<!-- PARENT SETTINGS -->
+<div class="overlay" id="ov-parent" hidden>
+  <div class="panel sheet" role="dialog" aria-labelledby="pTitle">
+    <h3 id="pTitle">家長設定</h3>
+    <div class="warn" id="noVoice2" hidden>找不到英文語音。請改用 Chrome、Edge 或 Safari，或到系統設定安裝英文語音（Windows：設定 › 時間與語言 › 語音）。</div>
+    <div class="row"><span>英文聲音</span>
+      <div class="seg"><select id="setVoice" aria-label="英文聲音"></select><button id="testVoice" type="button">試聽</button></div></div>
+    <div class="row"><span>說話速度</span><div class="seg" id="setRate"></div></div>
+    <div class="row"><span>難度<em>「自動」會依她每輪的表現升降級</em></span><div class="seg" id="setLevel"></div>
+      <div class="lvlinfo" id="lvlInfo"></div></div>
+    <div class="row"><span>顯示中文提示<em>給大人看的小字</em></span><div class="seg" id="setZh"></div></div>
+    <div class="row"><span>金幣<em>孩子在生活中表現好，也可以加金幣當獎勵</em></span><div class="seg"><button id="addCoins" type="button">+10 金幣</button><button id="resetStk" class="danger" type="button">清除金幣和衣服</button></div></div>
+    <div class="tips"><b>陪玩小提醒</b>
+      <ul>
+        <li>每次玩 10–15 分鐘就好，留下「還想玩」的感覺。</li>
+        <li>跟著一起大聲說英文，孩子會模仿你。</li>
+        <li>答錯沒關係，遊戲會唸出她點到的東西，這也是在學。</li>
+        <li>「Read it!」是認讀單字：⭐⭐ 起不會唸出答案，要靠她自己看字。</li>
+        <li>生活中指著實物說：「Look! A red car!」效果最好。</li>
+      </ul>
+      進度、金幣、衣服和 Q 版外型只存在這台裝置的瀏覽器裡；照片不會被儲存。</div>
+    <div class="btnrow"><button class="toy pill go" id="pClose" type="button">完成</button></div>
+  </div>
+</div>
+
+<div class="hint-hold" id="holdHint" hidden>家長：請長按 ⚙️ 兩秒</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+const CATS = {
+  animals:{en:'Animals',zh:'動物',icon:'🐶',items:[
+    ['cat','🐱','貓咪'],['dog','🐶','狗狗'],['pig','🐷','豬'],['cow','🐮','牛'],['duck','🦆','鴨子'],['rabbit','🐰','兔子'],
+    ['lion','🦁','獅子'],['monkey','🐵','猴子'],['elephant','🐘','大象'],['fish','🐟','魚'],['bird','🐦','小鳥'],['frog','🐸','青蛙'],
+    ['bear','🐻','熊'],['tiger','🐯','老虎'],['horse','🐴','馬'],['chicken','🐔','雞']]},
+  food:{en:'Food',zh:'水果和食物',icon:'🍎',items:[
+    ['apple','🍎','蘋果'],['banana','🍌','香蕉'],['grapes','🍇','葡萄'],['strawberry','🍓','草莓'],['orange','🍊','柳橙'],
+    ['watermelon','🍉','西瓜'],['egg','🥚','蛋'],['milk','🥛','牛奶'],['cake','🍰','蛋糕'],['ice cream','🍦','冰淇淋'],
+    ['bread','🍞','麵包'],['cookie','🍪','餅乾'],['carrot','🥕','紅蘿蔔'],['corn','🌽','玉米']]},
+  vehicles:{en:'Vehicles',zh:'交通工具',icon:'🚗',items:[
+    ['car','🚗','汽車'],['bus','🚌','公車'],['train','🚆','火車'],['airplane','✈️','飛機'],['boat','⛵','船'],['bike','🚲','腳踏車'],
+    ['truck','🚚','卡車'],['rocket','🚀','火箭'],['helicopter','🚁','直升機'],['fire truck','🚒','消防車'],['police car','🚓','警車'],['taxi','🚕','計程車']]},
+  body:{en:'My Body',zh:'身體',icon:'👋',items:[
+    ['eye','👁️','眼睛'],['ear','👂','耳朵'],['nose','👃','鼻子'],['mouth','👄','嘴巴'],['hand','✋','手'],['foot','🦶','腳'],
+    ['leg','🦵','腿'],['tooth','🦷','牙齒']]},
+  colors:{en:'Colors',zh:'顏色',icon:'🎨',kind:'color',items:[
+    ['red','#E8382F','紅色'],['orange','#FF8A1F','橘色'],['yellow','#FFD21F','黃色'],['green','#3DB350','綠色'],['blue','#2F7BE8','藍色'],
+    ['purple','#8B57D6','紫色'],['pink','#FF7EB6','粉紅色'],['brown','#8B5A2B','咖啡色'],['black','#262626','黑色'],['white','#FFFFFF','白色']]},
+  shapes:{en:'Shapes',zh:'形狀',icon:'🔺',kind:'shape',items:[
+    ['circle','circle','圓形'],['square','square','正方形'],['triangle','triangle','三角形'],['star','star','星形'],
+    ['heart','heart','愛心'],['rectangle','rect','長方形'],['oval','oval','橢圓形'],['diamond','diamond','菱形']]},
+  numbers:{en:'Numbers',zh:'數字',icon:'🔢',kind:'number',items:[
+    ['one',1,'一'],['two',2,'二'],['three',3,'三'],['four',4,'四'],['five',5,'五'],
+    ['six',6,'六'],['seven',7,'七'],['eight',8,'八'],['nine',9,'九'],['ten',10,'十']]},
+  feelings:{en:'Feelings',zh:'心情',icon:'😀',q:w=>pick([`Who is ${w}?`,`Find ${w}!`]),that:w=>`That's ${w}.`,sent:w=>`I am ${w}!`,items:[
+    ['happy','😀','開心'],['sad','😢','難過'],['angry','😠','生氣'],['scared','😨','害怕'],['sleepy','😴','想睡'],
+    ['surprised','😮','驚訝'],['silly','🤪','調皮'],['sick','🤒','生病']]},
+  weather:{en:'Weather',zh:'天氣',icon:'🌦️',q:w=>w==='rainbow'?'Find the rainbow!':pick([`Which one is ${w}?`,`Find ${w}!`]),
+    that:w=>w==='rainbow'?"That's a rainbow.":`That's ${w}.`,sent:w=>w==='rainbow'?'I see a rainbow!':`It is ${w}.`,items:[
+    ['sunny','☀️','晴天'],['rainy','🌧️','下雨'],['cloudy','☁️','多雲'],['snowy','🌨️','下雪'],['windy','🌬️','颳風'],
+    ['stormy','⛈️','暴風雨'],['hot','🥵','好熱'],['cold','🥶','好冷'],['rainbow','🌈','彩虹']]},
+  clothes:{en:'Clothes',zh:'衣服',icon:'👕',sent:w=>/s$/.test(w)?`I wear my ${w}.`:`I wear a ${w}.`,items:[
+    ['hat','👒','帽子'],['shirt','👕','上衣'],['pants','👖','褲子'],['dress','👗','洋裝'],['shoes','👟','鞋子'],['socks','🧦','襪子'],
+    ['coat','🧥','外套'],['glasses','👓','眼鏡'],['gloves','🧤','手套'],['scarf','🧣','圍巾']]},
+  family:{en:'Family',zh:'家人',icon:'👪',sent:w=>`I love my ${w}!`,q:w=>pick([`Where is ${w==='baby'?'the baby':w}?`,`Find ${w==='baby'?'the baby':w}!`]),
+    that:w=>w==='baby'?"That's the baby.":`That's ${w}.`,items:[
+    ['mom','👩','媽媽'],['dad','👨','爸爸'],['baby','👶','小寶寶'],['grandma','👵','奶奶 / 外婆'],['grandpa','👴','爺爺 / 外公'],
+    ['brother','👦','哥哥 / 弟弟'],['sister','👧','姊姊 / 妹妹']]},
+  actions:{en:'Actions',zh:'動作',icon:'🏃',sent:w=>`I can ${w}!`,q:(w,it)=>pick([`Who is ${it[3]}?`,`Find ${it[3]}!`]),that:(w,it)=>`That's ${it[3]}.`,items:[
+    ['run','🏃','跑步','running'],['swim','🏊','游泳','swimming'],['dance','💃','跳舞','dancing'],['sing','🎤','唱歌','singing'],
+    ['read','📖','看書','reading'],['ride a bike','🚴','騎腳踏車','riding a bike'],['cook','🍳','煮飯','cooking'],['write','✍️','寫字','writing'],
+    ['sleep','🛌','睡覺','sleeping'],['clap','👏','拍手','clapping']]},
+  positions:{en:'Where?',zh:'位置 介係詞',icon:'📦',kind:'prep',wordsOnly:true,sent:(w,it)=>`The cat is ${w} the ${it[1]}.`,items:[
+    ['in','box','裡面'],['on','table','上面'],['under','table','下面'],['next to','box','旁邊'],['behind','box','後面'],['in front of','box','前面']]},
+  abc:{en:'ABC',zh:'字母',icon:'🔤',kind:'letter',wordsOnly:true,items:[
+    ['A','apple','🍎'],['B','bear','🐻'],['C','cat','🐱'],['D','dog','🐶'],['E','egg','🥚'],['F','fish','🐟'],['G','grapes','🍇'],
+    ['H','hat','👒'],['I','ice cream','🍦'],['J','juice','🧃'],['K','kite','🪁'],['L','lion','🦁'],['M','monkey','🐵'],['N','nose','👃'],
+    ['O','orange','🍊'],['P','pig','🐷'],['Q','queen','👸'],['R','rabbit','🐰'],['S','sun','☀️'],['T','tiger','🐯'],['U','umbrella','☂️'],
+    ['V','violin','🎻'],['W','watermelon','🍉'],['X','box','📦'],['Y','yo-yo','🪀'],['Z','zebra','🦓']]}
+};
+const SHAPES = {
+  circle:['#FF6A58','<circle cx="50" cy="50" r="44"/>'],
+  square:['#2F7BE8','<rect x="8" y="8" width="84" height="84" rx="6"/>'],
+  triangle:['#3DB350','<polygon points="50,6 96,90 4,90"/>'],
+  star:['#FFB21E','<polygon points="50,3 62,37 98,37 69,59 80,95 50,73 20,95 31,59 2,37 38,37"/>'],
+  heart:['#E8559A','<path d="M50 92C18 70 2 50 9 28 16 7 41 6 50 26 59 6 84 7 91 28 98 50 82 70 50 92Z"/>'],
+  rect:['#8A68D8','<rect x="2" y="24" width="96" height="52" rx="5"/>'],
+  oval:['#22A9BA','<ellipse cx="50" cy="50" rx="47" ry="32"/>'],
+  diamond:['#FF8A1F','<polygon points="50,2 93,50 50,98 7,50"/>']
+};
+const COUNT_THINGS = [
+  ['🍎','apple','apples','蘋果'],['🍌','banana','bananas','香蕉'],['🐱','cat','cats','貓咪'],['🐶','dog','dogs','狗狗'],
+  ['🦆','duck','ducks','鴨子'],['🐟','fish','fish','魚'],['⭐','star','stars','星星'],['🎈','balloon','balloons','氣球'],
+  ['🚗','car','cars','汽車'],['🍪','cookie','cookies','餅乾'],['🍓','strawberry','strawberries','草莓'],['🐸','frog','frogs','青蛙'],
+  ['🌸','flower','flowers','花'],['🐞','ladybug','ladybugs','瓢蟲']
+];
+const STICKERS = [
+  ['🦄','unicorn'],['🐬','dolphin'],['🦋','butterfly'],['🐞','ladybug'],['🐢','turtle'],['🦖','dinosaur'],['🐙','octopus'],['🦀','crab'],
+  ['🐳','whale'],['🦊','fox'],['🐼','panda'],['🐨','koala'],['🐧','penguin'],['🦉','owl'],['🐝','bee'],['🌈','rainbow'],
+  ['⭐','star'],['🌸','flower'],['🌻','sunflower'],['🍭','lollipop'],['🧁','cupcake'],['🍩','donut'],['🎈','balloon'],['🎀','ribbon'],
+  ['👑','crown'],['💎','diamond'],['🚂','train'],['🧸','teddy bear'],['🪐','planet'],['🌙','moon'],['☀️','sun'],['🍄','mushroom'],
+  ['🐠','fish'],['🦜','parrot'],['🦒','giraffe'],['🦓','zebra']
+];
+const GAMES = [
+  {id:'words',em:'📖',en:'Words',zh:'單字卡',cls:'t-words',say:'Words!'},
+  {id:'find', em:'🔍',en:'Find it!',zh:'聽一聽，找一找',cls:'t-find',say:'Find it!',lv:true},
+  {id:'prep', em:'📦',en:'Where is it?',zh:'在哪裡？介係詞',cls:'t-prep',say:'Where is it?',lv:true},
+  {id:'pop',  em:'🎈',en:'Pop!',zh:'戳氣球：顏色、字母',cls:'t-pop',say:'Pop the balloons!',lv:true},
+  {id:'abc',  em:'🔤',en:'ABC',zh:'字母開頭音',cls:'t-abc',say:'A B C!',lv:true},
+  {id:'read', em:'👀',en:'Read it!',zh:'認讀單字',cls:'t-read',say:'Read it!',lv:true},
+  {id:'odd',  em:'🤔',en:'Odd one out',zh:'哪個不一樣',cls:'t-odd',say:'Which one is different?',lv:true},
+  {id:'memo', em:'🃏',en:'Memory',zh:'翻翻牌',cls:'t-memo',say:'Memory game!',lv:true},
+  {id:'count',em:'🧮',en:'Count',zh:'數一數、加一加',cls:'t-count',say:"Let's count!",lv:true}
+];
+const PRAISE = ['Great job!','Yes!','Super!','Well done!','Awesome!','You got it!','Wonderful!','Good job!'];
+// spelled-out letter names, so the voice never reads "A" as the word "a"
+const LETTER_SAY = {A:'ay',B:'bee',C:'see',D:'dee',E:'ee',F:'eff',G:'jee',H:'aitch',I:'eye',J:'jay',K:'kay',L:'el',M:'em',
+  N:'en',O:'oh',P:'pee',Q:'cue',R:'ar',S:'ess',T:'tee',U:'you',V:'vee',W:'double you',X:'ex',Y:'why',Z:'zee'};
+const LS = l => LETTER_SAY[l.toUpperCase()] || l;
+// letters that little readers mix up, used as harder distractors
+const CONFUSE = {b:'dpq',d:'bpq',p:'qbd',q:'pdb',m:'nw',n:'mu',u:'nv',w:'mv',a:'oe',e:'ac',i:'jl',l:'it',c:'oe',o:'ca',s:'zc',z:'s',
+  f:'tj',t:'fl',h:'nk',k:'hx',g:'qj',j:'ig',r:'nv',v:'uw',x:'kz',y:'vj'};
+// word families with near-identical spelling, for the hardest Read it! level
+const READ_GROUPS = [
+  [['cat','🐱'],['hat','👒'],['bat','🦇'],['rat','🐀']],
+  [['pig','🐷'],['pin','📌'],['pen','🖊️'],['hen','🐔']],
+  [['car','🚗'],['cap','🧢'],['can','🥫'],['cat','🐱']],
+  [['bus','🚌'],['bug','🐛'],['sun','☀️'],['cup','☕']],
+  [['fox','🦊'],['box','📦'],['ox','🐂']],
+  [['boat','⛵'],['goat','🐐'],['coat','🧥']],
+  [['bear','🐻'],['pear','🍐'],['ear','👂']],
+  [['mouse','🐭'],['house','🏠'],['horse','🐴']],
+  [['fish','🐟'],['dish','🍽️'],['ship','🚢']],
+  [['king','🤴'],['ring','💍'],['kite','🪁']],
+  [['bee','🐝'],['tree','🌳'],['key','🔑']],
+  [['egg','🥚'],['leg','🦵'],['bed','🛏️']]
+];
+const ODD_CATS = {animals:['an animal','animals'],food:['food','food'],vehicles:['something that goes','vehicles'],
+  clothes:['something to wear','clothes'],body:['a body part','body parts'],family:['a person','people']};
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const cap = w => w.charAt(0).toUpperCase() + w.slice(1);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function fx(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 700); }
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('hello-island:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('hello-island:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const settings = Object.assign({ rate: 0.85, voice: '', zh: true, level: 'auto' }, store.get('settings', {}));
+// per-game level 1-3; she starts at 2 (already in an English kindergarten), reading starts at 1
+const levels = Object.assign({ find: 2, prep: 1, pop: 2, abc: 2, read: 1, odd: 1, memo: 2, count: 2 }, store.get('levels', {}));
+const lvl = g => settings.level === 'auto' ? (levels[g] || 1) : settings.level;
+let lastRound = null;
+function roundDone(g, good, total) {          // adaptive difficulty: returns 'up' | 'down' | null
+  lastRound = { good, total };
+  if (settings.level !== 'auto') return null;
+  const cur = levels[g] || 1;
+  let next = cur;
+  if (good >= total - 1 && cur < 3) next = cur + 1;
+  else if (good <= total - 3 && cur > 1) next = cur - 1;
+  levels[g] = next; store.set('levels', levels);
+  return next > cur ? 'up' : next < cur ? 'down' : null;
+}
+function lvlBadge(id, g) { const el = $(id); if (el) el.textContent = '⭐'.repeat(lvl(g)); }
+const owned = store.get('stickers', {});
+const saveSettings = () => store.set('settings', settings);
+const saveStickers = () => store.set('stickers', owned);
+
+/* ================= SPEECH (browser voice, works offline) ================= */
+let onVoices = null, voicesSettled = false;
+const Speech = (() => {
+  const ok = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  const PREF = [/Ana Online/i, /Jenny Online/i, /Aria Online/i, /Natural/i, /Google US English/i, /Samantha/i, /Ava/i, /Allison/i,
+    /Google UK English Female/i, /Karen/i, /Zira/i];
+  let voices = [], voice = null;
+  function load() {
+    if (!ok) return;
+    voices = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+    choose();
+    if (typeof onVoices === 'function') onVoices();
+  }
+  function choose() {
+    voice = voices.find(v => v.name === settings.voice)
+      || PREF.map(r => voices.find(v => r.test(v.name))).find(Boolean)
+      || voices.find(v => /en[-_]US/i.test(v.lang)) || voices[0] || null;
+  }
+  function stop() { if (ok) try { speechSynthesis.cancel(); } catch (e) {} }
+  function say(text, rate = 1) {
+    return new Promise(res => {
+      if (!ok) { setTimeout(res, 400); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
+      u.rate = Math.max(0.5, Math.min(1.3, settings.rate * rate));
+      u.pitch = 1.08;
+      let done = false;
+      const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
+      const t = setTimeout(fin, 1500 + text.length * 120 / u.rate);
+      u.onend = fin; u.onerror = fin;
+      const busy = speechSynthesis.speaking || speechSynthesis.pending;
+      stop();
+      if (busy) setTimeout(() => speechSynthesis.speak(u), 70); else speechSynthesis.speak(u);
+    });
+  }
+  if (ok) { load(); speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', load) : (speechSynthesis.onvoiceschanged = load); }
+  return { ok, say, stop, choose, get voices() { return voices; }, get voice() { return voice; } };
+})();
+const say = (t, r) => Speech.say(t, r);
+
+/* ================= SOUND EFFECTS (synthesized, no files) ================= */
+const Sfx = (() => {
+  let ctx = null;
+  function c() {
+    try {
+      if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch (e) { return null; }
+    return ctx;
+  }
+  function tone(f, t0, dur, type = 'triangle', vol = 0.16, slide = 0) {
+    const a = c(); if (!a) return;
+    const now = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, now);
+    if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, now + dur);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    o.connect(g); g.connect(a.destination); o.start(now); o.stop(now + dur + 0.05);
+  }
+  return {
+    unlock: c,
+    tap() { tone(520, 0, 0.08, 'triangle', 0.08); },
+    good() { [523, 659, 784].forEach((f, i) => tone(f, i * 0.09, 0.28)); },
+    bad() { tone(300, 0, 0.25, 'sine', 0.1, 0.6); },
+    pop() { tone(900, 0, 0.12, 'square', 0.05, 0.3); tone(1400, 0.01, 0.06, 'triangle', 0.06); },
+    flip() { tone(700, 0, 0.07, 'triangle', 0.07, 1.4); },
+    win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.32, 'triangle', 0.14)); }
+  };
+})();
+
+/* ================= ART ================= */
+function art(cat, it) {
+  const k = CATS[cat].kind || 'emoji';
+  if (k === 'emoji') return `<span class="emo">${it[1]}</span>`;
+  if (k === 'color') return `<span class="blob${it[0] === 'white' ? ' white' : ''}" style="--c:${it[1]}"></span>`;
+  if (k === 'shape') { const [fill, body] = SHAPES[it[1]]; return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${fill}" stroke="rgba(0,0,0,.18)" stroke-width="4" stroke-linejoin="round">${body}</g></svg>`; }
+  if (k === 'number') return `<span class="num"><b>${it[1]}</b><span class="pips" style="grid-template-columns:repeat(${Math.min(it[1], 5)},.14em)">${'<i></i>'.repeat(it[1])}</span></span>`;
+  if (k === 'prep') return prepScene(['🐱', 'cat'], it[1], it[0]);
+  if (k === 'letter') return `<span class="letter"><b>${it[0]}${it[0].toLowerCase()}</b><span class="emo">${it[2]}</span></span>`;
+  return '';
+}
+const an = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
+function findLine(cat, it) {
+  const w = it[0], k = CATS[cat].kind;
+  if (CATS[cat].q) return CATS[cat].q(w, it);
+  if (k === 'color') return pick([`Find ${w}!`, `Which one is ${w}?`, `Where is ${w}?`]);
+  if (k === 'number') return pick([`Find number ${w}!`, `Where is number ${w}?`]);
+  if (w === 'grapes') return pick(['Find the grapes!', 'Where are the grapes?']);
+  return pick([`Find the ${w}!`, `Where is the ${w}?`, `Can you find the ${w}?`]);
+}
+function thatIs(cat, it) {
+  const w = it[0], k = CATS[cat].kind;
+  if (CATS[cat].that) return CATS[cat].that(w, it);
+  if (k === 'color' || k === 'number') return `That's ${w}.`;
+  if (w === 'grapes') return 'Those are grapes.';
+  return `That's ${an(w)} ${w}.`;
+}
+
+/* ================= SCREENS ================= */
+let NAV = 0;            // bumps on every screen change, so old timers/speech chains stop
+const cleanups = [];
+function show(id) {
+  NAV++;
+  while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} }
+  document.querySelectorAll('.screen').forEach(s => { s.hidden = s.id !== 's-' + id; });
+}
+function goHome() { Speech.stop(); $('#ov-reward').hidden = true; show('home'); renderHome(); }
+document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => { Sfx.tap(); goHome(); }));
+function dots(el, total, on) { el.innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join(''); }
+function setZh() { document.body.classList.toggle('nozh', !settings.zh); }
+
+function confetti(n = 30) {
+  const box = $('#confetti'), em = ['⭐', '🎉', '✨', '🌟', '💖', '🎈', '🍭'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.textContent = em[i % em.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.setProperty('--dx', (Math.random() * 30 - 15) + 'vw');
+    s.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    s.style.setProperty('--d', (1.3 + Math.random() * 1.3) + 's');
+    s.style.animationDelay = Math.random() * 0.35 + 's';
+    box.appendChild(s);
+    setTimeout(() => s.remove(), 3200);
+  }
+}
+
+/* ================= STICKERS & REWARD ================= */
+function stickerTotal() { return Object.values(owned).reduce((a, b) => a + b, 0); }
+function updateStars() { updateCoins(); }
+let rewardAgain = null;
+function reward(again, change, g) {
+  const lr = lastRound || { good: 3, total: 5 };
+  const earned = 5 + Math.round(5 * lr.good / lr.total) + (change === 'up' ? 5 : 0);
+  coins += earned; saveWardrobe(); updateCoins();
+  rewardAgain = again;
+  $('#rSticker').innerHTML = '<i class="coin" aria-hidden="true"></i>';
+  $('#rName').textContent = `+${earned} coins`;
+  $('#rZh').textContent = `得到 ${earned} 個金幣，現在一共 ${coins} 個！可以去商店買衣服。`;
+  $('#rTitle').textContent = pick(['You did it!', 'Great job!', 'Super star!', 'Hooray!']);
+  const rl = $('#rLevel'); rl.hidden = change !== 'up';
+  if (change === 'up') rl.textContent = 'Level up! 升級了 ' + '⭐'.repeat(lvl(g));
+  const ov = $('#ov-reward'); ov.hidden = false;
+  const big = $('#rSticker'); big.style.animation = 'none'; void big.offsetWidth; big.style.animation = '';
+  Sfx.win(); confetti(40);
+  const n = NAV;
+  wait(700).then(() => { if (n === NAV && !ov.hidden) say(`You did it! You got ${earned} coins!${change === 'up' ? ' Level up!' : ''}`); });
+}
+$('#rAgain').addEventListener('click', () => { Sfx.tap(); $('#ov-reward').hidden = true; if (rewardAgain) rewardAgain(); });
+$('#rHome').addEventListener('click', () => { Sfx.tap(); goHome(); });
+$('#rBook').addEventListener('click', () => { Sfx.tap(); $('#ov-reward').hidden = true; openShop('shop'); });
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ================= HOME & CATEGORY PICKER ================= */
+const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const PLURAL = ['pants', 'socks', 'shoes', 'gloves', 'glasses', 'grapes'];
+function renderHome() {
+  const g = $('#homeGrid'); g.innerHTML = '';
+  GAMES.forEach(game => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toy tile ' + game.cls;
+    b.innerHTML = `<span class="em" aria-hidden="true">${game.em}</span><b>${game.en}</b><small>${game.zh}</small>` +
+      (game.lv ? `<span class="lvl" aria-label="等級 ${lvl(game.id)}">${'⭐'.repeat(lvl(game.id))}</span>` : '');
+    b.addEventListener('click', () => {
+      Sfx.tap();
+      const id = game.id;
+      if (id === 'words' || id === 'find') { openCats(id); say(game.say + ' Pick one!'); }
+      else if (id === 'pop') startPop();
+      else if (id === 'memo') startMemo();
+      else if (id === 'count') startCount();
+      else startQuiz(id);
+    });
+    g.appendChild(b);
+  });
+}
+function openCats(mode) {
+  show('cats');
+  $('#catsTitle').innerHTML = mode === 'words' ? 'Words<small class="zh">選一個主題，點圖片聽英文</small>' : 'Find it!<small class="zh">選一個主題，聽英文找圖片</small>';
+  const grid = $('#catGrid'); grid.innerHTML = '';
+  const keys = Object.keys(CATS).filter(k => mode === 'words' || !CATS[k].wordsOnly);
+  if (mode === 'find') keys.unshift('mix');
+  const tints = ['#FFF1C9', '#D8F5DF', '#DCEBFF', '#FFE0DA', '#EDE3FF', '#FFE3F0', '#E2F6F8', '#FFF6DE'];
+  const edges = ['#EDCB73', '#8FD3A0', '#94BCF0', '#F3A597', '#BBA4EE', '#F2A2C7', '#8ED3DC', '#E9D08E'];
+  keys.forEach((k, i) => {
+    const c = k === 'mix' ? { en: 'Mix', zh: '全部混在一起', icon: '🌈' } : CATS[k];
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toy tile';
+    b.style.setProperty('--tile', tints[i % 8]); b.style.setProperty('--tile-edge', edges[i % 8]);
+    b.innerHTML = `<span class="em" aria-hidden="true">${c.icon}</span><b>${c.en}</b><small>${c.zh}</small>`;
+    b.addEventListener('click', () => { Sfx.tap(); mode === 'words' ? startWords(k) : startQuiz('find', k); });
+    grid.appendChild(b);
+  });
+}
+
+/* ================= GAME: WORDS (flashcards, now with a sentence pattern) ================= */
+let W = null;
+function startWords(cat) {
+  show('words');
+  W = { cat, i: 0, items: CATS[cat].items, seen: new Set() };
+  $('#wTitle').innerHTML = `${CATS[cat].en}<small class="zh">${CATS[cat].zh} · 點卡片再聽一次</small>`;
+  wordsShow();
+}
+function wordsSpeak() {
+  const it = W.items[W.i], c = CATS[W.cat];
+  if (c.kind === 'letter') return say(`${LS(it[0])}. ${LS(it[0])} is for ${it[1]}.`, 0.9);
+  if (c.sent) return say(`${cap(it[0])}. ${c.sent(it[0], it)}`, 0.9);
+  return say(cap(it[0]) + '.', 0.9);
+}
+function wordsShow() {
+  const it = W.items[W.i], c = CATS[W.cat];
+  $('#wArt').innerHTML = art(W.cat, it);
+  if (c.kind === 'letter') {
+    const w = it[1];
+    $('#wWord').innerHTML = `<span style="color:var(--grape)">${w.charAt(0)}</span>${w.slice(1)}`;
+    $('#wZh').textContent = `${it[0]} is for ${w}`;
+  } else {
+    $('#wWord').innerHTML = it[0] + (c.sent ? `<div style="font-size:.42em;color:var(--ink-soft);margin-top:.35em">${c.sent(it[0], it)}</div>` : '');
+    $('#wZh').textContent = it[2];
+  }
+  W.seen.add(W.i);
+  dots($('#wDots'), Math.min(W.items.length, 12), Math.min(W.seen.size, 12));
+  fx($('#wCard'), 'popin');
+  wordsSpeak();
+}
+$('#wCard').addEventListener('click', () => { fx($('#wCard'), 'bounce'); wordsSpeak(); });
+$('#wNext').addEventListener('click', () => { Sfx.flip(); W.i = (W.i + 1) % W.items.length; wordsShow(); });
+$('#wPrev').addEventListener('click', () => { Sfx.flip(); W.i = (W.i - 1 + W.items.length) % W.items.length; wordsShow(); });
+
+/* ================= QUIZ ENGINE: Find it! / ABC / Read it! / Odd one out ================= */
+const ROUND = 5;
+let Q = null;
+function startQuiz(id, arg) {
+  show('find');
+  Q = { id, arg, q: 0, good: 0, busy: false, last: null };
+  lvlBadge('#fLvl', id);
+  quizNext();
+}
+function quizNext() {
+  const q = QGEN[Q.id](lvl(Q.id), Q.arg, Q);
+  Q.cur = q; q.tries = 0; Q.busy = false;
+  $('#fPrompt').textContent = q.text || q.line;
+  $('#fZh').textContent = q.zh || '';
+  dots($('#fDots'), ROUND, Q.q);
+  const st = $('#fStage'); st.hidden = !q.stage; st.innerHTML = q.stage || '';
+  $('#s-find').classList.toggle('has-stage', !!q.stage);
+  const box = $('#fChoices'); box.innerHTML = '';
+  box.style.setProperty('--n', q.opts.length); box.classList.toggle('n2', q.opts.length === 2);
+  q.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toy choice' + (o.cls ? ' ' + o.cls : '');
+    b.setAttribute('aria-label', o.aria || o.name);
+    b.innerHTML = o.html;
+    b.addEventListener('click', () => quizTap(b, o));
+    box.appendChild(b);
+  });
+  say(q.line);
+}
+$('#fSay').addEventListener('click', () => { if (Q && Q.cur) say(Q.cur.line, 0.85); });
+async function quizTap(btn, o) {
+  if (Q.busy) return;
+  const q = Q.cur, n = NAV;
+  if (o.ok) {
+    Q.busy = true; Q.q++; if (q.tries === 0) Q.good++;
+    btn.classList.add('right'); fx(btn, 'bounce'); Sfx.good(); confetti(14);
+    document.querySelectorAll('#fChoices .choice').forEach(b => { if (b !== btn) b.classList.add('dim'); });
+    if (q.reveal) $('#fStage').innerHTML = q.reveal;
+    dots($('#fDots'), ROUND, Q.q);
+    await say(q.right(o));
+    await wait(350);
+    if (n !== NAV) return;
+    if (Q.q >= ROUND) { const { id, arg, good } = Q; reward(() => startQuiz(id, arg), roundDone(id, good, ROUND), id); }
+    else quizNext();
+  } else {
+    q.tries++;
+    fx(btn, 'wiggle'); Sfx.bad();
+    say(q.wrong(o, q));
+  }
+}
+function pickNew(items, Q) { let a; do { a = pick(items); } while (items.length > 1 && a === Q.last); Q.last = a; return a; }
+function poolCats(cat) { return cat === 'mix' ? Object.keys(CATS).filter(k => !CATS[k].wordsOnly) : [cat]; }
+const pic = e => `<span class="art"><span class="emo">${e}</span></span>`;
+
+/* --- Find it! L1: 3 pictures · L2: 4 pictures · L3: two-part phrases ("Find three ducks", "Find the red star") --- */
+function genFind(L, cat, Q) {
+  const c = pick(poolCats(cat)), kind = CATS[c].kind;
+  if (L >= 3 && Math.random() < 0.5) {
+    if (kind === 'color' || kind === 'shape') return qColorShape();
+    if (!kind || kind === 'number') return qCountThing();
+  }
+  const items = CATS[c].items, ans = pickNew(items, Q), n = Math.min(L === 1 ? 3 : 4, items.length);
+  const line = findLine(c, ans);
+  const opts = shuffle([ans, ...shuffle(items.filter(x => x !== ans)).slice(0, n - 1)]);
+  return {
+    line, zh: `找出「${ans[2]}」`,
+    opts: opts.map(it => ({ html: `<span class="art">${art(c, it)}</span>`, name: it[0], it, ok: it === ans })),
+    right: () => `${pick(PRAISE)} ${cap(ans[3] || ans[0])}!`,
+    wrong: (o, q) => `${thatIs(c, o.it)} ${q.tries > 1 ? line : 'Try again!'}`
+  };
+}
+function qCountThing() {
+  const t = pick(COUNT_THINGS), o = pick(COUNT_THINGS.filter(x => x !== t));
+  const k = 1 + rnd(4), k2 = k === 1 ? 2 : k === 4 ? 3 : k + pick([-1, 1]);
+  const nm = (th, c) => `${NUMW[c]} ${c === 1 ? th[1] : th[2]}`;
+  const line = `Find ${nm(t, k)}!`;
+  const mk = (th, c, ok) => ({ html: `<span class="art"><span class="multi">${th[0].repeat(c)}</span></span>`, name: nm(th, c), ok });
+  return {
+    line, zh: `找出 ${k} 個${t[3]}`,
+    opts: shuffle([mk(t, k, true), mk(t, k2, false), mk(o, k, false), mk(o, k2, false)]),
+    right: () => `${pick(PRAISE)} ${cap(nm(t, k))}!`,
+    wrong: (op, q) => `That's ${op.name}. ${q.tries > 1 ? line : 'Try again!'}`
+  };
+}
+function qColorShape() {
+  const cols = CATS.colors.items.filter(c => !['white', 'black', 'brown'].includes(c[0]));
+  const [c1, c2] = shuffle(cols), [s1, s2] = shuffle(['circle', 'square', 'triangle', 'star', 'heart']);
+  const mk = (c, s, ok) => ({ ok, name: `${c[0]} ${s}`,
+    html: `<span class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${c[1]}" stroke="rgba(0,0,0,.18)" stroke-width="4" stroke-linejoin="round">${SHAPES[s][1]}</g></svg></span>` });
+  const line = `Find the ${c1[0]} ${s1}!`;
+  return {
+    line, zh: `找出${c1[2]}的${CATS.shapes.items.find(x => x[1] === s1)[2]}`,
+    opts: shuffle([mk(c1, s1, true), mk(c2, s1, false), mk(c1, s2, false), mk(c2, s2, false)]),
+    right: () => `${pick(PRAISE)} The ${c1[0]} ${s1}!`,
+    wrong: (o, q) => `That's ${an(o.name)} ${o.name}. ${q.tries > 1 ? line : 'Try again!'}`
+  };
+}
+
+/* --- ABC L1: picture → first letter (A B C) · L2: lowercase with look-alikes (b d p q) · L3: hear a letter → find the picture --- */
+function genAbc(L, _, Q) {
+  const items = CATS.abc.items.filter(x => x[0] !== 'X');            // "box" doesn't start with X
+  const ans = pickNew(items, Q), [U, w, e] = ans, u = U.toLowerCase();
+  if (L <= 2) {
+    const low = L === 2, n = low ? 4 : 3;
+    const near = low ? shuffle((CONFUSE[u] || '').split('')) : [];
+    const rest = shuffle('abcdefghijklmnopqrstuvwyz'.split('').filter(x => x !== u && !near.includes(x)));
+    const letters = shuffle([u, ...near.concat(rest).slice(0, n - 1)]);
+    const shown = x => low ? x : x.toUpperCase();
+    return {
+      line: `${cap(w)}. Which letter does ${w} start with?`, text: `Which letter does "${w}" start with?`,
+      zh: `「${w}」的第一個字母是？`,
+      stage: `${pic(e)}<span class="word"><u>${w[0]}</u>${w.slice(1)}</span>`,
+      reveal: `${pic(e)}<span class="word"><span style="color:var(--coral)">${w[0]}</span>${w.slice(1)}</span>`,
+      opts: letters.map(x => ({ html: `<span class="lettxt">${shown(x)}</span>`, name: x, aria: shown(x), ok: x === u })),
+      right: () => `Yes! ${cap(w)} starts with ${LS(U)}!`,
+      wrong: o => `That's ${LS(o.name)}. Try again!`
+    };
+  }
+  const others = shuffle(items.filter(x => x !== ans && x[1][0] !== u)).slice(0, 3);
+  const line = `Which one starts with ${LS(U)}? ${LS(U)}.`;
+  return {
+    line, text: `Which one starts with ${U}?`, zh: `哪一個是 ${U} 開頭的？`,
+    stage: `<span class="word" style="color:var(--grape)">${U}${u}</span>`,
+    opts: shuffle([ans, ...others]).map(it => ({ html: pic(it[2]), name: it[1], ok: it === ans })),
+    right: () => `Yes! ${cap(w)}! ${LS(U)} is for ${w}.`,
+    wrong: o => `That's ${an(o.name)} ${o.name}. ${cap(o.name)} starts with ${LS(o.name[0])}.`
+  };
+}
+
+/* --- Read it! L1: hears the word, finds it written · L2: picture only, same topic · L3: look-alike words (cat hat bat) --- */
+const READ_POOL = [];
+['animals', 'food', 'vehicles', 'clothes', 'body', 'family'].forEach(k => CATS[k].items.forEach(it => {
+  if (!/[\s-]/.test(it[0]) && it[0].length <= 6) READ_POOL.push([it[0], it[1], k]);
+}));
+function genRead(L, _, Q) {
+  let ans, opts;
+  if (L >= 3) {
+    const g = pick(READ_GROUPS);
+    ans = pick(g.filter(x => x[0] !== (Q.last && Q.last[0]))); Q.last = ans;
+    opts = shuffle([ans, ...shuffle(g.filter(x => x !== ans)).slice(0, 3)]);
+  } else if (L === 2) {
+    ans = pickNew(READ_POOL, Q);
+    const same = READ_POOL.filter(x => x[2] === ans[2] && x[0][0] !== ans[0][0]);
+    opts = shuffle([ans, ...shuffle(same).slice(0, 2)]);
+  } else {
+    ans = pickNew(READ_POOL, Q);
+    const picks = [];
+    for (const x of shuffle(READ_POOL)) {
+      if (x[0][0] !== ans[0][0] && picks.every(p => p[0][0] !== x[0][0])) picks.push(x);
+      if (picks.length === 2) break;
+    }
+    opts = shuffle([ans, ...picks]);
+  }
+  const w = ans[0];
+  const line = L === 1 ? `${cap(w)}. Which word says ${w}?` : pick(['What is this? Read and find the word!', 'Which word is this?', 'Can you read it? Find the word!']);
+  return {
+    line, text: L === 1 ? `Which word says "${w}"?` : 'Which word is this?',
+    zh: L === 1 ? '聽一聽，找出這個英文字' : '看圖片，自己讀讀看，找出正確的字',
+    stage: pic(ans[1]),
+    opts: opts.map(x => ({ html: `<span>${x[0]}</span>`, cls: 'wordbtn', name: x[0], ok: x === ans })),
+    right: () => `${pick(PRAISE)} ${cap(w)}! ${w.split('').map(LS).join(', ')}. ${cap(w)}!`,
+    wrong: o => `That says ${o.name}. Try again!`
+  };
+}
+
+/* --- Odd one out: L1 3 pictures · L2 4 · L3 4 pictures from closer topics (clothes vs body) --- */
+const ODD_CLOSE = [['clothes', 'body'], ['body', 'clothes'], ['animals', 'family'], ['family', 'animals'], ['food', 'animals'], ['vehicles', 'clothes']];
+function genOdd(L) {
+  const [A, B] = L >= 3 ? pick(ODD_CLOSE) : shuffle(Object.keys(ODD_CATS));
+  const n = L === 1 ? 3 : 4;
+  const same = shuffle(CATS[A].items).slice(0, n - 1), odd = pick(CATS[B].items);
+  const label = (k, it) => (k === 'family' ? cap(it[0]) : 'The ' + it[0]) + (PLURAL.includes(it[0]) ? ' are ' : ' is ');
+  return {
+    line: 'Which one is different?', zh: '哪一個跟別人不一樣？',
+    opts: shuffle([...same.map(it => ({ it, ok: false })), { it: odd, ok: true }])
+      .map(o => ({ ...o, html: pic(o.it[1]), name: o.it[0] })),
+    right: () => `Yes! ${label(B, odd)}${ODD_CATS[B][0]}. The others are ${ODD_CATS[A][1]}.`,
+    wrong: o => `${label(A, o.it)}${ODD_CATS[A][0]}. Look again!`
+  };
+}
+
+/* --- Where is it? (prepositions)  L1: in / on / under / next to, 3 pictures · L2: + behind / in front of, 4 pictures · L3: one picture, read the word --- */
+const PREP_OBJ = [['🐱', 'cat', '貓咪'], ['🐶', 'dog', '狗狗'], ['⚽', 'ball', '球'], ['🧸', 'teddy bear', '泰迪熊'], ['🦆', 'duck', '鴨子'], ['🐰', 'rabbit', '兔子'], ['🍎', 'apple', '蘋果']];
+const PREP_CONT = { box: { en: 'box', zh: '箱子', preps: ['in', 'on', 'next to', 'behind', 'in front of'] },
+                    table: { en: 'table', zh: '桌子', preps: ['on', 'under', 'next to'] } };
+const PREP_ZH = { 'in': '裡面', 'on': '上面', 'under': '下面', 'next to': '旁邊', 'behind': '後面', 'in front of': '前面' };
+const PREP_ALL = ['in', 'on', 'under', 'next to', 'behind', 'in front of'];
+// one little scene: a box or a table, and the object placed by the preposition
+function prepScene(ob, cont, p) {
+  const e = ob[0];
+  const t = (x, y, s = 46) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${e}</text>`;
+  const floor = '<line x1="0" y1="140" x2="200" y2="140" stroke="#CDB98F" stroke-width="3" stroke-linecap="round"/>';
+  let body = '';
+  if (cont === 'table') {
+    const table = '<rect x="25" y="76" width="120" height="11" rx="4" fill="#B07A4A"/><rect x="33" y="86" width="10" height="54" rx="3" fill="#94643A"/><rect x="127" y="86" width="10" height="54" rx="3" fill="#94643A"/>';
+    if (p === 'on') body = table + t(85, 76);
+    else if (p === 'under') body = table + t(85, 136);
+    else body = table + t(176, 137, 42);
+  } else {
+    const front = '<rect x="40" y="88" width="90" height="52" rx="3" fill="#E0A868" stroke="#B9803F" stroke-width="2"/><path d="M60,106 L110,106 M60,118 L110,118" stroke="#C99256" stroke-width="2"/>';
+    const lid = '<path d="M40,88 L130,88 L120,74 L50,74 Z" fill="#EDBE82" stroke="#B9803F" stroke-width="2"/>';
+    const hole = '<path d="M40,88 L130,88 L120,74 L50,74 Z" fill="#6E4521" stroke="#B9803F" stroke-width="2"/>';
+    if (p === 'in') body = hole + t(85, 104) + front;
+    else if (p === 'on') body = lid + front + t(85, 78);
+    else if (p === 'behind') body = t(118, 90, 44) + lid + front;
+    else if (p === 'in front of') body = lid + front + t(92, 156, 54);
+    else body = lid + front + t(170, 137, 42);
+  }
+  return `<svg class="prep" viewBox="0 0 200 160" aria-hidden="true">${floor}${body}</svg>`;
+}
+function genPrep(L, _, Q) {
+  const contKey = L === 1 ? pick(['box', 'table']) : (Math.random() < 0.65 ? 'box' : 'table');
+  const C = PREP_CONT[contKey], ob = pick(PREP_OBJ);
+  const pool = L === 1 ? C.preps.filter(p => p !== 'behind' && p !== 'in front of') : C.preps;
+  let t; do { t = pick(pool); } while (pool.length > 1 && t === Q.last); Q.last = t;
+  const sent = p => `The ${ob[1]} is ${p} the ${C.en}.`;
+  if (L <= 2) {
+    const n = Math.min(L === 1 ? 3 : 4, pool.length);
+    const opts = shuffle([t, ...shuffle(pool.filter(p => p !== t)).slice(0, n - 1)]);
+    return {
+      line: sent(t), zh: `${ob[2]}在${C.zh}${PREP_ZH[t]}`,
+      opts: opts.map(p => ({ html: prepScene(ob, contKey, p), cls: 'pscene', name: p, aria: p, ok: p === t })),
+      right: () => `${pick(PRAISE)} ${sent(t)}`,
+      wrong: (o, q) => `That one is ${o.name} the ${C.en}. ${q.tries > 1 ? sent(t) : 'Try again!'}`
+    };
+  }
+  const opts = shuffle([t, ...shuffle(PREP_ALL.filter(p => p !== t)).slice(0, 3)]);
+  return {
+    line: `Where is the ${ob[1]}?`, zh: `${ob[2]}在${C.zh}的哪裡？讀讀看`,
+    stage: `<span class="scene-big">${prepScene(ob, contKey, t)}</span>`,
+    opts: opts.map(p => ({ html: `<span>${p}</span>`, cls: 'wordbtn', name: p, ok: p === t })),
+    right: () => `${pick(PRAISE)} ${sent(t)}`,
+    wrong: o => `Not ${o.name}. Look again! Where is the ${ob[1]}?`
+  };
+}
+const QGEN = { find: genFind, prep: genPrep, abc: genAbc, read: genRead, odd: genOdd };
+
+/* ================= GAME: POP  (L1 colors · L2 capital letters · L3 small letters with look-alikes) ================= */
+let P = null;
+const BALLOON_COLORS = ['#E8382F', '#FF8A1F', '#3DB350', '#2F7BE8', '#8B57D6', '#FF7EB6', '#22A9BA'];
+function startPop() {
+  show('pop');
+  const L = lvl('pop'); lvlBadge('#pLvl', 'pop');
+  let target, palette;
+  if (L === 1) {
+    const colors = CATS.colors.items.map(c => ({ key: c[0], color: c[1], zh: c[2] }));
+    target = pick(colors.filter(c => !P || c.key !== P.target.key));
+    palette = [target, ...shuffle(colors.filter(c => c !== target)).slice(0, 3)];
+    P = { mode: 'color', target, palette };
+    P.line = `Pop the ${target.key} balloons!`;
+    $('#pPrompt').innerHTML = `Pop the <span style="color:${target.key === 'white' ? 'var(--ink-soft)' : target.color};text-shadow:0 2px 0 rgba(0,0,0,.12)">${target.key}</span> balloons!`;
+    $('#pZh').textContent = `戳破「${target.zh}」的氣球`;
+  } else {
+    const low = L === 3;
+    const t = pick('abcdefghijklmnoprstuwy'.split(''));
+    const near = low ? (CONFUSE[t] || '').split('') : [];
+    const rest = shuffle('abcdefghijklmnoprstuvwyz'.split('').filter(x => x !== t && !near.includes(x)));
+    const keys = [t, ...near.concat(rest).slice(0, 3)];
+    palette = keys.map(k => ({ key: k, label: low ? k : k.toUpperCase() }));
+    target = palette[0];
+    P = { mode: 'letter', target, palette };
+    P.line = `Pop the letter ${LS(t)}!`;
+    $('#pPrompt').innerHTML = `Pop the letter <span style="color:var(--coral)">${target.label}</span>!`;
+    $('#pZh').textContent = low ? `戳破小寫的「${t}」` : `戳破字母「${target.label}」`;
+  }
+  Object.assign(P, { got: 0, need: ROUND, miss: 0, balloons: [], lastSpawn: 0, spawned: 0, speed: L === 3 ? 1.25 : 1 });
+  dots($('#pDots'), P.need, 0);
+  $('#pond').innerHTML = '';
+  const n = NAV;
+  say(P.line);
+  let raf = 0, prev = performance.now();
+  const loop = now => {
+    if (n !== NAV) return;
+    const dt = Math.min(64, now - prev); prev = now;
+    popTick(now, dt);
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  cleanups.push(() => cancelAnimationFrame(raf));
+}
+function popSpawn() {
+  const pond = $('#pond'), W0 = pond.clientWidth, H0 = pond.clientHeight;
+  const size = Math.max(70, Math.min(130, Math.min(W0, H0) * 0.2));
+  // every third balloon is guaranteed to be the target
+  const e = (P.spawned % 3 === 0 || Math.random() < 0.3) ? P.target : pick(P.palette);
+  P.spawned++;
+  const color = e.color || pick(BALLOON_COLORS);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'bubble' + (color === '#FFFFFF' ? ' white' : '');
+  b.setAttribute('aria-label', (e.label || e.key) + ' balloon');
+  b.style.setProperty('--c', color); b.style.setProperty('--s', size + 'px');
+  if (e.label) b.innerHTML = `<span class="lbl">${e.label}</span>`;
+  const ball = { el: b, e, x: Math.random() * Math.max(1, W0 - size), y: H0 + 10, speed: P.speed * H0 / (9000 + Math.random() * 3000), sway: Math.random() * 6.28, dead: false };
+  b.addEventListener('pointerdown', ev => { ev.preventDefault(); popHit(ball); });
+  b.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); popHit(ball); } });
+  pond.appendChild(b);
+  P.balloons.push(ball);
+}
+function popTick(now, dt) {
+  const live = P.balloons.filter(b => !b.dead).length;
+  if (P.got < P.need && live < 6 && now - P.lastSpawn > 1100) { P.lastSpawn = now; popSpawn(); }
+  P.balloons.forEach(b => {
+    if (b.dead) return;
+    b.y -= b.speed * dt; b.sway += dt / 900;
+    b.el.style.transform = `translate(${b.x + Math.sin(b.sway) * 14}px,${b.y}px)`;
+    if (b.y < -b.el.offsetHeight * 1.6) { b.dead = true; b.el.remove(); }
+  });
+  P.balloons = P.balloons.filter(b => !b.dead);
+}
+const popName = e => P.mode === 'color' ? e.key : LS(e.key);
+async function popHit(ball) {
+  if (ball.dead || P.got >= P.need) return;
+  const n = NAV;
+  if (ball.e === P.target) {
+    ball.dead = true;
+    ball.el.style.setProperty('--t', ball.el.style.transform);
+    ball.el.classList.add('burst'); setTimeout(() => ball.el.remove(), 300);
+    Sfx.pop(); P.got++;
+    dots($('#pDots'), P.need, P.got);
+    if (P.got >= P.need) {
+      Sfx.good(); confetti(20);
+      await say(`${pick(PRAISE)} ${cap(popName(P.target))}!`);
+      if (n === NAV) reward(startPop, roundDone('pop', Math.max(0, P.need - P.miss), P.need), 'pop');
+    } else say(cap(popName(P.target)) + '!');
+  } else {
+    P.miss++;
+    fx(ball.el, 'wiggle'); Sfx.bad();
+    say(`That's ${popName(ball.e)}. Pop ${popName(P.target)}!`);
+  }
+}
+$('#pSay').addEventListener('click', () => { if (P) say(P.line, 0.85); });
+
+/* ================= GAME: MEMORY (L1 3 pairs · L2 6 pairs · L3 match picture ↔ word) ================= */
+let M = null;
+function startMemo() {
+  show('memo');
+  const L = lvl('memo'); lvlBadge('#mLvl', 'memo');
+  const words = L === 3, pairs = L === 1 ? 3 : L === 2 ? 6 : 4;
+  const cat = pick(['animals', 'food', 'vehicles', 'clothes', 'animals']);
+  const pool = CATS[cat].items.filter(it => !words || it[0].length <= 7);
+  const chosen = shuffle(pool).slice(0, pairs);
+  const deck = shuffle([...chosen.map(it => ({ it, word: false })), ...chosen.map(it => ({ it, word: words }))]);
+  M = { open: [], done: 0, pairs, miss: 0, lock: false };
+  const total = deck.length, portrait = window.innerHeight > window.innerWidth;
+  const board = $('#board'); board.innerHTML = '';
+  board.style.setProperty('--cols', portrait && total > 6 ? (total === 8 ? 2 : 3) : (total <= 6 ? 3 : 4));
+  board.style.setProperty('--mf', total > 8 ? '9vmin' : '12vmin');
+  $('#mPrompt').textContent = words ? 'Match the picture and the word!' : 'Find the pairs!';
+  $('#mZh').textContent = words ? '把圖片和英文字配成一對' : '翻兩張一樣的牌';
+  dots($('#mDots'), pairs, 0);
+  deck.forEach(card => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mcard'; b.setAttribute('aria-label', '翻牌');
+    b.innerHTML = `<div class="in"><div class="b"></div><div class="f">${card.word ? `<span class="wtxt">${card.it[0]}</span>` : card.it[1]}</div></div>`;
+    b.addEventListener('click', () => memoFlip(b, card.it));
+    board.appendChild(b);
+  });
+  say(words ? 'Match the picture and the word!' : 'Find the pairs!');
+}
+async function memoFlip(card, it) {
+  if (M.lock || card.classList.contains('up')) return;
+  const n = NAV;
+  card.classList.add('up'); card.setAttribute('aria-label', it[0]);
+  Sfx.flip(); say(cap(it[0]) + '.');
+  M.open.push({ card, it });
+  if (M.open.length < 2) return;
+  M.lock = true;
+  const [a, b] = M.open; M.open = [];
+  await wait(700);
+  if (n !== NAV) return;
+  if (a.it === b.it) {
+    a.card.classList.add('done'); b.card.classList.add('done');
+    fx(a.card, 'bounce'); fx(b.card, 'bounce'); Sfx.good();
+    M.done++; dots($('#mDots'), M.pairs, M.done);
+    await say(`${cap(it[0])} and ${it[0]}! ${pick(PRAISE)}`);
+    if (n !== NAV) return;
+    M.lock = false;
+    if (M.done >= M.pairs) {
+      confetti(24);
+      const good = M.miss <= M.pairs ? 5 : M.miss <= M.pairs * 2 ? 3 : 1;   // fewer wrong flips = better memory
+      reward(startMemo, roundDone('memo', good, 5), 'memo');
+    }
+  } else {
+    M.miss++;
+    await wait(500);
+    if (n !== NAV) return;
+    a.card.classList.remove('up'); b.card.classList.remove('up');
+    a.card.setAttribute('aria-label', '翻牌'); b.card.setAttribute('aria-label', '翻牌');
+    M.lock = false;
+  }
+}
+
+/* ================= GAME: COUNT (L1 1–5 · L2 1–10 · L3 adding two groups) ================= */
+let C = null;
+function startCount() {
+  show('count');
+  C = { q: 0, good: 0, last: 0, busy: false };
+  lvlBadge('#cLvl', 'count');
+  countNext();
+}
+function countNext() {
+  const L = lvl('count'), thing = pick(COUNT_THINGS);
+  const pl = k => k === 1 ? thing[1] : thing[2];
+  const tray = $('#cTray'), spans = k => Array.from({ length: k }, () => `<span>${thing[0]}</span>`).join('');
+  let k, line, zh;
+  if (L === 3 && Math.random() < 0.7) {
+    const a = 1 + rnd(4), b = 1 + rnd(3); k = a + b;
+    line = `${cap(NUMW[a])} ${pl(a)} and ${NUMW[b]} more. How many ${thing[2]}?`;
+    zh = `${a} 個${thing[3]}，再加 ${b} 個，一共有幾個？`;
+    tray.style.setProperty('--cs', 'min(9vmin,9vh)');
+    tray.innerHTML = `<div class="grp">${spans(a)}</div><b class="plus">+</b><div class="grp">${spans(b)}</div>`;
+  } else {
+    const max = L === 1 ? 5 : 10;
+    do { k = 1 + rnd(max); } while (k === C.last);
+    line = `How many ${thing[2]}?`;
+    zh = `有幾個${thing[3]}？`;
+    tray.style.setProperty('--cs', k > 6 ? 'min(9vmin,9vh)' : 'min(12vmin,12vh)');
+    tray.innerHTML = spans(k);
+  }
+  C.last = k;
+  C.cur = { k, thing, line, tries: 0 };
+  C.busy = false;
+  $('#cPrompt').textContent = line;
+  $('#cZh').textContent = zh;
+  dots($('#cDots'), ROUND, C.q);
+  const nums = new Set([k]);
+  const lo = Math.max(1, k - 2), hi = Math.min(10, k + 2);
+  while (nums.size < 3) nums.add(lo + rnd(hi - lo + 1));
+  const row = $('#cChoices'); row.innerHTML = '';
+  shuffle([...nums]).forEach(v => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toy choice'; b.setAttribute('aria-label', String(v));
+    b.innerHTML = `<span class="numtxt">${v}</span>`;
+    b.addEventListener('click', () => countTap(b, v));
+    row.appendChild(b);
+  });
+  say(line);
+}
+async function countAloud(upto, n) {
+  const spans = [...document.querySelectorAll('#cTray span')];
+  for (let i = 0; i < upto; i++) {
+    if (n !== NAV) return;
+    spans.forEach(s => s.classList.remove('lit'));
+    spans[i].classList.add('lit'); Sfx.tap();
+    await say(cap(NUMW[i + 1]) + '!', 1.1);
+  }
+}
+async function countTap(btn, v) {
+  if (C.busy) return;
+  const { k, thing } = C.cur, n = NAV;
+  C.busy = true;
+  if (v === k) {
+    if (C.cur.tries === 0) C.good++;
+    btn.classList.add('right'); fx(btn, 'bounce'); Sfx.good();
+    await countAloud(k, n);
+    if (n !== NAV) return;
+    C.q++; dots($('#cDots'), ROUND, C.q); confetti(14);
+    await say(`${cap(NUMW[k])} ${k === 1 ? thing[1] : thing[2]}! ${pick(PRAISE)}`);
+    await wait(300);
+    if (n !== NAV) return;
+    C.q >= ROUND ? reward(startCount, roundDone('count', C.good, ROUND), 'count') : countNext();
+  } else {
+    C.cur.tries++;
+    fx(btn, 'wiggle'); Sfx.bad();
+    await say(`That's ${NUMW[v]}. Let's count together!`);
+    await countAloud(k, n);
+    if (n !== NAV) return;
+    document.querySelectorAll('#cTray span').forEach(s => s.classList.remove('lit'));
+    C.busy = false;
+  }
+}
+
+/* ================= AVATAR: data ================= */
+const AV_SKIN = { 'very light': '#FFE3CF', 'light': '#F6CDAA', 'medium': '#E3AE85', 'tan': '#C08560', 'dark': '#8A5636' };
+const AV_HAIRC = { 'black': '#231B19', 'dark brown': '#3E2A1E', 'brown': '#6B4428', 'light brown': '#A8784A', 'blonde': '#E2BE6A', 'red': '#B0502C' };
+const AV_EYES = { 'black': '#1E1A18', 'dark brown': '#3B2A20', 'brown': '#6A4630', 'blue': '#3D7BC4', 'green': '#4E8E52' };
+const HAIRS = [['short', 'short hair', '短髮'], ['bob', 'bob', '鮑伯頭'], ['long', 'long hair', '長髮'], ['ponytail', 'ponytail', '馬尾'],
+  ['pigtails', 'pigtails', '雙馬尾'], ['bun', 'bun', '包包頭'], ['curly', 'curly hair', '捲髮']];
+const avatar = Object.assign({ skin: 'light', hairColor: 'black', hair: 'bob', eyes: 'dark brown', name: '', made: false }, store.get('avatar', {}));
+
+const IT = (id, slot, en, zh, price, k, c, x = {}) => Object.assign({ id, slot, en, zh, price, k, c }, x);
+const ITEMS = [
+  IT('t-yellow', 'top', 'yellow T-shirt', '黃色 T 恤', 0, 'tee', '#FFD21F'),
+  IT('t-red', 'top', 'red T-shirt', '紅色 T 恤', 10, 'tee', '#E8382F'),
+  IT('t-blue', 'top', 'blue T-shirt', '藍色 T 恤', 10, 'tee', '#2F7BE8'),
+  IT('t-green', 'top', 'green T-shirt', '綠色 T 恤', 10, 'tee', '#3DB350'),
+  IT('t-pink', 'top', 'pink T-shirt', '粉紅 T 恤', 10, 'tee', '#FF7EB6'),
+  IT('t-stripe', 'top', 'striped T-shirt', '條紋 T 恤', 15, 'tee', '#FFFFFF', { c2: '#2F7BE8' }),
+  IT('sw-purple', 'top', 'purple sweater', '紫色毛衣', 15, 'sweater', '#8B57D6'),
+  IT('sw-orange', 'top', 'orange sweater', '橘色毛衣', 15, 'sweater', '#FF8A1F'),
+  IT('d-pink', 'dress', 'pink dress', '粉紅洋裝', 20, 'dress', '#FF7EB6'),
+  IT('d-blue', 'dress', 'blue dress', '藍色洋裝', 20, 'dress', '#5DA9F0'),
+  IT('d-yellow', 'dress', 'yellow dress', '黃色洋裝', 20, 'dress', '#FFD21F'),
+  IT('d-princess', 'dress', 'princess dress', '公主禮服', 40, 'dress', '#B58CF0', { sparkle: 1 }),
+  IT('b-blue', 'bottom', 'blue shorts', '藍色短褲', 0, 'shorts', '#2F7BE8', { pl: 1 }),
+  IT('b-red', 'bottom', 'red shorts', '紅色短褲', 10, 'shorts', '#E8382F', { pl: 1 }),
+  IT('b-jeans', 'bottom', 'jeans', '牛仔褲', 15, 'pants', '#3D5A99', { pl: 1 }),
+  IT('b-brown', 'bottom', 'brown pants', '咖啡色長褲', 10, 'pants', '#8B5A2B', { pl: 1 }),
+  IT('b-skirt', 'bottom', 'pink skirt', '粉紅裙子', 15, 'skirt', '#FF7EB6'),
+  IT('b-skirt2', 'bottom', 'purple skirt', '紫色裙子', 15, 'skirt', '#8B57D6'),
+  IT('s-red', 'shoes', 'red sneakers', '紅色球鞋', 0, 'sneaker', '#E8382F', { pl: 1 }),
+  IT('s-blue', 'shoes', 'blue sneakers', '藍色球鞋', 10, 'sneaker', '#2F7BE8', { pl: 1 }),
+  IT('s-pink', 'shoes', 'pink sneakers', '粉紅球鞋', 10, 'sneaker', '#FF7EB6', { pl: 1 }),
+  IT('s-boots', 'shoes', 'brown boots', '咖啡色靴子', 15, 'boot', '#8B5A2B', { pl: 1 }),
+  IT('s-rain', 'shoes', 'rain boots', '雨鞋', 15, 'boot', '#FFD21F', { pl: 1 }),
+  IT('h-cap', 'hat', 'red cap', '紅色棒球帽', 15, 'cap', '#E8382F'),
+  IT('h-sun', 'hat', 'sun hat', '遮陽帽', 15, 'sunhat', '#F2D49B'),
+  IT('h-bow', 'hat', 'pink bow', '粉紅蝴蝶結', 10, 'bow', '#FF7EB6'),
+  IT('h-bunny', 'hat', 'bunny ears', '兔耳朵', 20, 'bunny', '#FFFFFF', { pl: 1 }),
+  IT('h-cat', 'hat', 'cat ears', '貓耳朵', 20, 'catears', '#3A3A3A', { pl: 1 }),
+  IT('h-crown', 'hat', 'crown', '皇冠', 50, 'crown', '#FFC42E'),
+  IT('k-blue', 'back', 'blue backpack', '藍色書包', 20, 'pack', '#2F7BE8'),
+  IT('k-pink', 'back', 'pink backpack', '粉紅書包', 20, 'pack', '#FF7EB6'),
+  IT('k-cape', 'back', 'red cape', '紅色披風', 30, 'cape', '#E8382F'),
+  IT('k-wings', 'back', 'butterfly wings', '蝴蝶翅膀', 40, 'wings', '#FFB3D9', { pl: 1 }),
+  IT('f-glasses', 'face', 'glasses', '眼鏡', 15, 'glasses', '#3A3A3A', { pl: 1 }),
+  IT('f-sun', 'face', 'sunglasses', '太陽眼鏡', 20, 'sunglasses', '#222222', { pl: 1 }),
+  IT('o-balloon', 'held', 'red balloon', '紅色氣球', 10, 'balloon', '#E8382F'),
+  IT('o-lolly', 'held', 'lollipop', '棒棒糖', 15, 'emoji', '🍭'),
+  IT('o-teddy', 'held', 'teddy bear', '泰迪熊', 25, 'emoji', '🧸'),
+  IT('o-wand', 'held', 'magic wand', '魔法棒', 30, 'wand', '#FFC42E'),
+  ...HAIRS.map(([k, en, zh]) => IT('hr-' + k, 'hair', en, zh, 15, 'hair', k, { pl: k === 'pigtails' ? 1 : 0, mass: /hair$/.test(en) }))
+];
+const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+// each tab crops the avatar to the part that changes, so a shoe card shows feet
+const SLOTS = [
+  { id: 'top', en: 'Tops', zh: '上衣', icon: '👕', vb: '30 128 140 120' },
+  { id: 'dress', en: 'Dresses', zh: '洋裝', icon: '👗', vb: '22 128 156 146' },
+  { id: 'bottom', en: 'Bottoms', zh: '褲子裙子', icon: '👖', vb: '40 196 120 90' },
+  { id: 'shoes', en: 'Shoes', zh: '鞋子', icon: '👟', vb: '56 228 88 60' },
+  { id: 'hat', en: 'Hats', zh: '帽子', icon: '👒', vb: '12 -14 176 150' },
+  { id: 'back', en: 'Bags', zh: '背包披風', icon: '🎒', vb: '6 118 188 168' },
+  { id: 'face', en: 'Glasses', zh: '眼鏡', icon: '👓', vb: '34 52 132 110' },
+  { id: 'held', en: 'Toys', zh: '玩具', icon: '🎈', vb: '74 86 136 170' },
+  { id: 'hair', en: 'Hair', zh: '髮型', icon: '💇', vb: '8 6 184 200' }
+];
+const NONE_SAY = { hat: 'No hat.', back: 'No bag.', face: 'No glasses.', held: 'No toy.' };
+const itemPhrase = it => (it.pl || it.mass || it.en === 'jeans') ? it.en : `${an(it.en)} ${it.en}`;
+const wearLine = it => (it.slot === 'hair' || it.slot === 'held') ? `I have ${itemPhrase(it)}!` : `I am wearing ${itemPhrase(it)}!`;
+
+/* ================= AVATAR: drawing (chibi, 200 × 290 units) ================= */
+const AV_VB = '-10 -22 220 312';
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16), ch = [n >> 16, (n >> 8) & 255, n & 255];
+  return '#' + ch.map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f).toString(16).padStart(2, '0')).join('');
+}
+let AVU = 0;
+function hairBack(st, H) {
+  const f = `fill="${H}"`;
+  switch (st) {
+    case 'bob': return `<path ${f} d="M40,104 Q36,42 100,40 Q164,42 160,104 Q164,138 156,152 L44,152 Q36,138 40,104 Z"/>`;
+    case 'long': return `<path ${f} d="M40,104 Q36,42 100,40 Q164,42 160,104 Q166,170 162,214 Q100,226 38,214 Q34,170 40,104 Z"/>`;
+    case 'ponytail': return `<path ${f} d="M150,74 Q196,84 188,150 Q184,180 166,170 Q178,128 146,98 Z"/><circle cx="151" cy="80" r="7" fill="#FF6A58"/>`;
+    case 'pigtails': return `<path ${f} d="M54,96 Q12,108 20,166 Q26,186 42,176 Q34,130 64,108 Z"/><path ${f} d="M146,96 Q188,108 180,166 Q174,186 158,176 Q166,130 136,108 Z"/><circle cx="55" cy="100" r="7" fill="#FF6A58"/><circle cx="145" cy="100" r="7" fill="#FF6A58"/>`;
+    case 'bun': return `<circle ${f} cx="100" cy="34" r="25"/>`;
+    case 'curly': return [[44, 104, 21], [156, 104, 21], [48, 138, 19], [152, 138, 19], [58, 64, 25], [142, 64, 25], [100, 42, 30], [76, 46, 24], [124, 46, 24]]
+      .map(([x, y, r]) => `<circle ${f} cx="${x}" cy="${y}" r="${r}"/>`).join('');
+    default: return '';
+  }
+}
+function hairFront(st, H) {
+  const f = `fill="${H}"`;
+  const cap = `<path ${f} d="M42,106 Q40,42 100,40 Q160,42 158,106 Q150,82 136,72 Q120,88 98,82 Q76,90 60,78 Q48,88 42,106 Z"/>`;
+  const swept = `<path ${f} d="M42,106 Q40,42 100,40 Q160,42 158,106 Q152,78 124,66 Q94,60 72,70 Q52,82 42,106 Z"/>`;
+  const shine = '<path d="M64,60 Q80,48 98,47" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  let o;
+  switch (st) {
+    case 'short': o = cap + `<path ${f} d="M96,44 Q102,24 118,30 Q106,34 106,46 Z"/>`; break;
+    case 'bob': o = cap + `<path ${f} d="M42,100 Q38,132 48,152 L60,152 Q52,126 56,96 Z"/><path ${f} d="M158,100 Q162,132 152,152 L140,152 Q148,126 144,96 Z"/>`; break;
+    case 'long': o = cap + `<path ${f} d="M42,100 Q34,150 44,192 L58,190 Q50,140 56,96 Z"/><path ${f} d="M158,100 Q166,150 156,192 L142,190 Q150,140 144,96 Z"/>`; break;
+    case 'ponytail': case 'bun': o = swept; break;
+    case 'curly': o = cap + [[60, 80, 12], [80, 76, 13], [100, 74, 13], [120, 76, 13], [140, 80, 12]].map(([x, y, r]) => `<circle ${f} cx="${x}" cy="${y}" r="${r}"/>`).join(''); break;
+    default: o = cap;
+  }
+  return o + shine;
+}
+function avatarSVG(av, w, vb) {
+  const S = AV_SKIN[av.skin] || AV_SKIN.light, H = AV_HAIRC[av.hairColor] || AV_HAIRC.black, E = AV_EYES[av.eyes] || AV_EYES['dark brown'];
+  const g = s => (w[s] && ITEM[w[s]]) || null;
+  const hairIt = g('hair'), hair = hairIt ? hairIt.c : av.hair;
+  const dress = g('dress'), top = dress ? null : (g('top') || ITEM['t-yellow']), bottom = dress ? null : g('bottom');
+  const shoes = g('shoes'), hat = g('hat'), back = g('back'), face = g('face'), held = g('held');
+  const o = [];
+  // things behind the body
+  if (back) {
+    const c = back.c, d = shade(c, -0.2);
+    if (back.k === 'pack') o.push(`<rect x="52" y="156" width="96" height="66" rx="16" fill="${c}" stroke="${d}" stroke-width="2"/>`);
+    if (back.k === 'cape') o.push(`<path d="M66,154 L134,154 L158,258 Q100,270 42,258 Z" fill="${c}" stroke="${d}" stroke-width="2"/>`);
+    if (back.k === 'wings') o.push(`<g fill="${c}" fill-opacity=".92" stroke="${d}" stroke-width="2"><ellipse cx="54" cy="170" rx="30" ry="40" transform="rotate(-28 54 170)"/><ellipse cx="146" cy="170" rx="30" ry="40" transform="rotate(28 146 170)"/><ellipse cx="60" cy="220" rx="19" ry="24" transform="rotate(22 60 220)"/><ellipse cx="140" cy="220" rx="19" ry="24" transform="rotate(-22 140 220)"/></g><circle cx="46" cy="160" r="6" fill="#fff" opacity=".7"/><circle cx="154" cy="160" r="6" fill="#fff" opacity=".7"/>`);
+  }
+  o.push(hairBack(hair, H));
+  // legs, bottoms, shoes
+  o.push(`<rect x="80" y="212" width="16" height="58" rx="7" fill="${S}"/><rect x="104" y="212" width="16" height="58" rx="7" fill="${S}"/>`);
+  if (bottom) {
+    const c = bottom.c, d = shade(c, -0.18);
+    const p = { shorts: 'M62,210 L138,210 L140,240 L103,240 L100,226 L97,240 L60,240 Z', pants: 'M62,210 L138,210 L135,266 L103,266 L100,230 L97,266 L65,266 Z', skirt: 'M64,208 L136,208 L150,246 Q100,256 50,246 Z' }[bottom.k];
+    o.push(`<path d="${p}" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>`);
+  }
+  if (shoes) {
+    const c = shoes.c, d = shade(c, -0.25);
+    if (shoes.k === 'boot') o.push(`<g fill="${c}" stroke="${d}" stroke-width="2"><rect x="77" y="242" width="21" height="30" rx="5"/><ellipse cx="86" cy="272" rx="14" ry="8"/><rect x="102" y="242" width="21" height="30" rx="5"/><ellipse cx="114" cy="272" rx="14" ry="8"/></g>`);
+    else o.push(`<g fill="${c}" stroke="${d}" stroke-width="2"><ellipse cx="86" cy="271" rx="14" ry="8"/><ellipse cx="114" cy="271" rx="14" ry="8"/></g><rect x="72" y="274" width="28" height="5" rx="2.5" fill="#fff"/><rect x="100" y="274" width="28" height="5" rx="2.5" fill="#fff"/>`);
+  } else o.push(`<ellipse cx="86" cy="271" rx="11" ry="6" fill="${S}"/><ellipse cx="114" cy="271" rx="11" ry="6" fill="${S}"/>`);
+  // arms, neck, sleeves, torso
+  o.push(`<g fill="${S}"><rect x="49" y="158" width="17" height="56" rx="8.5" transform="rotate(14 57 162)"/><rect x="134" y="158" width="17" height="56" rx="8.5" transform="rotate(-14 143 162)"/><rect x="92" y="138" width="16" height="24"/></g>`);
+  if (dress) {
+    const c = dress.c, d = shade(c, -0.18);
+    o.push(`<circle cx="63" cy="166" r="12" fill="${c}" stroke="${d}" stroke-width="2"/><circle cx="137" cy="166" r="12" fill="${c}" stroke="${d}" stroke-width="2"/>`);
+    o.push(`<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><rect x="63" y="192" width="74" height="8" rx="4" fill="${d}"/><path d="M88,154 Q100,164 112,154" fill="none" stroke="${d}" stroke-width="2"/>`);
+    if (dress.sparkle) o.push(`<g fill="#fff">${[[80, 220], [118, 232], [98, 210], [70, 242], [132, 214], [104, 178]].map(([x, y]) => `<path d="M${x},${y - 5} L${x + 1.6},${y - 1.6} L${x + 5},${y} L${x + 1.6},${y + 1.6} L${x},${y + 5} L${x - 1.6},${y + 1.6} L${x - 5},${y} L${x - 1.6},${y - 1.6} Z"/>`).join('')}</g><rect x="94" y="190" width="12" height="12" rx="3" fill="#FFC42E"/>`);
+  } else {
+    const c = top.c, d = shade(c === '#FFFFFF' ? '#D8DEE4' : c, -0.18), long = top.k === 'sweater';
+    const sl = long ? 50 : 24;
+    o.push(`<g fill="${c}" stroke="${d}" stroke-width="2"><rect x="48" y="156" width="19" height="${sl}" rx="8" transform="rotate(14 57 162)"/><rect x="133" y="156" width="19" height="${sl}" rx="8" transform="rotate(-14 143 162)"/></g>`);
+    const torso = 'M64,158 Q100,149 136,158 L139,220 Q100,226 61,220 Z';
+    o.push(`<path d="${torso}" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>`);
+    if (top.c2) { const id = 'av' + (++AVU); o.push(`<clipPath id="${id}"><path d="${torso}"/></clipPath><g clip-path="url(#${id})" fill="${top.c2}">${[168, 182, 196, 210].map(y => `<rect x="55" y="${y}" width="90" height="6"/>`).join('')}</g>`); }
+    if (long) o.push(`<rect x="61" y="212" width="78" height="9" rx="4" fill="${shade(c, -0.12)}"/>`);
+    o.push(`<path d="M88,154 Q100,165 112,154" fill="none" stroke="${d}" stroke-width="2"/>`);
+  }
+  if (back && back.k === 'pack') { const d = shade(back.c, -0.22); o.push(`<path d="M76,158 Q71,186 74,212 M124,158 Q129,186 126,212" stroke="${d}" stroke-width="7" fill="none" stroke-linecap="round"/>`); }
+  if (back && back.k === 'cape') o.push('<circle cx="100" cy="158" r="6" fill="#FFC42E" stroke="#C99400" stroke-width="2"/>');
+  // held item, then hands on top so it looks gripped
+  if (held) {
+    if (held.k === 'balloon') o.push(`<path d="M156,208 Q172,170 174,142" stroke="#666" stroke-width="1.5" fill="none"/><ellipse cx="176" cy="118" rx="20" ry="24" fill="${held.c}"/><path d="M172,141 L180,141 L176,135 Z" fill="${held.c}"/><ellipse cx="169" cy="110" rx="5" ry="8" fill="#fff" opacity=".45"/>`);
+    else if (held.k === 'wand') o.push(`<path d="M155,214 L176,170" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><path d="M178,148 L182,160 L195,160 L185,168 L189,181 L178,173 L167,181 L171,168 L161,160 L174,160 Z" fill="${held.c}" stroke="#C99400" stroke-width="1.5"/>`);
+    else o.push(`<text x="166" y="226" font-size="40" text-anchor="middle">${held.c}</text>`);
+  }
+  o.push(`<circle cx="45" cy="212" r="9" fill="${S}"/><circle cx="155" cy="212" r="9" fill="${S}"/>`);
+  // head and face
+  const sd = shade(S, -0.14);
+  o.push(`<circle cx="42" cy="110" r="10" fill="${S}"/><circle cx="158" cy="110" r="10" fill="${S}"/><circle cx="42" cy="110" r="5" fill="${sd}"/><circle cx="158" cy="110" r="5" fill="${sd}"/>`);
+  o.push(`<ellipse cx="100" cy="100" rx="58" ry="54" fill="${S}"/>`);
+  o.push(`<g fill="${E}"><ellipse cx="78" cy="112" rx="7" ry="9"/><ellipse cx="122" cy="112" rx="7" ry="9"/></g><g fill="#fff"><circle cx="80.5" cy="108" r="2.7"/><circle cx="124.5" cy="108" r="2.7"/><circle cx="76.5" cy="116" r="1.2"/><circle cx="120.5" cy="116" r="1.2"/></g>`);
+  o.push(`<g fill="#FF7A7A" opacity=".35"><ellipse cx="64" cy="128" rx="9" ry="5.5"/><ellipse cx="136" cy="128" rx="9" ry="5.5"/></g><ellipse cx="100" cy="122" rx="2.6" ry="1.8" fill="${sd}"/><path d="M91,131 Q100,140 109,131" stroke="#9C4A3A" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+  o.push(`<path d="M70,97 Q78,92 86,97 M114,97 Q122,92 130,97" stroke="${H}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`);
+  o.push(hairFront(hair, H));
+  if (face) {
+    if (face.k === 'sunglasses') o.push(`<g stroke="${face.c}" stroke-width="3"><circle cx="78" cy="112" r="13" fill="${face.c}" fill-opacity=".9"/><circle cx="122" cy="112" r="13" fill="${face.c}" fill-opacity=".9"/><path d="M91,110 Q100,104 109,110" fill="none"/></g><circle cx="73" cy="107" r="3" fill="#fff" opacity=".5"/><circle cx="117" cy="107" r="3" fill="#fff" opacity=".5"/>`);
+    else o.push(`<g fill="none" stroke="${face.c}" stroke-width="3"><circle cx="78" cy="112" r="13"/><circle cx="122" cy="112" r="13"/><path d="M91,110 Q100,104 109,110"/></g>`);
+  }
+  if (hat) {
+    const c = hat.c, d = shade(c === '#FFFFFF' ? '#E6DDE6' : c, -0.2);
+    switch (hat.k) {
+      case 'cap': o.push(`<path d="M46,80 Q48,24 100,22 Q152,24 154,80 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M100,74 Q150,66 180,80 Q152,92 100,84 Z" fill="${d}"/><circle cx="100" cy="24" r="4" fill="${d}"/>`); break;
+      case 'sunhat': o.push(`<ellipse cx="100" cy="66" rx="80" ry="16" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M56,66 Q58,12 100,12 Q142,12 144,66 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M57,56 Q100,46 143,56 L143,65 Q100,56 57,65 Z" fill="#E8559A"/>`); break;
+      case 'bow': o.push(`<path d="M140,50 L118,34 L120,68 Z M140,50 L162,34 L160,68 Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><circle cx="140" cy="50" r="7" fill="${d}"/>`); break;
+      case 'bunny': o.push(`<path d="M44,76 Q100,18 156,76" stroke="#F4F0F4" stroke-width="7" fill="none"/><g fill="#fff" stroke="#E6DDE6" stroke-width="2"><ellipse cx="74" cy="12" rx="12" ry="32" transform="rotate(-12 74 40)"/><ellipse cx="126" cy="12" rx="12" ry="32" transform="rotate(12 126 40)"/></g><g fill="#FFC2D6"><ellipse cx="74" cy="14" rx="5" ry="22" transform="rotate(-12 74 40)"/><ellipse cx="126" cy="14" rx="5" ry="22" transform="rotate(12 126 40)"/></g>`); break;
+      case 'catears': o.push(`<g fill="${c}"><path d="M50,66 L58,20 L88,46 Z"/><path d="M150,66 L142,20 L112,46 Z"/></g><g fill="#FFB3C7"><path d="M58,56 L62,32 L78,46 Z"/><path d="M142,56 L138,32 L122,46 Z"/></g>`); break;
+      case 'crown': o.push(`<path d="M62,54 L68,18 L86,38 L100,10 L114,38 L132,18 L138,54 Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="42" r="5" fill="#E8382F"/><circle cx="80" cy="46" r="3.5" fill="#2F7BE8"/><circle cx="120" cy="46" r="3.5" fill="#3DB350"/>`); break;
+    }
+  }
+  return `<svg viewBox="${vb || AV_VB}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${o.join('')}</svg>`;
+}
+
+/* ================= COINS & WARDROBE ================= */
+const STARTER = ['t-yellow', 'b-blue', 's-red'];
+const DEFAULT_WEAR = { top: 't-yellow', bottom: 'b-blue', shoes: 's-red', dress: null, hat: null, back: null, face: null, held: null, hair: null };
+let coins = store.get('coins', null);
+if (typeof coins !== 'number') { coins = 20 + stickerTotal() * 5; store.set('coins', coins); }   // old stickers turn into coins
+const ownedItems = new Set(store.get('ownedItems', STARTER));
+const wear = Object.assign({}, DEFAULT_WEAR, store.get('wear', {}));
+function saveWardrobe() { store.set('coins', coins); store.set('ownedItems', [...ownedItems]); store.set('wear', wear); store.set('avatar', avatar); }
+function updateCoins() { document.querySelectorAll('.coinN').forEach(e => { e.textContent = coins; }); }
+const isOwned = it => ownedItems.has(it.id) || (it.slot === 'hair' && it.c === avatar.hair);
+function applyWear(w, it) {
+  const n = Object.assign({}, w);
+  if (it.none) n[it.slot] = null;
+  else if (it.slot === 'dress') n.dress = it.id;
+  else if (it.slot === 'top' || it.slot === 'bottom') { n[it.slot] = it.id; n.dress = null; }
+  else n[it.slot] = it.id;
+  return n;
+}
+function isWorn(it) {
+  if (it.none) return !wear[it.slot];
+  if (it.slot === 'hair') return (wear.hair ? ITEM[wear.hair].c : avatar.hair) === it.c;
+  if ((it.slot === 'top' || it.slot === 'bottom') && wear.dress) return false;
+  return wear[it.slot] === it.id;
+}
+function outfitLine() {
+  const parts = [];
+  if (wear.dress) parts.push(itemPhrase(ITEM[wear.dress]));
+  else { parts.push(itemPhrase(ITEM[wear.top] || ITEM['t-yellow'])); if (wear.bottom) parts.push(itemPhrase(ITEM[wear.bottom])); }
+  ['shoes', 'hat', 'face', 'back'].forEach(s => { if (wear[s]) parts.push(itemPhrase(ITEM[wear[s]])); });
+  const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
+  return `I am wearing ${list}!`;
+}
+function renderMe() {
+  $('#meAv').innerHTML = avatarSVG(avatar, wear);
+  $('#helloH').innerHTML = avatar.name ? `Hello, ${esc(avatar.name)}<span>!</span>` : 'Hello<span>!</span>';
+}
+$('#meBtn').addEventListener('click', () => { Sfx.tap(); openShop('closet'); });
+$('#coinBtn').addEventListener('click', () => { Sfx.tap(); openShop('shop'); });
+
+/* ================= SHOP & CLOSET ================= */
+let SH = { mode: 'closet', slot: 'top', sel: null };
+function openShop(mode) {
+  show('shop');
+  SH = { mode, slot: SH.slot || 'top', sel: null };
+  renderShop();
+  say(mode === 'shop' ? `Welcome to the shop! You have ${coins} coins.` : "Let's get dressed!");
+}
+$('#modeShop').addEventListener('click', () => { Sfx.tap(); SH.mode = 'shop'; SH.sel = null; renderShop(); say('Shop!'); });
+$('#modeCloset').addEventListener('click', () => { Sfx.tap(); SH.mode = 'closet'; SH.sel = null; renderShop(); say('Closet!'); });
+$('#mirrorAv').addEventListener('click', () => { const it = SH.sel && ITEM[SH.sel]; say(it ? `${cap(itemPhrase(it))}!` : outfitLine()); });
+$('#toMaker').addEventListener('click', () => { Sfx.tap(); openMaker(); });
+function renderShop() {
+  $('#modeShop').setAttribute('aria-pressed', String(SH.mode === 'shop'));
+  $('#modeCloset').setAttribute('aria-pressed', String(SH.mode === 'closet'));
+  $('#shopHint').hidden = avatar.made;
+  updateCoins();
+  const tabs = $('#slotTabs'); tabs.innerHTML = '';
+  SLOTS.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.setAttribute('aria-pressed', String(SH.slot === s.id));
+    b.innerHTML = `<span aria-hidden="true">${s.icon}</span>${s.en}`; b.title = s.zh;
+    b.addEventListener('click', () => { Sfx.tap(); SH.slot = s.id; SH.sel = null; renderShop(); say(s.en + '!'); });
+    tabs.appendChild(b);
+  });
+  const slot = SLOTS.find(s => s.id === SH.slot);
+  let list = ITEMS.filter(i => i.slot === SH.slot && (SH.mode === 'shop' || isOwned(i)));
+  if (SH.mode === 'closet' && NONE_SAY[SH.slot]) list = [{ none: true, slot: SH.slot, id: 'none-' + SH.slot, en: NONE_SAY[SH.slot].replace('.', '') }, ...list];
+  const box = $('#items'); box.innerHTML = '';
+  if (!list.length) box.innerHTML = '<div class="empty">Nothing here yet.<br>去商店買一件吧！🛍️</div>';
+  list.forEach(it => {
+    const own = !it.none && isOwned(it);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toy item' + (own ? ' own' : '') + (SH.sel === it.id ? ' sel' : '') + (SH.mode === 'closet' && isWorn(it) ? ' wearing' : '');
+    b.setAttribute('aria-label', `${it.en} ${it.zh || ''}`);
+    const pic = it.none ? '<span class="none" aria-hidden="true">✖</span>' : avatarSVG(avatar, applyWear(wear, it), slot.vb);
+    const tag = it.none ? '' : SH.mode === 'shop' ? (own ? '✓ 已擁有' : `<i class="coin" aria-hidden="true"></i> ${it.price}`) : '';
+    b.innerHTML = `${pic}<b>${it.en}</b>${tag ? `<span class="pr">${tag}</span>` : ''}`;
+    b.addEventListener('click', () => SH.mode === 'shop' ? shopPick(it) : wearNow(it));
+    box.appendChild(b);
+  });
+  renderMirror();
+}
+function renderMirror() {
+  const it = SH.sel ? ITEM[SH.sel] : null;
+  $('#mirrorAv').innerHTML = avatarSVG(avatar, it ? applyWear(wear, it) : wear);
+  const info = $('#mirrorInfo'); info.innerHTML = '';
+  if (SH.mode === 'shop' && it) {
+    const own = isOwned(it), rich = coins >= it.price;
+    info.innerHTML = `<div class="iname">${it.en}</div><div class="zh">${it.zh}</div>`;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toy pill buy ' + (own || rich ? 'go' : 'poor');
+    b.innerHTML = own ? '👗 Wear it 穿上' : rich ? `Buy 買 · <i class="coin" aria-hidden="true"></i> ${it.price}` : `<i class="coin" aria-hidden="true"></i> ${it.price} · 金幣不夠`;
+    b.addEventListener('click', () => buy(it));
+    info.appendChild(b);
+  } else {
+    info.innerHTML = `<div class="tip">${SH.mode === 'shop' ? 'Tap to try it on!<br><span class="zh">點衣服可以先試穿</span>' : 'Tap to wear!<br><span class="zh">點一下就換上</span>'}</div>`;
+  }
+}
+function shopPick(it) {
+  Sfx.flip(); SH.sel = it.id; renderShop();
+  say(isOwned(it) ? `${cap(itemPhrase(it))}! You have it.` : `${cap(itemPhrase(it))}! ${it.price} coins.`);
+}
+function buy(it) {
+  if (isOwned(it)) { SH.sel = null; wearNow(it); return; }
+  if (coins < it.price) { Sfx.bad(); say(`You need ${it.price - coins} more coins. Let's play a game!`); return; }
+  coins -= it.price; ownedItems.add(it.id);
+  Object.assign(wear, applyWear(wear, it)); saveWardrobe();
+  SH.sel = null; renderShop(); renderMe();
+  Sfx.win(); confetti(30);
+  say(`You bought ${itemPhrase(it)}! ${wearLine(it)}`);
+}
+function wearNow(it) {
+  Object.assign(wear, applyWear(wear, it));
+  if (it.slot === 'hair' && it.c === avatar.hair) wear.hair = null;
+  saveWardrobe(); Sfx.flip(); renderShop(); renderMe();
+  fx($('#mirrorAv'), 'bounce');
+  say(it.none ? NONE_SAY[it.slot] : wearLine(it));
+}
+
+/* ================= AVATAR MAKER (parents) + photo ================= */
+let MK = null;
+function openMaker() {
+  show('make');
+  MK = { av: Object.assign({}, avatar), glasses: wear.face === 'f-glasses' };
+  $('#mkName').value = avatar.name || '';
+  $('#mkStatus').textContent = '';
+  renderMaker(); updatePhotoUI();
+}
+function makerWear() { const w = Object.assign({}, wear, { hair: null }); w.face = MK.glasses ? 'f-glasses' : (wear.face === 'f-glasses' ? null : wear.face); return w; }
+function swatches(el, map, key) {
+  el.innerHTML = '';
+  Object.keys(map).forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sw'; b.style.background = map[k]; b.title = k; b.setAttribute('aria-label', k);
+    b.setAttribute('aria-pressed', String(MK.av[key] === k));
+    b.addEventListener('click', () => { MK.av[key] = k; renderMaker(); });
+    el.appendChild(b);
+  });
+}
+function chips(el, opts, isOn, onPick) {
+  el.innerHTML = '';
+  opts.forEach(([v, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(isOn(v)));
+    b.addEventListener('click', () => { onPick(v); renderMaker(); });
+    el.appendChild(b);
+  });
+}
+function renderMaker() {
+  $('#mkAv').innerHTML = avatarSVG(MK.av, makerWear());
+  swatches($('#mkSkin'), AV_SKIN, 'skin');
+  swatches($('#mkHairC'), AV_HAIRC, 'hairColor');
+  swatches($('#mkEyes'), AV_EYES, 'eyes');
+  chips($('#mkHair'), HAIRS.map(([k, en, zh]) => [k, `${zh} ${en}`]), v => MK.av.hair === v, v => { MK.av.hair = v; });
+  chips($('#mkGlasses'), [[false, '沒有'], [true, '有']], v => MK.glasses === v, v => { MK.glasses = v; });
+}
+$('#mkBack').addEventListener('click', () => { Sfx.tap(); openShop('closet'); });
+$('#mkDone').addEventListener('click', () => {
+  Object.assign(avatar, MK.av, { name: $('#mkName').value.trim().slice(0, 16), made: true });
+  wear.hair = null;
+  if (MK.glasses) { ownedItems.add('f-glasses'); wear.face = 'f-glasses'; } else if (wear.face === 'f-glasses') wear.face = null;
+  saveWardrobe(); renderMe();
+  openShop('closet');
+  say(`Hello${avatar.name ? ', ' + avatar.name : ''}! This is you! ${outfitLine()}`);
+});
+
+let SAMPLE = null, CAN_PHOTO = false;
+(async () => {
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      SAMPLE = await window.claude.use('sample');
+      if (SAMPLE) { const lim = await SAMPLE.limits().catch(() => null); CAN_PHOTO = !!(lim && lim.images); }
+    }
+  } catch (e) { SAMPLE = null; }
+  updatePhotoUI();
+})();
+function updatePhotoUI() {
+  $('#mkPhoto').disabled = !CAN_PHOTO;
+  $('#mkNote').textContent = CAN_PHOTO
+    ? '照片會交給 Claude 判斷膚色、髮色、髮型、眼睛顏色和有沒有戴眼鏡，再畫成卡通小人。照片不會存下來，只保存這幾個設定。第一次使用會詢問是否允許。'
+    : '要在 claude.ai 開啟這個 App 才能用照片自動產生。也可以直接用下面的選項調整。';
+}
+$('#mkPhoto').addEventListener('click', () => { if (CAN_PHOTO) $('#mkFile').click(); });
+const PHOTO_PROMPT = `A parent chose this photo of their own young child to make a cute cartoon avatar for a kids' English learning game.
+Look only at the child's visible appearance (if there are several people, use the child nearest the front).
+Reply with only JSON, for example {"skin":"light","hairColor":"black","hair":"bob","eyes":"dark brown","glasses":false}
+Allowed values:
+skin: "very light", "light", "medium", "tan", "dark"
+hairColor: "black", "dark brown", "brown", "light brown", "blonde", "red"
+hair: "short", "bob", "long", "ponytail", "pigtails", "bun", "curly"
+eyes: "black", "dark brown", "brown", "blue", "green"
+glasses: true or false
+If no person is visible, reply {"error":"no_person"}.`;
+$('#mkFile').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f || !SAMPLE) return;
+  const st = $('#mkStatus'), btn = $('#mkPhoto');
+  btn.disabled = true; st.textContent = '🔍 正在看照片，大約要 10–30 秒…';
+  try {
+    const r = await SAMPLE.json(PHOTO_PROMPT, { images: [f], cache: false });
+    if (!r || typeof r !== 'object' || r.error) { st.textContent = '照片裡找不到小朋友，請換一張清楚的正面照片。'; return; }
+    if (r.skin in AV_SKIN) MK.av.skin = r.skin;
+    if (r.hairColor in AV_HAIRC) MK.av.hairColor = r.hairColor;
+    if (HAIRS.some(h => h[0] === r.hair)) MK.av.hair = r.hair;
+    if (r.eyes in AV_EYES) MK.av.eyes = r.eyes;
+    if (typeof r.glasses === 'boolean') MK.glasses = r.glasses;
+    renderMaker();
+    st.textContent = '✨ 完成了！不像的地方可以用下面的選項微調，最後按「完成」。';
+    say('Ta-da! Is this you?');
+  } catch (err) {
+    const code = err && err.code;
+    const msg = {
+      not_granted: '沒有允許 Claude 看照片，請用下面的選項手動調整。', sampling_disabled: '這個帳號目前不能使用 Claude 分析照片，請手動調整。',
+      images_unavailable: '這裡不能傳送照片，請手動調整。', image_rejected: '這張照片讀不到，請換一張 JPG 或 PNG 照片。',
+      rate_limited: '使用太頻繁了，請過一會兒再試。', refused: '這張照片無法分析，請換一張。', cancelled: ''
+    }[code];
+    st.textContent = msg !== undefined ? msg : '分析失敗了，可以再試一次，或用下面的選項手動調整。';
+    if (code === 'not_granted' || code === 'sampling_disabled' || code === 'images_unavailable') { CAN_PHOTO = false; updatePhotoUI(); }
+  } finally {
+    btn.disabled = !CAN_PHOTO;
+  }
+});
+
+/* ================= PARENT SETTINGS (long-press the gear) ================= */
+function seg(el, key, opts, after) {
+  el.innerHTML = '';
+  opts.forEach(([v, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.setAttribute('aria-pressed', String(settings[key] === v));
+    b.addEventListener('click', () => {
+      settings[key] = v; saveSettings();
+      el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (after) after(v);
+    });
+    el.appendChild(b);
+  });
+}
+function fillVoices() {
+  const sel = $('#setVoice'); if (!sel) return;
+  const vs = Speech.voices;
+  sel.innerHTML = '<option value="">自動選擇（推薦）</option>' +
+    vs.map(v => `<option value="${v.name.replace(/"/g, '&quot;')}">${v.name.replace(/</g, '&lt;')} (${v.lang})</option>`).join('');
+  sel.value = vs.some(v => v.name === settings.voice) ? settings.voice : '';
+  const none = !Speech.ok || vs.length === 0;
+  $('#noVoice2').hidden = !none;
+}
+onVoices = () => { fillVoices(); $('#noVoice').hidden = !(Speech.ok === false || Speech.voices.length === 0) || !voicesSettled; };
+function lvlInfo() {
+  const names = { find: '找一找', prep: '在哪裡', pop: '戳氣球', abc: 'ABC', read: '認讀', odd: '哪個不一樣', memo: '翻翻牌', count: '數一數' };
+  $('#lvlInfo').textContent = settings.level === 'auto'
+    ? '目前等級：' + Object.keys(names).map(k => `${names[k]} ${'⭐'.repeat(levels[k] || 1)}`).join('、') + '。一輪 5 題答對 4 題以上會升級，錯 3 題以上會降級。'
+    : '所有遊戲固定在這個難度。';
+}
+function openParent() {
+  Speech.stop();
+  fillVoices();
+  seg($('#setRate'), 'rate', [[0.7, '很慢'], [0.85, '慢一點'], [1, '正常']], () => say('Hello! I am a cat.'));
+  seg($('#setLevel'), 'level', [['auto', '自動'], [1, '⭐ 簡單'], [2, '⭐⭐ 中等'], [3, '⭐⭐⭐ 挑戰']], () => { lvlInfo(); renderHome(); });
+  lvlInfo();
+  seg($('#setZh'), 'zh', [[true, '顯示'], [false, '隱藏']], setZh);
+  $('#ov-parent').hidden = false;
+  $('#pClose').focus();
+}
+$('#setVoice').addEventListener('change', e => { settings.voice = e.target.value; saveSettings(); Speech.choose(); say('Hello! Let’s play!'); });
+$('#testVoice').addEventListener('click', () => say('Hello! Where is the cat?'));
+$('#pClose').addEventListener('click', () => { $('#ov-parent').hidden = true; });
+$('#ov-parent').addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); $('#ov-parent').hidden = true; } });
+let armT = 0;
+$('#resetStk').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains('armed')) {
+    b.classList.add('armed'); b.textContent = '再按一次，確定清除';
+    clearTimeout(armT); armT = setTimeout(() => { b.classList.remove('armed'); b.textContent = '清除金幣和衣服'; }, 3000);
+    return;
+  }
+  clearTimeout(armT);
+  coins = 20; ownedItems.clear(); STARTER.forEach(id => ownedItems.add(id));
+  Object.keys(wear).forEach(k => { wear[k] = DEFAULT_WEAR[k]; });
+  saveWardrobe(); updateCoins(); renderMe();
+  b.classList.remove('armed'); b.textContent = '已清除';
+  setTimeout(() => { b.textContent = '清除金幣和衣服'; }, 1500);
+});
+
+$('#addCoins').addEventListener('click', () => { coins += 10; saveWardrobe(); updateCoins(); Sfx.good(); say('Ten coins! Good job!'); });
+
+(() => {
+  const gear = $('#gear'); let raf = 0, t0 = 0, hintT = 0;
+  const reset = () => { cancelAnimationFrame(raf); raf = 0; gear.style.setProperty('--p', 0); };
+  gear.addEventListener('pointerdown', e => {
+    e.preventDefault(); t0 = performance.now();
+    const tick = () => {
+      const p = Math.min(1, (performance.now() - t0) / 1500);
+      gear.style.setProperty('--p', p);
+      if (p >= 1) { reset(); openParent(); } else raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  });
+  const early = () => {
+    if (!raf) return;
+    reset();
+    const h = $('#holdHint'); h.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { h.hidden = true; }, 2200);
+  };
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => gear.addEventListener(ev, early));
+  gear.addEventListener('contextmenu', e => e.preventDefault());
+  gear.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openParent(); } });
+})();
+
+/* ================= START ================= */
+$('#startBtn').addEventListener('click', () => {
+  Sfx.unlock();
+  // iOS needs the first utterance inside the tap itself
+  say(`Hello${avatar.name ? ' ' + avatar.name : ''}! Let's play!`);
+  $('#ov-start').hidden = true;
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) Speech.stop(); });
+
+setZh();
+renderHome();
+renderMe();
+updateCoins();
+show('home');
+// voices load late in some browsers; only warn after giving them a moment
+setTimeout(() => { voicesSettled = true; if (onVoices) onVoices(); }, 1800);
+</script>
