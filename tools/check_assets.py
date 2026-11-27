@@ -225,11 +225,73 @@ def check_packs():
     return slugs
 
 
+# ---------------------------------------------------------------- story pictures (故事繪本交辦手冊.md)
+STORY_MAX = 150 * 1024
+
+
+def check_stories():
+    index = A / "stories" / "index.json"
+    if not index.exists():
+        return
+    have = total = 0
+    for sid in json.loads(index.read_text(encoding="utf-8")):
+        meta = A / "stories" / f"{sid}.json"
+        if not meta.exists():
+            err(f"stories/{sid}.json 不見了（故事文字由 Claude 提供，請不要刪改）")
+            continue
+        st = json.loads(meta.read_text(encoding="utf-8"))
+        names = ["cover"] + [f"p{i:02d}" for i in range(1, len(st["pages"]) + 1)]
+        folder = A / "stories" / sid
+        for name in names:
+            total += 1
+            f = folder / f"{name}.webp"
+            if not f.exists():
+                continue
+            have += 1
+            info = image_info(f)
+            if not info:
+                err(f"stories/{sid}/{f.name}: 讀不到圖片格式")
+                continue
+            w, h, _, _ = info
+            if (w, h) != (1024, 768):
+                err(f"stories/{sid}/{f.name}: 尺寸 {w}×{h}，要 1024×768")
+            if f.stat().st_size > STORY_MAX:
+                err(f"stories/{sid}/{f.name}: {f.stat().st_size // 1024} KB，上限 {STORY_MAX // 1024} KB")
+        if folder.exists():
+            extra = [p.name for p in folder.iterdir() if p.is_file() and not p.name.startswith(".") and p.stem not in names]
+            if extra:
+                err(f"stories/{sid}/ 有多出來的檔案（檔名要是 cover.webp、p01.webp…）：{', '.join(extra)}")
+    print(f"  故事圖：{have}/{total}" + (" ✓" if have == total else ""))
+
+
+def check_ui():
+    folder = A / "ui"
+    if not folder.exists():
+        return
+    for f in sorted(folder.glob("*")):
+        if f.name.startswith(".") or f.is_dir():
+            continue
+        info = image_info(f) if f.suffix.lower() == ".webp" else None
+        if not info:
+            err(f"ui/{f.name}: 要是 .webp")
+            continue
+        w, h, alpha, _ = info
+        if (w, h) != (512, 512) or not alpha:
+            err(f"ui/{f.name}: 要 512×512、透明背景")
+        if f.stat().st_size > WORD_MAX:
+            err(f"ui/{f.name}: {f.stat().st_size // 1024} KB，上限 {WORD_MAX // 1024} KB")
+    games = ["words", "find", "prep", "pop", "abc", "read", "odd", "memo", "count", "say", "talk"]
+    todo = [g for g in games if not (folder / f"game-{g}.webp").exists()]
+    print(f"  遊戲按鈕圖：{len(games) - len(todo)}/{len(games)}" + (f"（還缺 {', '.join('game-' + g for g in todo)}）" if todo else " ✓"))
+
+
 def main():
     print("Hello Island 素材檢查")
     pack_slugs = check_packs()
     check_words(pack_slugs)
     check_clothes()
+    check_ui()
+    check_stories()
     for w in warnings:
         print("  ⚠", w)
     for e in errors:

@@ -1,0 +1,30 @@
+{
+  "id": "gingerbread-man",
+  "en": "The Gingerbread Man",
+  "zh": "薑餅人",
+  "level": 3,
+  "characters": [
+    { "id": "gman", "en": "the Gingerbread Man", "look": "咖啡色薑餅人，白色糖霜描邊、兩顆葡萄乾眼睛、三顆糖果鈕扣，活潑愛跑。不要模仿任何電影（例如《史瑞克》）裡的薑餅人造型" },
+    { "id": "woman", "en": "the little old woman", "look": "矮小的老奶奶，白髮包包頭、紫色洋裝、白圍裙" },
+    { "id": "man", "en": "the little old man", "look": "矮小的老爺爺，白鬍子、吊帶褲、戴眼鏡" },
+    { "id": "cow", "en": "the cow", "look": "黑白花乳牛" },
+    { "id": "horse", "en": "the horse", "look": "咖啡色的馬" },
+    { "id": "fox", "en": "the fox", "look": "橘色狐狸，瞇眼假笑、有點狡猾，但不可怕" },
+    { "id": "duck", "en": "the duck", "look": "黃色鴨子，友善" }
+  ],
+  "cover": { "scene": "薑餅人張開雙手在小路上奔跑，後面遠遠跟著老奶奶、老爺爺、乳牛和馬。" },
+  "pages": [
+    { "text": "A little old woman made a gingerbread man. She gave him two raisin eyes and three buttons.", "zh": "一位老奶奶做了一個薑餅人。她給他兩顆葡萄乾眼睛和三顆鈕扣。", "scene": "廚房桌上，老奶奶正在幫躺著的薑餅人放上葡萄乾眼睛。", "chars": ["woman", "gman"] },
+    { "text": "She put him in the oven. When she opened the door, he jumped out!", "zh": "她把他放進烤箱。一打開烤箱門，他就跳了出來！", "scene": "烤箱門打開，薑餅人跳到半空中，老奶奶嚇得往後仰。", "chars": ["woman", "gman"] },
+    { "text": "“Run, run, as fast as you can! You can't catch me, I'm the Gingerbread Man!”", "zh": "「跑啊跑，跑得快快的！你抓不到我，我是薑餅人！」", "scene": "薑餅人衝出家門，回頭做鬼臉。", "chars": ["gman"] },
+    { "text": "The old woman and the old man ran after him. But they could not catch him.", "zh": "老奶奶和老爺爺在後面追，可是抓不到他。", "scene": "小路上，老奶奶和老爺爺氣喘吁吁地追，薑餅人在前面很遠。", "chars": ["woman", "man", "gman"] },
+    { "text": "He ran past a cow. “Stop! Stop!” said the cow. But he ran faster.", "zh": "他跑過一頭乳牛。「停下來！」乳牛說。可是他跑得更快了。", "scene": "牧場邊，乳牛探出籬笆喊，薑餅人從牠面前跑過。", "chars": ["cow", "gman"] },
+    { "text": "He ran past a horse. “Stop! Stop!” said the horse. But he ran faster and faster.", "zh": "他跑過一匹馬。「停下來！」馬說。可是他越跑越快。", "scene": "馬在後面追，薑餅人跑在前面，身後有速度線。", "chars": ["horse", "gman"] },
+    { "text": "Then he came to a river. “Oh no! I can't swim!”", "zh": "然後他來到一條河邊。「糟糕！我不會游泳！」", "scene": "薑餅人站在河邊，看著水流，雙手抱頭。", "chars": ["gman"] },
+    { "text": "A fox came by. “Jump on my back,” said the fox. “I will take you across.”", "zh": "一隻狐狸走過來。「跳到我背上，」狐狸說，「我載你過河。」", "scene": "狐狸蹲在河邊，瞇眼笑著；薑餅人有點猶豫。", "chars": ["fox", "gman"] },
+    { "text": "The Gingerbread Man looked at the fox's big teeth. “No, thank you, Mr. Fox!”", "zh": "薑餅人看著狐狸的大牙齒。「不用了，謝謝你，狐狸先生！」", "scene": "狐狸張嘴笑，露出牙齒（可愛化，不要畫得兇）；薑餅人後退一步揮手拒絕。", "chars": ["fox", "gman"] },
+    { "text": "Just then, a duck swam by. “Hop on, little friend!” said the duck.", "zh": "這時候，一隻鴨子游過來。「上來吧，小朋友！」鴨子說。", "scene": "黃色鴨子在河裡游過來微笑，薑餅人高興地指著牠；狐狸在岸邊失望。", "chars": ["duck", "gman", "fox"] },
+    { "text": "The duck took him across the river. “Thank you, Duck!”", "zh": "鴨子載他過了河。「謝謝你，鴨子！」", "scene": "薑餅人坐在鴨子背上過河，對岸開滿花。", "chars": ["duck", "gman"] },
+    { "text": "And the Gingerbread Man ran on and on. Nobody could catch him!", "zh": "薑餅人一直跑、一直跑。沒有人抓得到他！", "scene": "夕陽下的山坡小路，薑餅人開心地跑向遠方，回頭揮手。", "chars": ["gman"] }
+  ]
+}

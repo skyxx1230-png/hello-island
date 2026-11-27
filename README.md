@@ -17,6 +17,10 @@
 
 **獎勵**：玩完一輪得到金幣，可以在商店買衣服和配件，替自己的 Q 版小人換裝。每樣東西都用英文標示，點一下會唸出來。
 
+**開口說**：單字卡的 🎤 會錄下孩子的聲音再放給她聽；「Say it!」用語音辨識聽她說單字、片語、句子和回答問題；「Talk」是 8 個情境對話（交朋友、商店、點心、餐廳、公園、看醫生、生日、上學），⭐1–2 點選回答，⭐3 以上用說的。語音辨識需要網路，在 iPad Safari、Android Chrome 和電腦 Chrome 可用；claude.ai 版通常不能用麥克風。
+
+**故事繪本**（製作中）：5 本英文故事的文字在 `assets/stories/*.json`，插圖照 `故事繪本交辦手冊.md` 交給 AI 代理畫，`tools/finalize_stories.py` 轉檔，預覽頁 `tools/preview.html?view=stories`。
+
 ## 使用方式
 
 - 用平板的 Safari（iPad）或 Chrome（Android）打開網址，再「加入主畫面」。

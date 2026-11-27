@@ -1,0 +1,26 @@
+{
+  "id": "turtle-and-rabbit",
+  "en": "The Turtle and the Rabbit",
+  "zh": "龜兔賽跑",
+  "level": 2,
+  "characters": [
+    { "id": "rabbit", "en": "Rabbit", "look": "白色兔子，長耳朵，穿紅色運動背心，很驕傲" },
+    { "id": "turtle", "en": "Turtle", "look": "綠色陸龜（不是海龜，四隻腳走路），戴藍色頭帶，慢慢的、很有毅力" },
+    { "id": "bird", "en": "the bird", "look": "藍色小鳥，當裁判，脖子掛哨子" },
+    { "id": "friends", "en": "the animals", "look": "來加油的動物觀眾：小鴨、青蛙、松鼠、小豬（配角，小小的）" }
+  ],
+  "cover": { "scene": "起跑線上，兔子擺出衝刺姿勢、烏龜慢慢準備，小鳥裁判在中間；遠方山丘上有終點的彩帶（彩帶上不能有字）。" },
+  "pages": [
+    { "text": "Rabbit was very fast. “I'm the fastest!” he said.", "zh": "兔子跑得很快。「我是最快的！」牠說。", "scene": "兔子在草地上飛快地跑，身後有速度線，表情得意。", "chars": ["rabbit"] },
+    { "text": "Turtle was very slow. “Let's have a race,” said Turtle.", "zh": "烏龜走得很慢。「我們來比賽吧。」烏龜說。", "scene": "烏龜慢慢走到兔子面前，認真地伸出手。", "chars": ["turtle", "rabbit"] },
+    { "text": "Rabbit laughed. “You? You are so slow!”", "zh": "兔子哈哈大笑。「你？你那麼慢！」", "scene": "兔子抱著肚子大笑，烏龜沒有生氣，只是微笑。", "chars": ["rabbit", "turtle"] },
+    { "text": "All the animals came to watch. “Ready, set, go!” said the bird.", "zh": "所有動物都來看比賽。「預備，開始！」小鳥說。", "scene": "起跑線，小鳥吹哨子，兔子衝出去，烏龜剛踏出第一步；觀眾動物在旁邊加油。", "chars": ["bird", "rabbit", "turtle", "friends"] },
+    { "text": "Rabbit ran fast, fast, fast! Turtle walked slow, slow, slow.", "zh": "兔子跑得快快快！烏龜走得慢慢慢。", "scene": "畫面分成前後：前方兔子已經跑很遠，後方烏龜一步一步走。", "chars": ["rabbit", "turtle"] },
+    { "text": "Rabbit looked back. Turtle was far away. “I have time for a nap,” said Rabbit.", "zh": "兔子回頭看，烏龜還好遠。「我有時間睡個午覺。」兔子說。", "scene": "兔子站在大樹下回頭看，遠方烏龜小小的；兔子打哈欠。", "chars": ["rabbit", "turtle"] },
+    { "text": "Rabbit fell asleep under a tree.", "zh": "兔子在大樹下睡著了。", "scene": "兔子躺在樹蔭下熟睡，嘴角流口水，旁邊有蝴蝶。不要畫 Zzz 字母。", "chars": ["rabbit"] },
+    { "text": "Turtle walked and walked. He did not stop.", "zh": "烏龜一直走、一直走，都沒有停下來。", "scene": "烏龜滿頭汗、很認真地爬上小山坡。", "chars": ["turtle"] },
+    { "text": "Turtle walked past the sleeping Rabbit. Slow and steady!", "zh": "烏龜走過睡著的兔子身邊。慢慢來，不放棄！", "scene": "烏龜輕輕走過熟睡的兔子，豎起手指「噓」。", "chars": ["turtle", "rabbit"] },
+    { "text": "Rabbit woke up. “Oh no!” He ran and ran. But Turtle crossed the finish line first!", "zh": "兔子醒來了。「糟糕！」牠拚命跑，可是烏龜先抵達終點了！", "scene": "終點彩帶被烏龜衝斷，動物們歡呼；兔子在後面拚命跑、表情驚慌。", "chars": ["turtle", "rabbit", "friends"] },
+    { "text": "“Slow and steady wins the race!” Rabbit said, “Good job, Turtle!”", "zh": "「慢慢來、不放棄，就能贏得比賽！」兔子說：「烏龜，你好棒！」", "scene": "兔子和烏龜握手，烏龜戴著花圈獎牌，大家一起開心拍手。", "chars": ["rabbit", "turtle", "bird", "friends"] }
+  ]
+}

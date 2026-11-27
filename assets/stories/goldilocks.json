@@ -1,0 +1,27 @@
+{
+  "id": "goldilocks",
+  "en": "Goldilocks and the Three Bears",
+  "zh": "金髮女孩和三隻熊",
+  "level": 3,
+  "characters": [
+    { "id": "goldilocks", "en": "Goldilocks", "look": "約 6 歲女孩，金色捲髮、藍色洋裝、白色襪子和紅鞋，好奇心很重" },
+    { "id": "papa", "en": "Papa Bear", "look": "最大的咖啡色熊，穿綠色毛衣，低沉溫和" },
+    { "id": "mama", "en": "Mama Bear", "look": "中等大小的咖啡色熊，繫粉紅色圍裙" },
+    { "id": "baby", "en": "Baby Bear", "look": "最小的淺咖啡色小熊，穿紅色 T 恤，很可愛" }
+  ],
+  "cover": { "scene": "樹林裡一間小木屋，三隻熊在門口，小女孩躲在樹後面看。三隻熊一大、一中、一小，大小差別要明顯。" },
+  "pages": [
+    { "text": "Three bears lived in a little house in the woods: Papa Bear, Mama Bear and Baby Bear.", "zh": "樹林裡的小房子住著三隻熊：熊爸爸、熊媽媽和熊寶寶。", "scene": "三隻熊在小木屋門口站成一排，從大到小。", "chars": ["papa", "mama", "baby"] },
+    { "text": "The porridge was too hot. So the bears went for a walk.", "zh": "粥太燙了，所以三隻熊出去散步。", "scene": "餐桌上有大、中、小三碗冒著熱氣的粥；三隻熊走出門口，熊寶寶揮手。", "chars": ["papa", "mama", "baby"] },
+    { "text": "A girl named Goldilocks came to the house. Knock, knock! Nobody was home.", "zh": "一個叫金髮女孩的小女生來到小屋。叩叩！沒有人在家。", "scene": "金髮女孩站在門口敲門，門微微打開，屋裡沒人。", "chars": ["goldilocks"] },
+    { "text": "She tasted the big bowl. “Too hot!” She tasted the middle bowl. “Too cold!”", "zh": "她吃了一口大碗的粥：「太燙了！」又吃了一口中碗：「太冷了！」", "scene": "金髮女孩拿著湯匙，對大碗皺眉吐舌頭（燙），中碗旁邊畫一點冷冷的藍色線條。", "chars": ["goldilocks"] },
+    { "text": "She tasted the little bowl. “Just right!” And she ate it all up.", "zh": "她吃了一口小碗：「剛剛好！」然後全部吃光光。", "scene": "金髮女孩捧著空的小碗，滿足地笑。", "chars": ["goldilocks"] },
+    { "text": "She sat in the big chair. “Too hard!” She sat in the middle chair. “Too soft!”", "zh": "她坐上大椅子：「太硬了！」再坐中椅子：「太軟了！」", "scene": "客廳有大、中、小三張椅子；金髮女孩陷進軟軟的中椅子裡，表情好笑。", "chars": ["goldilocks"] },
+    { "text": "She sat in the little chair. “Just right!” But… CRACK! The chair broke!", "zh": "她坐上小椅子：「剛剛好！」可是……喀啦！椅子壞了！", "scene": "小椅子斷成兩半，金髮女孩跌坐在地上，驚訝張大嘴。不要畫出「CRACK」字樣，用斷裂線條表現。", "chars": ["goldilocks"] },
+    { "text": "Upstairs, the little bed was just right. She fell asleep.", "zh": "樓上的小床剛剛好，她就睡著了。", "scene": "臥室有大、中、小三張床，金髮女孩在最小的床上熟睡，旁邊月亮從窗戶照進來。不要畫 Zzz 字母。", "chars": ["goldilocks"] },
+    { "text": "The bears came home. “Someone ate my porridge!” cried Baby Bear.", "zh": "三隻熊回家了。「有人把我的粥吃光了！」熊寶寶哭著說。", "scene": "三隻熊在餐桌旁，熊寶寶拿著空碗難過，熊爸爸和熊媽媽很驚訝。", "chars": ["papa", "mama", "baby"] },
+    { "text": "“And someone broke my chair!” “Someone is sleeping in my bed!”", "zh": "「還有人把我的椅子弄壞了！」「有人睡在我的床上！」", "scene": "三隻熊站在小床旁邊，看著熟睡的金髮女孩，熊寶寶指著她。", "chars": ["papa", "mama", "baby", "goldilocks"] },
+    { "text": "Goldilocks woke up. “Oh no! I'm sorry!” she said. Then she ran home.", "zh": "金髮女孩醒來了。「糟糕！對不起！」她說完就跑回家了。", "scene": "金髮女孩跳下床，雙手合十說對不起；三隻熊表情是驚訝但不生氣。", "chars": ["goldilocks", "papa", "mama", "baby"] },
+    { "text": "Goldilocks learned her lesson. Never go into a stranger's house!", "zh": "金髮女孩學到了：不可以隨便進別人的家！", "scene": "金髮女孩在自己家門口抱著媽媽（媽媽只畫背影或側面），遠方樹林裡的小木屋。", "chars": ["goldilocks"] }
+  ]
+}

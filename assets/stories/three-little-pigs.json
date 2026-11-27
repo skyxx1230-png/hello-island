@@ -1,0 +1,27 @@
+{
+  "id": "three-little-pigs",
+  "en": "The Three Little Pigs",
+  "zh": "三隻小豬",
+  "level": 2,
+  "characters": [
+    { "id": "pig1", "en": "the first pig", "look": "粉紅小豬，戴黃色草帽、穿黃色吊帶褲，有點懶洋洋、愛笑" },
+    { "id": "pig2", "en": "the second pig", "look": "粉紅小豬，穿綠色 T 恤和咖啡色短褲，手上常拿小木棍" },
+    { "id": "pig3", "en": "the third pig", "look": "粉紅小豬，穿藍色連身工作服、戴黃色工地帽，認真勤勞" },
+    { "id": "wolf", "en": "the big bad wolf", "look": "灰色大野狼，大鼻子、尾巴蓬蓬，表情誇張好笑、不可怕，沒有尖牙特寫和血" }
+  ],
+  "cover": { "scene": "三隻小豬在紅磚房子前開心揮手，旁邊樹後面大野狼探頭偷看。藍天、綠草地。" },
+  "pages": [
+    { "text": "Once upon a time, there were three little pigs.", "zh": "從前從前，有三隻小豬。", "scene": "三隻小豬並排站在小山坡上揮手，每隻的衣服顏色要清楚分得出來。", "chars": ["pig1", "pig2", "pig3"] },
+    { "text": "The first pig made a house of straw.", "zh": "第一隻小豬用稻草蓋房子。", "scene": "第一隻小豬抱著一大捆稻草，旁邊是一間黃色稻草小屋，很快就蓋好了，牠躺在屋前休息。", "chars": ["pig1"] },
+    { "text": "The second pig made a house of sticks.", "zh": "第二隻小豬用木棍蓋房子。", "scene": "第二隻小豬拿著木棍，旁邊是一間用細木棍綁成的小屋。", "chars": ["pig2"] },
+    { "text": "The third pig made a house of bricks. It was hard work!", "zh": "第三隻小豬用磚頭蓋房子，好辛苦喔！", "scene": "第三隻小豬滿頭大汗地砌紅磚，房子蓋到一半，旁邊有一疊磚頭和一桶水泥。", "chars": ["pig3"] },
+    { "text": "Then a big bad wolf came. “Little pig, little pig, let me come in!”", "zh": "後來，大野狼來了。「小豬小豬，讓我進去！」", "scene": "大野狼站在稻草屋門前敲門，第一隻小豬從窗戶探頭，嚇一跳。", "chars": ["wolf", "pig1"] },
+    { "text": "“No, no, no!” said the first pig. So the wolf huffed and puffed and blew the straw house down!", "zh": "「不行不行！」第一隻小豬說。大野狼用力一吹，把稻草屋吹倒了！", "scene": "大野狼鼓起臉頰用力吹氣（畫風的線條表示），稻草四處飛散，第一隻小豬抱頭往外跑。", "chars": ["wolf", "pig1"] },
+    { "text": "The first pig ran to the stick house.", "zh": "第一隻小豬跑到木棍屋。", "scene": "第一隻小豬跑向木棍屋，第二隻小豬在門口招手叫牠快進來。", "chars": ["pig1", "pig2"] },
+    { "text": "“Little pigs, little pigs, let me come in!” “No, no, no!” The wolf huffed and puffed and blew the stick house down!", "zh": "「小豬小豬，讓我進去！」「不行不行！」大野狼用力一吹，把木棍屋也吹倒了！", "scene": "木棍四處飛起，兩隻小豬一起往外跑，大野狼在後面鼓著臉吹氣。", "chars": ["wolf", "pig1", "pig2"] },
+    { "text": "The two pigs ran to the brick house.", "zh": "兩隻小豬跑到磚頭屋。", "scene": "已經蓋好的紅磚房子，第三隻小豬打開門，兩隻小豬衝進去。", "chars": ["pig1", "pig2", "pig3"] },
+    { "text": "The wolf huffed and puffed, and huffed and puffed. But he could not blow the brick house down!", "zh": "大野狼吹了又吹、吹了又吹，可是磚頭屋怎麼吹都吹不倒！", "scene": "大野狼吹到臉紅、累得喘氣，磚頭屋一動也不動；三隻小豬在窗戶裡偷笑。", "chars": ["wolf", "pig1", "pig2", "pig3"] },
+    { "text": "The wolf climbed down the chimney… SPLASH! He fell into a big pot of cold water!", "zh": "大野狼從煙囪爬下來……撲通！掉進一大鍋冷水裡！", "scene": "屋內：壁爐上有一個大鍋子，大野狼掉進去濺起水花，表情驚嚇好笑。水是冷水，不要畫火或煮沸的樣子。三隻小豬在旁邊。", "chars": ["wolf", "pig1", "pig2", "pig3"] },
+    { "text": "“Brrr!” The wolf ran away and never came back. The three little pigs were safe and happy!", "zh": "「好冷！」大野狼逃走了，再也沒有回來。三隻小豬平安又快樂！", "scene": "遠方大野狼濕答答地跑走；前景三隻小豬在磚頭屋前手牽手跳舞。", "chars": ["wolf", "pig1", "pig2", "pig3"] }
+  ]
+}

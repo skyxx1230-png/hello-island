@@ -15,6 +15,14 @@
   #sum{margin-left:auto;color:var(--soft)}
   main{padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
   main.words{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  main.stories{grid-template-columns:1fr}
+  .pages{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:10px}
+  .page{background:#F7FAFC;border-radius:12px;padding:8px}
+  .page .pic{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#E3ECF2;display:grid;place-items:center;color:#8A9AA8;font-size:14px;text-align:center;padding:0}
+  .page .pic img{width:100%;height:100%;object-fit:contain;display:block}
+  .page .txt{font:600 17px/1.35 system-ui,sans-serif;margin:8px 2px 4px}
+  .page .scene{font-size:13px;color:#5A6B7A;line-height:1.5}
+  .page.err{outline:3px solid var(--bad)}
   .card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 0 #cfe3ef}
   .card.err{outline:3px solid var(--bad)}
   .card h3{margin:0 0 2px;font-size:16px}
@@ -38,6 +46,7 @@
   <h1>🏝️ 素材預覽</h1>
   <button id="tClothes" aria-pressed="true">👗 衣服 clothes</button>
   <button id="tWords" aria-pressed="false">🖼️ 單字圖 words</button>
+  <button id="tStories" aria-pressed="false">📚 故事 stories</button>
   <select id="src" title="衣服來源">
     <option value="../assets/clothes/">assets/clothes/（新做的）</option>
     <option value="../assets/_template/examples/">_template/examples/（格式範例）</option>
@@ -185,6 +194,42 @@ async function showWords() {
   render(cards, `完成 ${done} / ${rows.length} 張`, 'words');
 }
 
+/* ---------------- stories ---------------- */
+async function storyImg(id, name) {
+  const src = `../assets/stories/${id}/${name}.webp`;
+  try {
+    const r = await fetch(src, { cache: 'no-store' });
+    if (!r.ok) return null;
+    const blob = await r.blob(), warn = [];
+    if (blob.size > 150 * 1024) warn.push(`${Math.round(blob.size / 1024)} KB，上限 150 KB`);
+    const img = new Image(); img.src = URL.createObjectURL(blob); await img.decode();
+    if (img.naturalWidth !== 1024 || img.naturalHeight !== 768) warn.push(`尺寸 ${img.naturalWidth}×${img.naturalHeight}，要 1024×768`);
+    return { src: img.src, warn };
+  } catch (e) { return null; }
+}
+async function showStories() {
+  let ids;
+  try { ids = await (await fetch('../assets/stories/index.json', { cache: 'no-store' })).json(); }
+  catch (e) { $('#out').innerHTML = `<div class="hint">讀不到 assets/stories/index.json：${esc(e.message)}</div>`; return; }
+  let have = 0, total = 0;
+  const cards = [];
+  for (const id of ids) {
+    const st = await (await fetch(`../assets/stories/${id}.json`, { cache: 'no-store' })).json();
+    const pages = [{ name: 'cover', text: st.en, zh: st.zh, scene: st.cover.scene }, ...st.pages.map((p, i) => ({ name: 'p' + String(i + 1).padStart(2, '0'), ...p }))];
+    let bad = false;
+    const html = (await Promise.all(pages.map(async p => {
+      const f = await storyImg(id, p.name); total++; if (f) have++;
+      const err = !f || f.warn.length; if (err) bad = true;
+      return `<div class="page${f && f.warn.length ? ' err' : ''}"><div class="pic">${f ? `<img src="${f.src}" alt="">` : `還沒有圖<br>${esc(p.name)}.webp`}</div>
+        <div class="txt">${esc(p.text)}</div><div class="scene">${esc(p.zh || '')}<br>🎨 ${esc(p.scene)}</div>
+        ${f && f.warn.length ? `<ul class="warn">${f.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}</div>`;
+    }))).join('');
+    cards.push({ bad, html: `<div class="card"><h3>${esc(st.en)} <span class="meta">${esc(st.zh)} · ${pages.length} 張 · assets/stories/${esc(id)}/</span></h3>
+      <div class="meta">角色：${st.characters.map(c => `${esc(c.en)}（${esc(c.look)}）`).join('；')}</div><div class="pages">${html}</div></div>` });
+  }
+  render(cards, `故事圖 ${have} / ${total} 張`, 'stories');
+}
+
 function render(cards, summary, cls = '') {
   const only = $('#onlyBad').checked;
   $('#out').className = cls;
@@ -195,16 +240,18 @@ function go(v) {
   VIEW = v;
   $('#tClothes').setAttribute('aria-pressed', String(v === 'clothes'));
   $('#tWords').setAttribute('aria-pressed', String(v === 'words'));
+  $('#tStories').setAttribute('aria-pressed', String(v === 'stories'));
   $('#src').hidden = v !== 'clothes';
-  (v === 'clothes' ? showClothes() : showWords()).catch(e => { $('#out').innerHTML = `<div class="hint">出錯了：${esc(e.message)}</div>`; });
+  (v === 'clothes' ? showClothes() : v === 'stories' ? showStories() : showWords()).catch(e => { $('#out').innerHTML = `<div class="hint">出錯了：${esc(e.message)}</div>`; });
 }
 $('#tClothes').onclick = () => go('clothes');
 $('#tWords').onclick = () => go('words');
+$('#tStories').onclick = () => go('stories');
 $('#src').onchange = () => go('clothes');
 $('#onlyBad').onchange = () => go(VIEW);
 const qs = new URLSearchParams(location.search);
 if (qs.get('src') === 'examples') $('#src').selectedIndex = 1;
-loadPainter().then(p => { AV = p; go(qs.get('view') === 'words' ? 'words' : 'clothes'); })
+loadPainter().then(p => { AV = p; go(['words', 'stories'].includes(qs.get('view')) ? qs.get('view') : 'clothes'); })
   .catch(e => { $('#out').innerHTML = `<div class="hint">${esc(e.message)}<br>請在 hello-island 資料夾執行 <code>python -m http.server 8000</code>，再打開 <code>http://localhost:8000/tools/preview.html</code>。</div>`; });
 </script>
 </body>

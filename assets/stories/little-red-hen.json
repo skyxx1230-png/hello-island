@@ -1,0 +1,27 @@
+{
+  "id": "little-red-hen",
+  "en": "The Little Red Hen",
+  "zh": "小紅母雞",
+  "level": 2,
+  "characters": [
+    { "id": "hen", "en": "Little Red Hen", "look": "紅褐色母雞，紅雞冠，繫白色小圍裙，勤勞又開朗" },
+    { "id": "cat", "en": "the cat", "look": "灰色胖貓，總是在睡覺或伸懶腰" },
+    { "id": "dog", "en": "the dog", "look": "白底咖啡色斑點的小狗，常在玩球" },
+    { "id": "duck", "en": "the duck", "look": "白色鴨子、橘色嘴巴，愛在池塘邊照鏡子" },
+    { "id": "chicks", "en": "the chicks", "look": "三隻黃色小雞，母雞的寶寶（最後兩頁才出現）" }
+  ],
+  "cover": { "scene": "小紅母雞抱著一條剛烤好的麵包站在中間，貓、狗、鴨子在旁邊流口水。農場背景。" },
+  "pages": [
+    { "text": "Little Red Hen found some wheat seeds.", "zh": "小紅母雞找到一些麥子種子。", "scene": "小紅母雞低頭看著地上幾顆金黃色的種子，很開心。", "chars": ["hen"] },
+    { "text": "“Who will help me plant the seeds?” “Not I,” said the cat. “Not I,” said the dog. “Not I,” said the duck.", "zh": "「誰要幫我種種子？」「我不要。」貓說。「我不要。」狗說。「我不要。」鴨子說。", "scene": "小紅母雞拿著小鏟子問大家；貓在睡覺、狗在玩球、鴨子在照鏡子，都搖頭。", "chars": ["hen", "cat", "dog", "duck"] },
+    { "text": "“Then I will do it myself,” said Little Red Hen. And she did.", "zh": "「那我自己來。」小紅母雞說。她就自己種了。", "scene": "小紅母雞一個人在田裡挖洞種種子，太陽很大。", "chars": ["hen"] },
+    { "text": "The wheat grew tall. “Who will help me cut the wheat?” “Not I!” “Not I!” “Not I!”", "zh": "麥子長高了。「誰要幫我割麥子？」「我不要！」「我不要！」「我不要！」", "scene": "金黃色的麥田，小紅母雞拿著小鐮刀；貓、狗、鴨子在樹蔭下休息搖頭。", "chars": ["hen", "cat", "dog", "duck"] },
+    { "text": "“Then I will do it myself.” And she did.", "zh": "「那我自己來。」她就自己割了。", "scene": "小紅母雞獨自割麥子，綁成一捆一捆。", "chars": ["hen"] },
+    { "text": "“Who will help me take the wheat to the mill?” “Not I!” “Not I!” “Not I!”", "zh": "「誰要幫我把麥子送去磨坊？」「我不要！」「我不要！」「我不要！」", "scene": "小紅母雞推著一車麥子，遠方有一座風車磨坊；三個朋友在玩。", "chars": ["hen", "cat", "dog", "duck"] },
+    { "text": "“Who will help me make the bread?” “Not I!” “Not I!” “Not I!”", "zh": "「誰要幫我做麵包？」「我不要！」「我不要！」「我不要！」", "scene": "廚房裡，小紅母雞在揉麵團，身上沾滿麵粉；窗外三個朋友搖頭。", "chars": ["hen", "cat", "dog", "duck"] },
+    { "text": "She made the bread all by herself. Mmm! It smelled so good!", "zh": "她自己一個人把麵包做好了。嗯～好香喔！", "scene": "小紅母雞從烤箱拿出金黃色的麵包，香味用彎彎的線條表現。", "chars": ["hen"] },
+    { "text": "“Who will help me eat the bread?” “I will!” said the cat. “I will!” said the dog. “I will!” said the duck.", "zh": "「誰要幫我吃麵包？」「我要！」貓說。「我要！」狗說。「我要！」鴨子說。", "scene": "三個朋友衝到門口舉手，眼睛發亮、流口水。", "chars": ["hen", "cat", "dog", "duck"] },
+    { "text": "“No,” said Little Red Hen. “I did all the work. I will eat it with my chicks!”", "zh": "「不行，」小紅母雞說，「工作都是我做的，我要和我的小雞一起吃！」", "scene": "小紅母雞和三隻小雞圍著桌子開心吃麵包；門外三個朋友垂頭喪氣。", "chars": ["hen", "chicks", "cat", "dog", "duck"] },
+    { "text": "The next time, the cat, the dog and the duck said, “We will help!”", "zh": "下一次，貓、狗和鴨子都說：「我們來幫忙！」", "scene": "大家一起在田裡工作：貓拿水壺、狗拿鏟子、鴨子推小車，小紅母雞在中間笑。", "chars": ["hen", "cat", "dog", "duck"] }
+  ]
+}
