@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAIR back part: low side ponytail resting over right side -->
+<path fill="currentColor" d="M40,104 Q36,42 100,40 Q164,42 160,104 Q158,132 144,140 L56,140 Q42,132 40,104 Z"/>
+<!-- lush flowing side ponytail on the right -->
+<path fill="currentColor" d="M148,112 Q186,112 188,154 Q190,186 172,202 Q156,192 158,166 Q160,144 142,132 Z"/>
+<!-- subtle wave lines inside ponytail -->
+<path d="M168,128 Q178,152 170,178" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+<path d="M158,134 Q166,154 162,174" fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+<!-- yellow ribbon bow hair tie -->
+<g fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M156,118 L146,109 L144,122 Z M156,118 L168,111 L166,125 Z"/>
+  <circle cx="156" cy="118" r="4.5"/>
+</g>
+</svg>

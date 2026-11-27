@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- BOTTOM: purple leggings (slim fit covering legs y=208-266 with lavender star accents) -->
+<path d="M64,208 L136,208 L136,226 L122,232 L122,266 L102,266 L101,230 L99,230 L98,266 L78,266 L78,232 L64,226 Z" fill="#8B57D6" stroke="#683BB0" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#D5B8FF">
+  <circle cx="84" cy="242" r="2.2"/><circle cx="88" cy="254" r="2.2"/>
+  <circle cx="116" cy="242" r="2.2"/><circle cx="112" cy="254" r="2.2"/>
+</g>
+<rect x="78" y="261" width="20" height="5" rx="2" fill="#7544BD"/>
+<rect x="102" y="261" width="20" height="5" rx="2" fill="#7544BD"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HELD: open red umbrella held at (155,212), canopy open clearly upper-right -->
+<path d="M178,100 L154,222 Q153,230 146,229 Q141,228 142,222" fill="none" stroke="#8B5A2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="179" y1="94" x2="181" y2="86" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round"/>
+<g transform="rotate(10 178 108)">
+  <path d="M148,120 Q152,90 178,88 Q204,90 207,120 Q199,114 191,120 Q184,114 178,120 Q171,114 164,120 Q156,114 148,120 Z" fill="#E8382F" stroke="#B52720" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M178,88 Q166,102 164,119 M178,88 L178,119 M178,88 Q190,102 191,119" fill="none" stroke="#B52720" stroke-width="1.6"/>
+  <ellipse cx="167" cy="99" rx="4" ry="2.2" transform="rotate(-25 167 99)" fill="#FFFFFF" fill-opacity=".45"/>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAT: kid-friendly pirate hat with gold star (no skull) -->
+<path d="M46,66 Q100,54 154,66 L151,75 Q100,64 49,75 Z" fill="#E8382F" stroke="#B52720" stroke-width="2" stroke-linejoin="round"/>
+<path d="M26,56 Q44,24 68,26 Q84,6 100,6 Q116,6 132,26 Q156,24 174,56 Q142,66 100,62 Q58,66 26,56 Z" fill="#2E3742" stroke="#181E26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32,53 Q48,28 70,29 Q85,11 100,11 Q115,11 130,29 Q152,28 168,53" fill="none" stroke="#FFC42E" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M100,22 L104.2,32.5 L115.5,33.5 L107,41 L109.6,52 L100,46 L90.4,52 L93,41 L84.5,33.5 L95.8,32.5 Z" fill="#FFD21F" stroke="#C99400" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

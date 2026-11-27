@@ -1,0 +1,19 @@
+{
+  "id": "toys",
+  "en": "Toys",
+  "zh": "玩具",
+  "icon": "robot",
+  "question": "Find the {w}!",
+  "sentence": "I play with a {w}.",
+  "odd": ["a toy", "toys"],
+  "items": [
+    { "en": "ball", "zh": "球" },
+    { "en": "doll", "zh": "洋娃娃" },
+    { "en": "blocks", "zh": "積木", "sentence": "I play with blocks." },
+    { "en": "robot", "zh": "機器人" },
+    { "en": "puzzle", "zh": "拼圖" },
+    { "en": "drum", "zh": "鼓" },
+    { "en": "kite", "zh": "風箏" },
+    { "en": "teddy bear", "zh": "泰迪熊" }
+  ]
+}

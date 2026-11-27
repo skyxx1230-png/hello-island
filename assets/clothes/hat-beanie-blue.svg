@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAT: blue knit beanie with pom-pom -->
+<circle cx="100" cy="14" r="12" fill="#8DC8FF" stroke="#4D8BD6" stroke-width="2"/>
+<path d="M46,66 Q48,20 100,18 Q152,20 154,66 Z" fill="#2F7BE8" stroke="#1F5CB8" stroke-width="2" stroke-linejoin="round"/>
+<g fill="none" stroke="#1F5CB8" stroke-width="1.8" stroke-opacity=".45" stroke-linecap="round">
+  <path d="M72,26 Q66,46 66,64"/><path d="M90,20 Q88,42 88,64"/>
+  <path d="M110,20 Q112,42 112,64"/><path d="M128,26 Q134,46 134,64"/>
+</g>
+<path d="M42,64 Q100,52 158,64 L156,79 Q100,68 44,79 Z" fill="#5DA9F0" stroke="#1F5CB8" stroke-width="2" stroke-linejoin="round"/>
+<g stroke="#1F5CB8" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".55">
+  <line x1="58" y1="64" x2="57" y2="75"/><line x1="74" y1="61" x2="73" y2="72"/>
+  <line x1="90" y1="59" x2="90" y2="70"/><line x1="110" y1="59" x2="110" y2="70"/>
+  <line x1="126" y1="61" x2="127" y2="72"/><line x1="142" y1="64" x2="143" y2="75"/>
+</g>
+</svg>

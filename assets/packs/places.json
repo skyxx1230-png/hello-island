@@ -1,0 +1,19 @@
+{
+  "id": "places",
+  "en": "Places",
+  "zh": "地點",
+  "icon": "park",
+  "question": "Find the {w}!",
+  "sentence": "Let's go to the {w}!",
+  "odd": ["a place", "places"],
+  "items": [
+    { "en": "park", "zh": "公園" },
+    { "en": "school", "zh": "學校" },
+    { "en": "zoo", "zh": "動物園" },
+    { "en": "beach", "zh": "海灘" },
+    { "en": "store", "zh": "商店" },
+    { "en": "farm", "zh": "農場" },
+    { "en": "library", "zh": "圖書館" },
+    { "en": "hospital", "zh": "醫院" }
+  ]
+}

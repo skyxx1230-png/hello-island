@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- FACE: heart-shaped sunglasses centered on eyes (78,112) and (122,112), above mouth y=131 -->
+<path d="M92,110 Q100,105 108,110" fill="none" stroke="#E8559A" stroke-width="3" stroke-linecap="round"/>
+<!-- left heart lens -->
+<path d="M78,125 C65,117 61,105 68,100 C73,97 77,101 78,104 C79,101 83,97 88,100 C95,105 91,117 78,125 Z" fill="#4D213D" fill-opacity=".88" stroke="#FF7EB6" stroke-width="3" stroke-linejoin="round"/>
+<!-- right heart lens -->
+<path d="M122,125 C109,117 105,105 112,100 C117,97 121,101 122,104 C123,101 127,97 132,100 C139,105 135,117 122,125 Z" fill="#4D213D" fill-opacity=".88" stroke="#FF7EB6" stroke-width="3" stroke-linejoin="round"/>
+<!-- crisp lens reflections -->
+<g stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round">
+  <line x1="69" y1="106" x2="73" y2="103"/>
+  <line x1="113" y1="106" x2="117" y2="103"/>
+</g>
+</svg>

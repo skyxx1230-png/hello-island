@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- BACK front part: blue cape collar clasp -->
+<path d="M74,154 Q100,164 126,154 L123,160 Q100,170 77,160 Z" fill="#2F7BE8" stroke="#1E58B3" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="100" cy="161" r="6.5" fill="#FFC42E" stroke="#C99400" stroke-width="2"/>
+<circle cx="100" cy="161" r="2.5" fill="#FFF3B0"/>
+</svg>

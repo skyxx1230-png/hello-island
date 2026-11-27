@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- DRESS: red polka-dot dress -->
+<defs>
+  <clipPath id="body"><path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z"/></clipPath>
+</defs>
+<circle cx="63" cy="166" r="12" fill="#E8382F" stroke="#B52720" stroke-width="2"/>
+<circle cx="137" cy="166" r="12" fill="#E8382F" stroke="#B52720" stroke-width="2"/>
+<circle cx="61" cy="165" r="2.8" fill="#FFFFFF"/><circle cx="139" cy="165" r="2.8" fill="#FFFFFF"/>
+<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="#E8382F"/>
+<g clip-path="url(#body)" fill="#FFFFFF">
+  <circle cx="78" cy="170" r="4"/><circle cx="100" cy="174" r="4"/><circle cx="122" cy="170" r="4"/>
+  <circle cx="70" cy="186" r="4"/><circle cx="90" cy="188" r="4"/><circle cx="112" cy="188" r="4"/><circle cx="130" cy="186" r="4"/>
+  <circle cx="68" cy="212" r="4.5"/><circle cx="88" cy="214" r="4.5"/><circle cx="112" cy="214" r="4.5"/><circle cx="132" cy="212" r="4.5"/>
+  <circle cx="58" cy="230" r="4.5"/><circle cx="78" cy="232" r="4.5"/><circle cx="100" cy="230" r="4.5"/><circle cx="122" cy="232" r="4.5"/><circle cx="142" cy="230" r="4.5"/>
+  <circle cx="50" cy="248" r="4.5"/><circle cx="70" cy="250" r="4.5"/><circle cx="90" cy="248" r="4.5"/><circle cx="110" cy="248" r="4.5"/><circle cx="130" cy="250" r="4.5"/><circle cx="150" cy="248" r="4.5"/>
+</g>
+<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="none" stroke="#B52720" stroke-width="2" stroke-linejoin="round"/>
+<rect x="63" y="192" width="74" height="8" rx="4" fill="#FFFFFF" stroke="#B52720" stroke-width="1.6"/>
+<path d="M100,196 L88,189 L89,203 Z M100,196 L112,189 L111,203 Z" fill="#FFFFFF" stroke="#B52720" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="100" cy="196" r="3.5" fill="#FFFFFF" stroke="#B52720" stroke-width="1.5"/>
+<path d="M84,154 Q92,166 100,160 Q108,166 116,154" fill="#FFFFFF" stroke="#B52720" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

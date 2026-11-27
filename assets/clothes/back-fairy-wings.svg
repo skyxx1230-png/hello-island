@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- BACK: translucent sparkling fairy wings -->
+<!-- upper pointed gossamer wings -->
+<g fill="#9BE8FF" fill-opacity=".68" stroke="#53B8D9" stroke-width="2" stroke-linejoin="round">
+  <path d="M96,178 Q56,126 16,138 Q12,166 44,186 Q68,198 96,192 Z"/>
+  <path d="M104,178 Q144,126 184,138 Q188,166 156,186 Q132,198 104,192 Z"/>
+</g>
+<!-- lower delicate wings -->
+<g fill="#D8BAFF" fill-opacity=".68" stroke="#9B6EE0" stroke-width="2" stroke-linejoin="round">
+  <path d="M96,190 Q54,196 34,228 Q42,248 68,236 Q86,226 96,204 Z"/>
+  <path d="M104,190 Q146,196 166,228 Q158,248 132,236 Q114,226 104,204 Z"/>
+</g>
+<!-- delicate inner wing veins -->
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round">
+  <path d="M84,180 Q54,154 28,148 M78,186 Q54,174 36,172"/>
+  <path d="M116,180 Q146,154 172,148 M122,186 Q146,174 164,172"/>
+  <path d="M84,200 Q60,214 48,230 M116,200 Q140,214 152,230"/>
+</g>
+<!-- sparkles -->
+<g fill="#FFFFFF" fill-opacity=".9">
+  <circle cx="34" cy="152" r="3"/><circle cx="166" cy="152" r="3"/>
+  <circle cx="48" cy="224" r="2.2"/><circle cx="152" cy="224" r="2.2"/>
+</g>
+</svg>

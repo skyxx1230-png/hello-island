@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- BACK: royal blue cape -->
+<path d="M64,154 L136,154 L166,258 Q100,272 34,258 Z" fill="#2F7BE8" stroke="#1E58B3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M39,250 Q100,263 161,250" fill="none" stroke="#FFC42E" stroke-width="4" stroke-linecap="round"/>
+<g fill="#FFD21F">
+  <circle cx="48" cy="236" r="2.8"/><circle cx="152" cy="236" r="2.8"/>
+</g>
+</svg>

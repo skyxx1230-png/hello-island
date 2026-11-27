@@ -1,0 +1,19 @@
+{
+  "id": "jobs",
+  "en": "Jobs",
+  "zh": "職業",
+  "icon": "doctor",
+  "question": "Who is the {w}?",
+  "sentence": "I see a {w}.",
+  "odd": ["a job", "jobs"],
+  "items": [
+    { "en": "doctor", "zh": "醫生" },
+    { "en": "nurse", "zh": "護理師" },
+    { "en": "teacher", "zh": "老師" },
+    { "en": "firefighter", "zh": "消防員" },
+    { "en": "police officer", "zh": "警察" },
+    { "en": "chef", "zh": "廚師" },
+    { "en": "farmer", "zh": "農夫" },
+    { "en": "pilot", "zh": "機師" }
+  ]
+}

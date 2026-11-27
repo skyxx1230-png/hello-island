@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- SHOES: cute white bunny slippers -->
+<!-- bunny ears standing up -->
+<g fill="#FFFFFF" stroke="#B6C0CA" stroke-width="1.8">
+  <ellipse cx="79" cy="256" rx="3.8" ry="9" transform="rotate(-14 79 256)"/>
+  <ellipse cx="89" cy="255" rx="3.8" ry="9" transform="rotate(8 89 255)"/>
+  <ellipse cx="111" cy="255" rx="3.8" ry="9" transform="rotate(-8 111 255)"/>
+  <ellipse cx="121" cy="256" rx="3.8" ry="9" transform="rotate(14 121 256)"/>
+</g>
+<g fill="#FFA6CE">
+  <ellipse cx="79" cy="256.5" rx="1.8" ry="5.5" transform="rotate(-14 79 256.5)"/>
+  <ellipse cx="89" cy="255.5" rx="1.8" ry="5.5" transform="rotate(8 89 255.5)"/>
+  <ellipse cx="111" cy="255.5" rx="1.8" ry="5.5" transform="rotate(-8 111 255.5)"/>
+  <ellipse cx="121" cy="256.5" rx="1.8" ry="5.5" transform="rotate(14 121 256.5)"/>
+</g>
+<!-- plush white slipper bodies -->
+<g fill="#FFFFFF" stroke="#B6C0CA" stroke-width="2">
+  <ellipse cx="85" cy="271" rx="14.5" ry="8.5"/>
+  <ellipse cx="115" cy="271" rx="14.5" ry="8.5"/>
+</g>
+<!-- cute bunny faces on slippers -->
+<g fill="#22354A">
+  <circle cx="80" cy="269.5" r="1.5"/><circle cx="89" cy="269.5" r="1.5"/>
+  <circle cx="111" cy="269.5" r="1.5"/><circle cx="120" cy="269.5" r="1.5"/>
+</g>
+<g fill="#FF7EB6">
+  <ellipse cx="84.5" cy="272" rx="2.2" ry="1.5"/>
+  <ellipse cx="115.5" cy="272" rx="2.2" ry="1.5"/>
+</g>
+</svg>

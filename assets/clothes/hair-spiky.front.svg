@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAIR front part: spiky bangs (middle bottom <= y=86, eyebrows clearly visible) -->
+<path fill="currentColor" d="M42,106 Q40,48 64,40 L72,26 L88,40 L102,22 L114,40 L132,28 L138,42 Q160,50 158,106 L146,84 L132,76 L122,86 L108,72 L96,86 L84,72 L70,86 L56,78 Z"/>
+<path d="M68,54 Q84,46 102,46" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+</svg>

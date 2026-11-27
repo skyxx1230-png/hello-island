@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAT: tilted conical party hat -->
+<defs>
+  <clipPath id="cone"><path d="M92,47 L146,-4 L153,66 Q122,62 92,47 Z"/></clipPath>
+</defs>
+<path d="M92,47 L146,-4 L153,66 Q122,62 92,47 Z" fill="#FF7EB6"/>
+<g clip-path="url(#cone)">
+  <path d="M114,20 L158,34" stroke="#FFD21F" stroke-width="7"/>
+  <path d="M100,36 L158,54" stroke="#5DA9F0" stroke-width="7"/>
+  <circle cx="136" cy="14" r="3" fill="#FFFFFF"/>
+  <circle cx="122" cy="40" r="3.2" fill="#FFFFFF"/>
+  <circle cx="141" cy="49" r="3.2" fill="#FFD21F"/>
+</g>
+<path d="M92,47 L146,-4 L153,66 Q122,62 92,47 Z" fill="none" stroke="#C74380" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.6">
+  <circle cx="96" cy="50" r="4.5"/><circle cx="106" cy="54" r="4.5"/>
+  <circle cx="117" cy="58" r="4.5"/><circle cx="128" cy="61" r="4.5"/>
+  <circle cx="139" cy="64" r="4.5"/><circle cx="150" cy="66" r="4.5"/>
+</g>
+<circle cx="146" cy="-5" r="8" fill="#FFD21F" stroke="#CC9F0A" stroke-width="2"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAT: puffy white chef hat -->
+<path d="M58,46 Q36,36 42,16 Q48,-2 70,4 Q82,-12 100,-12 Q118,-12 130,4 Q152,-2 158,16 Q164,36 142,46 Z" fill="#FFFFFF" stroke="#A6B4C2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M74,16 Q76,32 78,44 M100,10 L100,44 M126,16 Q124,32 122,44" fill="none" stroke="#C8D3DE" stroke-width="2" stroke-linecap="round"/>
+<path d="M55,44 Q100,36 145,44 L147,64 Q100,56 53,64 Z" fill="#FFFFFF" stroke="#A6B4C2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M54,58 Q100,50 146,58" fill="none" stroke="#D2DCE6" stroke-width="2"/>
+</svg>

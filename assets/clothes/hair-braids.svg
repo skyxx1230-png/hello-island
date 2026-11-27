@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAIR back part: twin braids, painted with currentColor -->
+<path fill="currentColor" d="M40,104 Q36,42 100,40 Q164,42 160,104 Q158,130 144,140 L56,140 Q42,130 40,104 Z"/>
+<!-- left braid -->
+<g fill="currentColor">
+  <ellipse cx="41" cy="118" rx="12" ry="12.5" transform="rotate(14 41 118)"/>
+  <ellipse cx="36" cy="133" rx="11.5" ry="12" transform="rotate(12 36 133)"/>
+  <ellipse cx="32" cy="148" rx="11" ry="11.5" transform="rotate(10 32 148)"/>
+  <ellipse cx="28" cy="163" rx="10.5" ry="11" transform="rotate(8 28 163)"/>
+  <ellipse cx="25" cy="177" rx="9.5" ry="10" transform="rotate(6 25 177)"/>
+  <path d="M21,186 Q15,199 24,204 Q34,200 30,186 Z"/>
+</g>
+<!-- right braid -->
+<g fill="currentColor">
+  <ellipse cx="159" cy="118" rx="12" ry="12.5" transform="rotate(-14 159 118)"/>
+  <ellipse cx="164" cy="133" rx="11.5" ry="12" transform="rotate(-12 164 133)"/>
+  <ellipse cx="168" cy="148" rx="11" ry="11.5" transform="rotate(-10 168 148)"/>
+  <ellipse cx="172" cy="163" rx="10.5" ry="11" transform="rotate(-8 172 163)"/>
+  <ellipse cx="175" cy="177" rx="9.5" ry="10" transform="rotate(-6 175 177)"/>
+  <path d="M179,186 Q185,199 176,204 Q166,200 170,186 Z"/>
+</g>
+<!-- braid weave lines (visible on both dark and light hair) -->
+<g fill="none" stroke="#000000" stroke-opacity=".22" stroke-width="2" stroke-linecap="round">
+  <path d="M33,123 Q41,128 49,122 M28,138 Q36,143 44,137 M24,153 Q32,158 40,152 M21,167 Q28,172 36,166"/>
+  <path d="M167,123 Q159,128 151,122 M172,138 Q164,143 156,137 M176,153 Q168,158 160,152 M179,167 Q172,172 164,166"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round">
+  <path d="M35,119 Q40,115 45,119 M30,134 Q35,130 40,134 M27,149 Q32,145 37,149 M24,163 Q28,159 33,163"/>
+  <path d="M165,119 Q160,115 155,119 M170,134 Q165,130 160,134 M173,149 Q168,145 163,149 M176,163 Q172,159 167,163"/>
+</g>
+<!-- hair ties with small pink bows -->
+<g fill="#FF7EB6" stroke="#C74380" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M25,186 L14,181 L15,192 Z M25,186 L36,182 L35,192 Z"/>
+  <rect x="19" y="183" width="12" height="5" rx="2.5"/>
+  <path d="M175,186 L186,181 L185,192 Z M175,186 L164,182 L165,192 Z"/>
+  <rect x="169" y="183" width="12" height="5" rx="2.5"/>
+</g>
+</svg>

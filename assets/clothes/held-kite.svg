@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HELD: colorful kite with string from hand (155,212) to upper right -->
+<!-- kite string -->
+<path d="M155,212 Q168,180 172,158 Q174,142 179,126" fill="none" stroke="#5A6E84" stroke-width="1.8" stroke-linecap="round"/>
+<!-- flowing tail with ribbons -->
+<path d="M178,140 Q192,152 184,166 Q178,176 192,186" fill="none" stroke="#5A6E84" stroke-width="1.6" stroke-linecap="round"/>
+<g stroke-width="1.2" stroke-linejoin="round">
+  <path d="M188,153 L182,149 L183,157 Z M188,153 L194,149 L193,157 Z" fill="#FF7EB6" stroke="#C74380"/>
+  <path d="M184,169 L178,166 L179,173 Z M184,169 L190,166 L189,173 Z" fill="#FFD21F" stroke="#CC9F0A"/>
+</g>
+<!-- four-panel diamond kite -->
+<g transform="rotate(10 180 114)" stroke="#22354A" stroke-width="1.8" stroke-linejoin="round">
+  <polygon points="180,90 180,114 160,114" fill="#E8382F"/>
+  <polygon points="180,90 200,114 180,114" fill="#FFD21F"/>
+  <polygon points="160,114 180,114 180,140" fill="#2F7BE8"/>
+  <polygon points="180,114 200,114 180,140" fill="#3DB350"/>
+</g>
+</svg>

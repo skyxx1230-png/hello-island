@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAIR front part: space buns bangs (middle bottom <= y=84, eyebrows visible) -->
+<path fill="currentColor" d="M42,106 Q40,42 100,40 Q160,42 158,106 Q150,84 134,82 Q118,74 100,82 Q82,74 66,82 Q50,84 42,106 Z"/>
+<path fill="currentColor" d="M42,96 Q39,116 47,128 Q53,112 53,94 Z"/>
+<path fill="currentColor" d="M158,96 Q161,116 153,128 Q147,112 147,94 Z"/>
+<path d="M64,58 Q80,48 98,47" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+</svg>

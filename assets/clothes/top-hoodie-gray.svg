@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- TOP: gray hoodie (long sleeves, wider visible hood collar behind neck below y=144, kangaroo pocket) -->
+<path d="M62,158 Q70,145 100,145 Q130,145 138,158 Q126,169 100,169 Q74,169 62,158 Z" fill="#8C97A4" stroke="#6E7885" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#A8B3C0" stroke="#7E8894" stroke-width="2">
+  <rect x="48" y="156" width="19" height="50" rx="8" transform="rotate(14 57 162)"/>
+  <rect x="133" y="156" width="19" height="50" rx="8" transform="rotate(-14 143 162)"/>
+</g>
+<g fill="#8F9AA7" stroke="#7E8894" stroke-width="1.5">
+  <rect x="48" y="198" width="19" height="8" rx="4" transform="rotate(14 57 162)"/>
+  <rect x="133" y="198" width="19" height="8" rx="4" transform="rotate(-14 143 162)"/>
+</g>
+<path d="M64,158 Q100,149 136,158 L139,220 Q100,226 61,220 Z" fill="#A8B3C0" stroke="#7E8894" stroke-width="2" stroke-linejoin="round"/>
+<path d="M76,154 Q88,167 100,165 Q112,167 124,154" fill="#95A0AD" stroke="#6E7885" stroke-width="2" stroke-linejoin="round"/>
+<rect x="61" y="213" width="78" height="9" rx="4" fill="#8F9AA7" stroke="#7E8894" stroke-width="1.5"/>
+<path d="M78,195 L122,195 L126,213 L74,213 Z" fill="#95A0AD" stroke="#7E8894" stroke-width="2" stroke-linejoin="round"/>
+<path d="M93,163 Q92,175 91,183 M107,163 Q108,175 109,183" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="91" cy="184" r="2" fill="#FFFFFF"/><circle cx="109" cy="184" r="2" fill="#FFFFFF"/>
+</svg>

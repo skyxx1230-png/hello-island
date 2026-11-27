@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAT: princess tiara (positioned cleanly at crown y=40-52 across all hair styles) -->
+<path d="M56,50 Q78,39 100,38 Q122,39 144,50 L141,55 Q120,45 100,44 Q80,45 59,55 Z" fill="#E6EEF7" stroke="#6E86A1" stroke-width="2" stroke-linejoin="round"/>
+<path d="M60,48 Q63,30 74,36 Q79,17 89,29 Q100,3 111,29 Q121,17 126,36 Q137,30 140,48 Q120,39 100,38 Q80,39 60,48 Z" fill="#F5F9FE" stroke="#6E86A1" stroke-width="2" stroke-linejoin="round"/>
+<path d="M74,40 Q80,29 86,36 M126,40 Q120,29 114,36" fill="none" stroke="#8CA3BD" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="100" cy="4" r="3.6" fill="#FFFFFF" stroke="#6E86A1" stroke-width="1.6"/>
+<circle cx="79" cy="19" r="2.9" fill="#FFFFFF" stroke="#6E86A1" stroke-width="1.5"/>
+<circle cx="121" cy="19" r="2.9" fill="#FFFFFF" stroke="#6E86A1" stroke-width="1.5"/>
+<circle cx="63" cy="33" r="2.4" fill="#FFFFFF" stroke="#6E86A1" stroke-width="1.4"/>
+<circle cx="137" cy="33" r="2.4" fill="#FFFFFF" stroke="#6E86A1" stroke-width="1.4"/>
+<path d="M100,36 C93.5,32 91.5,25.5 96,23.5 C98,22.5 100,24.5 100,26.5 C100,24.5 102,22.5 104,23.5 C108.5,25.5 106.5,32 100,36 Z" fill="#FF7EB6" stroke="#C74380" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="97.5" cy="26.5" r="1.3" fill="#FFFFFF"/>
+<ellipse cx="81" cy="38" rx="3.4" ry="4.4" fill="#5DA9F0" stroke="#3070B8" stroke-width="1.5"/>
+<ellipse cx="119" cy="38" rx="3.4" ry="4.4" fill="#5DA9F0" stroke="#3070B8" stroke-width="1.5"/>
+<circle cx="69" cy="44" r="2.5" fill="#B58CF0" stroke="#764EB3" stroke-width="1.4"/>
+<circle cx="131" cy="44" r="2.5" fill="#B58CF0" stroke="#764EB3" stroke-width="1.4"/>
+<path d="M100,11 L101.3,14.2 L104.5,15.5 L101.3,16.8 L100,20 L98.7,16.8 L95.5,15.5 L98.7,14.2 Z" fill="#FFD21F"/>
+</svg>

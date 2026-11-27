@@ -1,0 +1,19 @@
+{
+  "id": "bugs",
+  "en": "Bugs",
+  "zh": "小蟲蟲",
+  "icon": "butterfly",
+  "question": "Find the {w}!",
+  "sentence": "Look! It is a {w}.",
+  "odd": ["a bug", "bugs"],
+  "items": [
+    { "en": "ant", "zh": "螞蟻", "sentence": "Look! It is an ant." },
+    { "en": "bee", "zh": "蜜蜂" },
+    { "en": "butterfly", "zh": "蝴蝶" },
+    { "en": "ladybug", "zh": "瓢蟲" },
+    { "en": "spider", "zh": "蜘蛛" },
+    { "en": "worm", "zh": "蚯蚓" },
+    { "en": "snail", "zh": "蝸牛" },
+    { "en": "caterpillar", "zh": "毛毛蟲" }
+  ]
+}

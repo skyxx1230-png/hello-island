@@ -1,0 +1,19 @@
+{
+  "id": "school",
+  "en": "School",
+  "zh": "學校用品",
+  "icon": "crayon",
+  "question": "Find the {w}!",
+  "sentence": "I have a {w}.",
+  "odd": ["a school thing", "school things"],
+  "items": [
+    { "en": "crayon", "zh": "蠟筆" },
+    { "en": "pencil", "zh": "鉛筆" },
+    { "en": "book", "zh": "書" },
+    { "en": "glue", "zh": "膠水", "sentence": "I have glue." },
+    { "en": "scissors", "zh": "剪刀", "sentence": "I have scissors." },
+    { "en": "paper", "zh": "紙", "sentence": "I have paper." },
+    { "en": "chair", "zh": "椅子" },
+    { "en": "desk", "zh": "書桌" }
+  ]
+}

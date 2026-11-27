@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- DRESS: rainbow dress -->
+<defs>
+  <clipPath id="body"><path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z"/></clipPath>
+</defs>
+<circle cx="63" cy="166" r="12" fill="#FFFFFF" stroke="#B1B6BB" stroke-width="2"/>
+<circle cx="137" cy="166" r="12" fill="#FFFFFF" stroke="#B1B6BB" stroke-width="2"/>
+<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="#FFFFFF"/>
+<g clip-path="url(#body)">
+  <rect x="40" y="196" width="120" height="11" fill="#E8382F"/>
+  <rect x="40" y="207" width="120" height="11" fill="#FF8A1F"/>
+  <rect x="40" y="218" width="120" height="11" fill="#FFD21F"/>
+  <rect x="40" y="229" width="120" height="11" fill="#3DB350"/>
+  <rect x="40" y="240" width="120" height="11" fill="#2F7BE8"/>
+  <rect x="40" y="251" width="120" height="15" fill="#8B57D6"/>
+</g>
+<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="none" stroke="#6E7B8C" stroke-width="2" stroke-linejoin="round"/>
+<path d="M62,196 Q70,189 78,196 Q86,189 94,196 Q102,189 110,196 Q118,189 126,196 Q133,189 138,196 L138,200 L62,200 Z" fill="#FFFFFF" stroke="#B1B6BB" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M100,169 L102.2,174 L107.6,174.5 L103.5,178 L104.7,183.3 L100,180.5 L95.3,183.3 L96.5,178 L92.4,174.5 L97.8,174 Z" fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M88,154 Q100,164 112,154" fill="none" stroke="#B1B6BB" stroke-width="2"/>
+</svg>

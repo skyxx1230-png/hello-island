@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- BACK front part: unicorn backpack straps + mini unicorn face chest buckle -->
+<path d="M75,157 Q70,186 73,213 M125,157 Q130,186 127,213" stroke="#E879B0" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+<path d="M75,157 Q70,186 73,213 M125,157 Q130,186 127,213" stroke="#FFAED4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<line x1="73" y1="184" x2="127" y2="184" stroke="#E879B0" stroke-width="4" stroke-linecap="round"/>
+<!-- cute mini unicorn charm on chest strap -->
+<polygon points="100,168 97.5,176 102.5,176" fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="100" cy="183" rx="8" ry="7" fill="#FFFFFF" stroke="#C74380" stroke-width="1.5"/>
+<circle cx="95" cy="176" r="2.2" fill="#FF7EB6"/><circle cx="105" cy="176" r="2.2" fill="#5DA9F0"/>
+<circle cx="97.2" cy="183" r="1.2" fill="#22354A"/><circle cx="102.8" cy="183" r="1.2" fill="#22354A"/>
+<ellipse cx="100" cy="186" rx="3.2" ry="2" fill="#FFC4DF"/>
+</svg>

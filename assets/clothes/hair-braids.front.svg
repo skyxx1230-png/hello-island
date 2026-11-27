@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAIR front part: parted soft bangs, keeps eyebrows clearly visible (middle bottom <= y=84) -->
+<path fill="currentColor" d="M42,106 Q40,42 100,40 Q160,42 158,106 Q149,82 132,79 Q112,80 100,70 Q88,80 68,79 Q51,82 42,106 Z"/>
+<path fill="currentColor" d="M42,96 Q40,116 48,126 Q53,112 53,94 Z"/>
+<path fill="currentColor" d="M158,96 Q160,116 152,126 Q147,112 147,94 Z"/>
+<path d="M100,40 L100,69" stroke="#000000" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+<path d="M64,58 Q78,48 93,47" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M108,47 Q122,48 134,56" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- DRESS: flower dress (mint teal with pink/white blossoms) -->
+<defs>
+  <clipPath id="skirt"><path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z"/></clipPath>
+</defs>
+<circle cx="63" cy="166" r="12" fill="#46C7B3" stroke="#2F9988" stroke-width="2"/>
+<circle cx="137" cy="166" r="12" fill="#46C7B3" stroke="#2F9988" stroke-width="2"/>
+<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="#46C7B3"/>
+<g clip-path="url(#skirt)">
+  <!-- flower 1 (left) -->
+  <g fill="#FF7EB6"><circle cx="72" cy="222" r="5"/><circle cx="79" cy="227" r="5"/><circle cx="76" cy="235" r="5"/><circle cx="68" cy="235" r="5"/><circle cx="65" cy="227" r="5"/></g>
+  <circle cx="72" cy="229" r="3.8" fill="#FFD21F"/>
+  <!-- flower 2 (center) -->
+  <g fill="#FFFFFF"><circle cx="101" cy="233" r="5.2"/><circle cx="108" cy="238" r="5.2"/><circle cx="105" cy="246" r="5.2"/><circle cx="97" cy="246" r="5.2"/><circle cx="94" cy="238" r="5.2"/></g>
+  <circle cx="101" cy="240" r="4" fill="#FFD21F"/>
+  <!-- flower 3 (right) -->
+  <g fill="#FF7EB6"><circle cx="129" cy="221" r="5"/><circle cx="136" cy="226" r="5"/><circle cx="133" cy="234" r="5"/><circle cx="125" cy="234" r="5"/><circle cx="122" cy="226" r="5"/></g>
+  <circle cx="129" cy="228" r="3.8" fill="#FFD21F"/>
+  <!-- flower 4 (chest accent) -->
+  <g fill="#FFFFFF"><circle cx="84" cy="176" r="3.6"/><circle cx="89" cy="179" r="3.6"/><circle cx="87" cy="185" r="3.6"/><circle cx="81" cy="185" r="3.6"/><circle cx="79" cy="179" r="3.6"/></g>
+  <circle cx="84" cy="181" r="2.7" fill="#FFD21F"/>
+  <!-- flower 5 (lower left) -->
+  <g fill="#FFFFFF"><circle cx="57" cy="244" r="4.2"/><circle cx="63" cy="248" r="4.2"/><circle cx="60" cy="254" r="4.2"/><circle cx="54" cy="254" r="4.2"/><circle cx="51" cy="248" r="4.2"/></g>
+  <circle cx="57" cy="250" r="3.2" fill="#FF7EB6"/>
+  <!-- flower 6 (lower right) -->
+  <g fill="#FFFFFF"><circle cx="143" cy="244" r="4.2"/><circle cx="149" cy="248" r="4.2"/><circle cx="146" cy="254" r="4.2"/><circle cx="140" cy="254" r="4.2"/><circle cx="137" cy="248" r="4.2"/></g>
+  <circle cx="143" cy="250" r="3.2" fill="#FF7EB6"/>
+</g>
+<path d="M66,158 Q100,149 134,158 L137,196 L158,252 Q100,264 42,252 L63,196 Z" fill="none" stroke="#2F9988" stroke-width="2" stroke-linejoin="round"/>
+<rect x="63" y="192" width="74" height="8" rx="4" fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.6"/>
+<circle cx="100" cy="196" r="4.5" fill="#FF7EB6" stroke="#C74380" stroke-width="1.4"/>
+<path d="M88,154 Q100,164 112,154" fill="none" stroke="#2F9988" stroke-width="2"/>
+</svg>

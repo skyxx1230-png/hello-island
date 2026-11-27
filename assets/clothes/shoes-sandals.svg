@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- SHOES: open-toe sandals (soles under feet, colorful straps leaving toes visible on legs y=262-270) -->
+<!-- sandal footbeds / soles -->
+<g fill="#C98A55" stroke="#8B5A2B" stroke-width="2">
+  <ellipse cx="86" cy="273" rx="14" ry="6.5"/>
+  <ellipse cx="114" cy="273" rx="14" ry="6.5"/>
+</g>
+<rect x="72" y="274" width="28" height="4.5" rx="2.2" fill="#8B5A2B"/>
+<rect x="100" y="274" width="28" height="4.5" rx="2.2" fill="#8B5A2B"/>
+<!-- exposed toe outline notches over natural leg skin -->
+<g fill="none" stroke="#8B5A2B" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round">
+  <path d="M84,269 L84,272 M88,269 L88,272 M92,269 L92,272"/>
+  <path d="M108,269 L108,272 M112,269 L112,272 M116,269 L116,272"/>
+</g>
+<!-- bright teal sandal straps & gold buckles -->
+<g fill="#22A9BA" stroke="#167B88" stroke-width="1.8" stroke-linejoin="round">
+  <path d="M75,267 Q86,260 98,267 L98,271 Q86,265 75,271 Z"/>
+  <path d="M102,267 Q114,260 125,267 L125,271 Q114,265 102,271 Z"/>
+  <rect x="79" y="256" width="18" height="5" rx="2.5"/>
+  <rect x="103" y="256" width="18" height="5" rx="2.5"/>
+</g>
+<rect x="78" y="256.5" width="4.5" height="4" rx="1" fill="#FFD21F" stroke="#B88E0A" stroke-width="1"/>
+<rect x="117.5" y="256.5" width="4.5" height="4" rx="1" fill="#FFD21F" stroke="#B88E0A" stroke-width="1"/>
+</svg>

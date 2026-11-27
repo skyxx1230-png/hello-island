@@ -99,7 +99,7 @@ async function showClothes() {
     list = (await r.json()).items;
     if (!Array.isArray(list)) throw new Error('clothes.json 要長這樣：{"items":[ … ]}');
   } catch (e) { out.className = ''; out.innerHTML = `<div class="hint">${esc(base)}clothes.json 讀不到：${esc(e.message)}</div>`; $('#sum').textContent = ''; return; }
-  const existing = new Set(AV.ITEMS.map(i => i.id)), seen = new Set();
+  const existing = new Set(AV.ITEMS.filter(i => !i.file).map(i => i.id)), seen = new Set();   // drawn items already in the game are the ones being checked
   const cards = [];
   for (const meta of list) {
     const warn = [];

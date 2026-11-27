@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- FACE: star-shaped glasses centered on eyes (78,112) and (122,112) -->
+<path d="M92,111 Q100,106 108,111" fill="none" stroke="#D99A00" stroke-width="3" stroke-linecap="round"/>
+<polygon points="78,96 82.5,105.5 93,107 85.4,114.2 87.2,124.5 78,119.5 68.8,124.5 70.6,114.2 63,107 73.5,105.5" fill="#DDF4FF" fill-opacity=".35" stroke="#FFC42E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="122,96 126.5,105.5 137,107 129.4,114.2 131.2,124.5 122,119.5 112.8,124.5 114.6,114.2 107,107 117.5,105.5" fill="#DDF4FF" fill-opacity=".35" stroke="#FFC42E" stroke-width="3" stroke-linejoin="round"/>
+</svg>

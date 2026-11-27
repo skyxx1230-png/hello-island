@@ -1,0 +1,19 @@
+{
+  "id": "ocean",
+  "en": "Ocean",
+  "zh": "海洋動物",
+  "icon": "whale",
+  "question": "Find the {w}!",
+  "sentence": "I see a {w}.",
+  "odd": ["a sea animal", "sea animals"],
+  "items": [
+    { "en": "whale", "zh": "鯨魚" },
+    { "en": "shark", "zh": "鯊魚" },
+    { "en": "octopus", "zh": "章魚", "sentence": "I see an octopus." },
+    { "en": "crab", "zh": "螃蟹" },
+    { "en": "turtle", "zh": "海龜" },
+    { "en": "starfish", "zh": "海星" },
+    { "en": "jellyfish", "zh": "水母" },
+    { "en": "dolphin", "zh": "海豚" }
+  ]
+}

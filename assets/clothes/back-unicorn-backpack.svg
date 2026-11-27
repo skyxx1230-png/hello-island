@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- BACK: unicorn backpack (drawn behind body; ears, golden horn & rainbow mane clearly peeking out sides) -->
+<!-- unicorn golden spiral horn peeking out upper-right of backpack -->
+<path d="M150,152 L176,126 L162,162 Z" fill="#FFD21F" stroke="#CC9F0A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M157,151 L167,145 M163,143 L171,138" stroke="#CC9F0A" stroke-width="1.6" stroke-linecap="round"/>
+<!-- cute white unicorn ears peeking out left & right -->
+<path d="M40,162 L24,142 L52,150 Z" fill="#FFF2F8" stroke="#D18CB0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40,158 L31,148 L46,152 Z" fill="#FF7EB6"/>
+<path d="M160,162 L176,142 L148,150 Z" fill="#FFF2F8" stroke="#D18CB0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M160,158 L169,148 L154,152 Z" fill="#FF7EB6"/>
+<!-- rainbow mane puffs along both sides -->
+<path d="M36,166 Q20,164 22,176 Q24,186 38,182 Z" fill="#FF7EB6" stroke="#C74380" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M34,178 Q18,182 23,193 Q28,200 40,194 Z" fill="#5DA9F0" stroke="#367BC2" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M164,166 Q180,164 178,176 Q176,186 162,182 Z" fill="#B58CF0" stroke="#8058BD" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M166,178 Q182,182 177,193 Q172,200 160,194 Z" fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.8" stroke-linejoin="round"/>
+<!-- main pastel backpack body -->
+<rect x="36" y="150" width="128" height="78" rx="22" fill="#FFF2F8" stroke="#D18CB0" stroke-width="2"/>
+<!-- side pastel pockets -->
+<rect x="34" y="194" width="18" height="28" rx="7" fill="#FF7EB6" stroke="#C74380" stroke-width="1.8"/>
+<rect x="148" y="194" width="18" height="28" rx="7" fill="#5DA9F0" stroke="#367BC2" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HAIR back part: flowing long wavy hair -->
+<path fill="currentColor" d="M40,104 Q36,42 100,40 Q164,42 160,104 Q174,126 164,148 Q176,172 162,196 Q170,214 154,222 Q128,230 100,226 Q72,230 46,222 Q30,214 38,196 Q24,172 36,148 Q26,126 40,104 Z"/>
+<!-- subtle wave sheen lines -->
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round">
+  <path d="M44,140 Q36,158 46,174 Q38,192 48,208"/>
+  <path d="M156,140 Q164,158 154,174 Q162,192 152,208"/>
+</g>
+<g fill="none" stroke="#000000" stroke-opacity=".15" stroke-width="2" stroke-linecap="round">
+  <path d="M52,152 Q44,168 54,184 Q46,200 54,214"/>
+  <path d="M148,152 Q156,168 146,184 Q154,200 146,214"/>
+</g>
+</svg>

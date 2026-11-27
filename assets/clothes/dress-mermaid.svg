@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- DRESS: original mermaid dress (coral bodice + teal scalloped-scale tail skirt) -->
+<defs>
+  <clipPath id="tail"><path d="M63,195 L137,195 L155,250 Q126,262 100,254 Q74,262 45,250 Z"/></clipPath>
+</defs>
+<circle cx="63" cy="166" r="12" fill="#B58CF0" stroke="#8A61C7" stroke-width="2"/>
+<circle cx="137" cy="166" r="12" fill="#B58CF0" stroke="#8A61C7" stroke-width="2"/>
+<path d="M66,158 Q100,149 134,158 L137,196 L63,196 Z" fill="#B58CF0" stroke="#8A61C7" stroke-width="2" stroke-linejoin="round"/>
+<path d="M63,195 L137,195 L155,250 Q126,262 100,254 Q74,262 45,250 Z" fill="#22A9BA"/>
+<g clip-path="url(#tail)" fill="none" stroke="#5CE1E6" stroke-width="2" stroke-linecap="round">
+  <path d="M56,204 Q66,214 76,204 Q86,214 96,204 Q106,214 116,204 Q126,214 136,204 Q146,214 156,204"/>
+  <path d="M48,218 Q58,228 68,218 Q78,228 88,218 Q98,228 108,218 Q118,228 128,218 Q138,228 148,218"/>
+  <path d="M44,232 Q54,242 64,232 Q74,242 84,232 Q94,242 104,232 Q114,242 124,232 Q134,242 144,232 Q154,242 164,232"/>
+  <path d="M40,246 Q50,256 60,246 Q70,256 80,246 Q90,256 100,246 Q110,256 120,246 Q130,256 140,246 Q150,256 160,246"/>
+</g>
+<path d="M63,195 L137,195 L155,250 Q126,262 100,254 Q74,262 45,250 Z" fill="none" stroke="#167B88" stroke-width="2" stroke-linejoin="round"/>
+<path d="M62,193 Q75,204 100,196 Q125,204 138,193 L137,199 Q124,209 100,202 Q76,209 63,199 Z" fill="#FF7EB6" stroke="#C74380" stroke-width="1.6" stroke-linejoin="round"/>
+<g fill="#FFFFFF" stroke="#8A61C7" stroke-width="1">
+  <circle cx="88" cy="176" r="2.8"/><circle cx="100" cy="179" r="3.4"/><circle cx="112" cy="176" r="2.8"/>
+</g>
+<path d="M88,154 Q100,164 112,154" fill="none" stroke="#8A61C7" stroke-width="2"/>
+</svg>

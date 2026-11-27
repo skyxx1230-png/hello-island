@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- HELD: bouquet of flowers gripped at (155,212) -->
+<!-- stems and leaves -->
+<g stroke="#2E863C" stroke-width="3" stroke-linecap="round">
+  <line x1="154" y1="222" x2="162" y2="168"/>
+  <line x1="156" y1="222" x2="176" y2="162"/>
+  <line x1="158" y1="222" x2="184" y2="176"/>
+</g>
+<g fill="#3DB350" stroke="#287D36" stroke-width="1.6">
+  <ellipse cx="154" cy="192" rx="8" ry="4" transform="rotate(-35 154 192)"/>
+  <ellipse cx="176" cy="194" rx="8" ry="4" transform="rotate(28 176 194)"/>
+</g>
+<!-- wrapping paper & ribbon around grip -->
+<path d="M148,196 L172,199 L161,226 L149,224 Z" fill="#FFF3D6" stroke="#D1B784" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M149,205 L168,208" stroke="#FFD21F" stroke-width="4" stroke-linecap="round"/>
+<!-- pink flower (left) -->
+<g fill="#FF7EB6" stroke="#C74380" stroke-width="1.4">
+  <circle cx="158" cy="161" r="4.5"/><circle cx="165" cy="165" r="4.5"/><circle cx="163" cy="172" r="4.5"/><circle cx="155" cy="172" r="4.5"/><circle cx="153" cy="165" r="4.5"/>
+</g>
+<circle cx="159" cy="167" r="3.6" fill="#FFD21F"/>
+<!-- yellow flower (top center) -->
+<g fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.4">
+  <circle cx="176" cy="153" r="4.8"/><circle cx="183" cy="157" r="4.8"/><circle cx="180" cy="164" r="4.8"/><circle cx="172" cy="164" r="4.8"/><circle cx="170" cy="157" r="4.8"/>
+</g>
+<circle cx="176" cy="159" r="3.8" fill="#FF6A58"/>
+<!-- lavender flower (right) -->
+<g fill="#B58CF0" stroke="#7E57BA" stroke-width="1.4">
+  <circle cx="184" cy="170" r="4.5"/><circle cx="191" cy="174" r="4.5"/><circle cx="188" cy="181" r="4.5"/><circle cx="181" cy="181" r="4.5"/><circle cx="178" cy="174" r="4.5"/>
+</g>
+<circle cx="184" cy="176" r="3.6" fill="#FFD21F"/>
+</svg>

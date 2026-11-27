@@ -1,0 +1,364 @@
+{
+  "items": [
+    {
+      "id": "top-rainbow-sweater",
+      "slot": "top",
+      "en": "rainbow sweater",
+      "zh": "彩虹毛衣",
+      "price": 20,
+      "plural": false,
+      "file": "top-rainbow-sweater.svg"
+    },
+    {
+      "id": "top-hoodie-gray",
+      "slot": "top",
+      "en": "gray hoodie",
+      "zh": "灰色連帽上衣",
+      "price": 15,
+      "plural": false,
+      "file": "top-hoodie-gray.svg"
+    },
+    {
+      "id": "top-dino-tee",
+      "slot": "top",
+      "en": "dinosaur T-shirt",
+      "zh": "恐龍 T 恤",
+      "price": 15,
+      "plural": false,
+      "file": "top-dino-tee.svg"
+    },
+    {
+      "id": "top-polka-dot",
+      "slot": "top",
+      "en": "polka-dot shirt",
+      "zh": "點點上衣",
+      "price": 15,
+      "plural": false,
+      "file": "top-polka-dot.svg"
+    },
+    {
+      "id": "top-raincoat-yellow",
+      "slot": "top",
+      "en": "yellow raincoat",
+      "zh": "黃色雨衣",
+      "price": 20,
+      "plural": false,
+      "file": "top-raincoat-yellow.svg"
+    },
+    {
+      "id": "dress-flower",
+      "slot": "dress",
+      "en": "flower dress",
+      "zh": "花朵洋裝",
+      "price": 25,
+      "plural": false,
+      "file": "dress-flower.svg"
+    },
+    {
+      "id": "dress-rainbow",
+      "slot": "dress",
+      "en": "rainbow dress",
+      "zh": "彩虹洋裝",
+      "price": 30,
+      "plural": false,
+      "file": "dress-rainbow.svg"
+    },
+    {
+      "id": "dress-mermaid",
+      "slot": "dress",
+      "en": "mermaid dress",
+      "zh": "美人魚洋裝",
+      "price": 40,
+      "plural": false,
+      "file": "dress-mermaid.svg"
+    },
+    {
+      "id": "dress-red-polka",
+      "slot": "dress",
+      "en": "red polka-dot dress",
+      "zh": "紅色點點洋裝",
+      "price": 20,
+      "plural": false,
+      "file": "dress-red-polka.svg"
+    },
+    {
+      "id": "bottom-tutu-pink",
+      "slot": "bottom",
+      "en": "pink tutu",
+      "zh": "粉紅芭蕾紗裙",
+      "price": 20,
+      "plural": false,
+      "file": "bottom-tutu-pink.svg"
+    },
+    {
+      "id": "bottom-shorts-green",
+      "slot": "bottom",
+      "en": "green shorts",
+      "zh": "綠色短褲",
+      "price": 10,
+      "plural": true,
+      "file": "bottom-shorts-green.svg"
+    },
+    {
+      "id": "bottom-leggings-purple",
+      "slot": "bottom",
+      "en": "purple leggings",
+      "zh": "紫色內搭褲",
+      "price": 15,
+      "plural": true,
+      "file": "bottom-leggings-purple.svg"
+    },
+    {
+      "id": "bottom-skirt-rainbow",
+      "slot": "bottom",
+      "en": "rainbow skirt",
+      "zh": "彩虹裙",
+      "price": 20,
+      "plural": false,
+      "file": "bottom-skirt-rainbow.svg"
+    },
+    {
+      "id": "shoes-ballet-pink",
+      "slot": "shoes",
+      "en": "ballet shoes",
+      "zh": "芭蕾舞鞋",
+      "price": 15,
+      "plural": true,
+      "file": "shoes-ballet-pink.svg"
+    },
+    {
+      "id": "shoes-sandals",
+      "slot": "shoes",
+      "en": "sandals",
+      "zh": "涼鞋",
+      "price": 10,
+      "plural": true,
+      "file": "shoes-sandals.svg"
+    },
+    {
+      "id": "shoes-sneakers-yellow",
+      "slot": "shoes",
+      "en": "yellow sneakers",
+      "zh": "黃色球鞋",
+      "price": 10,
+      "plural": true,
+      "file": "shoes-sneakers-yellow.svg"
+    },
+    {
+      "id": "shoes-bunny-slippers",
+      "slot": "shoes",
+      "en": "bunny slippers",
+      "zh": "兔子拖鞋",
+      "price": 20,
+      "plural": true,
+      "file": "shoes-bunny-slippers.svg"
+    },
+    {
+      "id": "shoes-sparkly",
+      "slot": "shoes",
+      "en": "sparkly shoes",
+      "zh": "亮晶晶的鞋",
+      "price": 25,
+      "plural": true,
+      "file": "shoes-sparkly.svg"
+    },
+    {
+      "id": "hat-tiara",
+      "slot": "hat",
+      "en": "tiara",
+      "zh": "公主頭冠",
+      "price": 40,
+      "plural": false,
+      "file": "hat-tiara.svg"
+    },
+    {
+      "id": "hat-beanie-blue",
+      "slot": "hat",
+      "en": "blue beanie",
+      "zh": "藍色毛帽",
+      "price": 15,
+      "plural": false,
+      "file": "hat-beanie-blue.svg"
+    },
+    {
+      "id": "hat-party",
+      "slot": "hat",
+      "en": "party hat",
+      "zh": "派對帽",
+      "price": 15,
+      "plural": false,
+      "file": "hat-party.svg"
+    },
+    {
+      "id": "hat-flower-crown",
+      "slot": "hat",
+      "en": "flower crown",
+      "zh": "花圈",
+      "price": 25,
+      "plural": false,
+      "file": "hat-flower-crown.svg"
+    },
+    {
+      "id": "hat-pirate",
+      "slot": "hat",
+      "en": "pirate hat",
+      "zh": "海盜帽",
+      "price": 30,
+      "plural": false,
+      "file": "hat-pirate.svg"
+    },
+    {
+      "id": "hat-chef",
+      "slot": "hat",
+      "en": "chef hat",
+      "zh": "廚師帽",
+      "price": 20,
+      "plural": false,
+      "file": "hat-chef.svg"
+    },
+    {
+      "id": "back-unicorn-backpack",
+      "slot": "back",
+      "en": "unicorn backpack",
+      "zh": "獨角獸背包",
+      "price": 30,
+      "plural": false,
+      "file": "back-unicorn-backpack.svg",
+      "front": "back-unicorn-backpack.front.svg"
+    },
+    {
+      "id": "back-fairy-wings",
+      "slot": "back",
+      "en": "fairy wings",
+      "zh": "仙女翅膀",
+      "price": 40,
+      "plural": true,
+      "file": "back-fairy-wings.svg"
+    },
+    {
+      "id": "back-cape-blue",
+      "slot": "back",
+      "en": "blue cape",
+      "zh": "藍色披風",
+      "price": 25,
+      "plural": false,
+      "file": "back-cape-blue.svg",
+      "front": "back-cape-blue.front.svg"
+    },
+    {
+      "id": "face-heart-sunglasses",
+      "slot": "face",
+      "en": "heart sunglasses",
+      "zh": "愛心太陽眼鏡",
+      "price": 20,
+      "plural": true,
+      "file": "face-heart-sunglasses.svg"
+    },
+    {
+      "id": "face-star-glasses",
+      "slot": "face",
+      "en": "star glasses",
+      "zh": "星星眼鏡",
+      "price": 20,
+      "plural": true,
+      "file": "face-star-glasses.svg"
+    },
+    {
+      "id": "held-ice-cream",
+      "slot": "held",
+      "en": "ice cream cone",
+      "zh": "冰淇淋甜筒",
+      "price": 15,
+      "plural": false,
+      "file": "held-ice-cream.svg"
+    },
+    {
+      "id": "held-umbrella",
+      "slot": "held",
+      "en": "red umbrella",
+      "zh": "紅色雨傘",
+      "price": 15,
+      "plural": false,
+      "file": "held-umbrella.svg"
+    },
+    {
+      "id": "held-flowers",
+      "slot": "held",
+      "en": "flowers",
+      "zh": "一束花",
+      "price": 15,
+      "plural": true,
+      "file": "held-flowers.svg"
+    },
+    {
+      "id": "held-book",
+      "slot": "held",
+      "en": "book",
+      "zh": "書",
+      "price": 10,
+      "plural": false,
+      "file": "held-book.svg"
+    },
+    {
+      "id": "held-kite",
+      "slot": "held",
+      "en": "kite",
+      "zh": "風箏",
+      "price": 20,
+      "plural": false,
+      "file": "held-kite.svg"
+    },
+    {
+      "id": "hair-braids",
+      "slot": "hair",
+      "en": "braids",
+      "zh": "辮子",
+      "price": 20,
+      "plural": true,
+      "file": "hair-braids.svg",
+      "front": "hair-braids.front.svg"
+    },
+    {
+      "id": "hair-space-buns",
+      "slot": "hair",
+      "en": "space buns",
+      "zh": "雙包包頭",
+      "price": 20,
+      "plural": true,
+      "file": "hair-space-buns.svg",
+      "front": "hair-space-buns.front.svg"
+    },
+    {
+      "id": "hair-side-ponytail",
+      "slot": "hair",
+      "en": "side ponytail",
+      "zh": "側馬尾",
+      "price": 15,
+      "plural": false,
+      "file": "hair-side-ponytail.svg",
+      "front": "hair-side-ponytail.front.svg"
+    },
+    {
+      "id": "hair-spiky",
+      "slot": "hair",
+      "en": "spiky hair",
+      "zh": "刺刺頭",
+      "price": 15,
+      "plural": false,
+      "mass": true,
+      "file": "hair-spiky.svg",
+      "front": "hair-spiky.front.svg"
+    },
+    {
+      "id": "hair-wavy",
+      "slot": "hair",
+      "en": "wavy hair",
+      "zh": "長捲髮",
+      "price": 20,
+      "plural": false,
+      "mass": true,
+      "file": "hair-wavy.svg",
+      "front": "hair-wavy.front.svg"
+    }
+  ]
+}

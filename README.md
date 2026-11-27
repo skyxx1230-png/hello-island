@@ -25,3 +25,5 @@
 - `assets/_template/` 是參考資料，由 `node tools/make_templates.mjs` 從 `index.html` 產生（改了單字或衣服後重跑一次）。
 - `python tools/check_assets.py` 檢查交件；`python -m http.server 8000` 後開 `http://localhost:8000/tools/preview.html` 預覽。
 - `python tools/finalize_words.py` 把 `assets-src/words/` 的原圖去背、置中、轉成 `assets/words/*.webp`（需要 Pillow）。
+- 接進遊戲：`python build.py` 會把 `assets/clothes`（衣服 SVG）和 `assets/packs`（新主題）寫進 `index.html` 的 `@assets:` 區塊，並把 `assets/words`、`assets/ui` 的圖複製到 `docs/assets/`。新增或修改素材後重跑一次就好；`@assets:` 區塊不要手改。
+- 遊戲裡用相對路徑 `assets/words/<slug>.webp` 載入圖片；某張圖不存在或載入失敗時會自動顯示原本的 emoji。

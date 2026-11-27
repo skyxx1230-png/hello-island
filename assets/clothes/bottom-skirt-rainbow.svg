@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- BOTTOM: rainbow skirt (all 6 rainbow bands visible below top hem y=220..256) -->
+<defs>
+  <clipPath id="sk"><path d="M64,208 L136,208 L153,249 Q100,259 47,249 Z"/></clipPath>
+</defs>
+<g clip-path="url(#sk)">
+  <rect x="44" y="206" width="112" height="20" fill="#E8382F"/>
+  <rect x="44" y="226" width="112" height="5.5" fill="#FF8A1F"/>
+  <rect x="44" y="231.5" width="112" height="5.5" fill="#FFD21F"/>
+  <rect x="44" y="237" width="112" height="5.5" fill="#3DB350"/>
+  <rect x="44" y="242.5" width="112" height="5.5" fill="#2F7BE8"/>
+  <rect x="44" y="248" width="112" height="14" fill="#8B57D6"/>
+  <g stroke="#000000" stroke-opacity=".12" stroke-width="1.5">
+    <line x1="80" y1="212" x2="72" y2="254"/>
+    <line x1="100" y1="212" x2="100" y2="256"/>
+    <line x1="120" y1="212" x2="128" y2="254"/>
+  </g>
+</g>
+<path d="M64,208 L136,208 L153,249 Q100,259 47,249 Z" fill="none" stroke="#4D4A68" stroke-width="2" stroke-linejoin="round"/>
+<rect x="63" y="207" width="74" height="6" rx="3" fill="#FFD21F" stroke="#CC9F0A" stroke-width="1.5"/>
+</svg>

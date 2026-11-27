@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -22 220 312" width="440" height="624">
+<!-- TOP: rainbow long-sleeve sweater -->
+<defs>
+  <clipPath id="body"><path d="M64,158 Q100,149 136,158 L139,220 Q100,226 61,220 Z"/></clipPath>
+  <clipPath id="sl"><rect x="48" y="156" width="19" height="50" rx="8"/></clipPath>
+  <clipPath id="sr"><rect x="133" y="156" width="19" height="50" rx="8"/></clipPath>
+</defs>
+<g transform="rotate(14 57 162)">
+  <g clip-path="url(#sl)">
+    <rect x="46" y="154" width="23" height="10" fill="#E8382F"/>
+    <rect x="46" y="164" width="23" height="8" fill="#FF8A1F"/>
+    <rect x="46" y="172" width="23" height="8" fill="#FFD21F"/>
+    <rect x="46" y="180" width="23" height="8" fill="#3DB350"/>
+    <rect x="46" y="188" width="23" height="8" fill="#2F7BE8"/>
+    <rect x="46" y="196" width="23" height="12" fill="#8B57D6"/>
+    <rect x="46" y="200" width="23" height="8" fill="#7247AF"/>
+  </g>
+  <rect x="48" y="156" width="19" height="50" rx="8" fill="none" stroke="#4D4A68" stroke-width="2"/>
+</g>
+<g transform="rotate(-14 143 162)">
+  <g clip-path="url(#sr)">
+    <rect x="131" y="154" width="23" height="10" fill="#E8382F"/>
+    <rect x="131" y="164" width="23" height="8" fill="#FF8A1F"/>
+    <rect x="131" y="172" width="23" height="8" fill="#FFD21F"/>
+    <rect x="131" y="180" width="23" height="8" fill="#3DB350"/>
+    <rect x="131" y="188" width="23" height="8" fill="#2F7BE8"/>
+    <rect x="131" y="196" width="23" height="12" fill="#8B57D6"/>
+    <rect x="131" y="200" width="23" height="8" fill="#7247AF"/>
+  </g>
+  <rect x="133" y="156" width="19" height="50" rx="8" fill="none" stroke="#4D4A68" stroke-width="2"/>
+</g>
+<g clip-path="url(#body)">
+  <rect x="58" y="148" width="84" height="17" fill="#E8382F"/>
+  <rect x="58" y="165" width="84" height="11" fill="#FF8A1F"/>
+  <rect x="58" y="176" width="84" height="11" fill="#FFD21F"/>
+  <rect x="58" y="187" width="84" height="11" fill="#3DB350"/>
+  <rect x="58" y="198" width="84" height="11" fill="#2F7BE8"/>
+  <rect x="58" y="209" width="84" height="18" fill="#8B57D6"/>
+  <rect x="58" y="214" width="84" height="13" fill="#7247AF"/>
+  <g stroke="#5D3694" stroke-width="1.5" stroke-linecap="round">
+    <line x1="70" y1="216" x2="70" y2="222"/>
+    <line x1="80" y1="216" x2="80" y2="222"/>
+    <line x1="90" y1="216" x2="90" y2="223"/>
+    <line x1="100" y1="216" x2="100" y2="223"/>
+    <line x1="110" y1="216" x2="110" y2="223"/>
+    <line x1="120" y1="216" x2="120" y2="222"/>
+    <line x1="130" y1="216" x2="130" y2="222"/>
+  </g>
+</g>
+<path d="M64,158 Q100,149 136,158 L139,220 Q100,226 61,220 Z" fill="none" stroke="#4D4A68" stroke-width="2" stroke-linejoin="round"/>
+<path d="M86,153 Q100,166 114,153" fill="none" stroke="#B82B24" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M88,154 Q100,164 112,154" fill="none" stroke="#E8382F" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

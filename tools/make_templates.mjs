@@ -13,7 +13,7 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const between = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error('marker not found: ' + a); return html.slice(i, j); };
 
 /* ---------- pull the data and the avatar painter out of the app ---------- */
-const data = vm.runInNewContext(between('const CATS = {', '/* ================= HELPERS') +
+const data = vm.runInNewContext(between('const CATS = {', '/* ================= PICTURES') +
   between('const PREP_OBJ', 'const PREP_CONT') + ';({CATS, READ_GROUPS, COUNT_THINGS, PREP_OBJ})', { pick: a => a[0] });
 const AV = vm.runInNewContext(between('/* ================= AVATAR: data', '/* ================= COINS & WARDROBE') +
   ';({avatarSVG, ITEMS, ITEM, SLOTS, HAIRS, AV_VB, AV_SKIN, AV_HAIRC})', { store: { get: (k, d) => d } });
@@ -79,7 +79,7 @@ write('words-checklist.csv', '\uFEFF' + ['slug,en,zh,priority,used_in,notes',
   ...rows.map(r => [r.slug, r.en, r.zh, 'P' + r.prio, [...r.groups].join(' / '), r.note].map(csvCell).join(','))].join('\r\n') + '\r\n');
 
 /* ---------- 2. items that already exist (new ids must not clash) ---------- */
-write('existing-items.json', JSON.stringify(AV.ITEMS.map(i => ({ id: i.id, slot: i.slot, en: i.en, zh: i.zh, price: i.price })), null, 1) + '\n');
+write('existing-items.json', JSON.stringify(AV.ITEMS.filter(i => !i.file).map(i => ({ id: i.id, slot: i.slot, en: i.en, zh: i.zh, price: i.price })), null, 1) + '\n');
 
 /* ---------- 3. avatar reference pictures ---------- */
 const [VX, VY, VW, VH] = AV.AV_VB.split(' ').map(Number);          // -10 -22 220 312
