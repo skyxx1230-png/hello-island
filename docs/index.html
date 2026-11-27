@@ -54,6 +54,10 @@ button{font:inherit;color:inherit}
 .round{width:clamp(56px,10vmin,76px);height:clamp(56px,10vmin,76px);border-radius:50%;flex:none;
   display:grid;place-items:center;font-size:clamp(26px,5vmin,38px);line-height:1}
 .round.speak{background:var(--sun);--edge:#D98F00}
+/* icons are drawn as SVG so they sit dead-centre on every device (emoji fonts differ per platform) */
+.round,.arrow{padding:0}
+.round svg,.arrow svg{width:66%;height:66%;display:block}
+.play svg{width:52%;height:52%;display:block}
 .dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .dots i{width:clamp(14px,2.6vmin,22px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);
   box-shadow:inset 0 0 0 3px rgba(34,53,74,.15)}
@@ -188,7 +192,7 @@ button{font:inherit;color:inherit}
 .start .panel{gap:3vmin}
 .start .mascot{font-size:clamp(70px,20vmin,160px);line-height:1;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 80%}
 .play{width:clamp(110px,26vmin,190px);height:clamp(110px,26vmin,190px);border-radius:50%;background:var(--coral);--edge:#C94233;
-  color:#fff;font-size:clamp(46px,11vmin,84px);display:grid;place-items:center;padding-left:.12em}
+  color:#fff;font-size:clamp(46px,11vmin,84px);display:grid;place-items:center;padding:0}
 .note{font-size:14px;color:var(--ink-soft);line-height:1.6;max-width:46ch}
 .warn{background:#FFF0D6;color:#7A4B00;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5;text-align:left}
 
@@ -337,7 +341,7 @@ button{font:inherit;color:inherit}
   <!-- CATEGORY PICKER -->
   <section class="screen" id="s-cats" hidden>
     <div class="bar">
-      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
       <div class="grow"><h2 id="catsTitle">Pick one!</h2></div>
     </div>
     <div class="cats" id="catGrid"></div>
@@ -346,29 +350,29 @@ button{font:inherit;color:inherit}
   <!-- WORDS -->
   <section class="screen" id="s-words" hidden>
     <div class="bar">
-      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
       <div class="grow"><h2 id="wTitle"></h2></div>
       <div class="dots" id="wDots" aria-hidden="true"></div>
     </div>
     <div class="flash">
-      <button class="toy arrow" id="wPrev" aria-label="上一張">◀</button>
+      <button class="toy arrow" id="wPrev" aria-label="上一張"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10 16 24l14 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="toy card-big" id="wCard" aria-label="再聽一次">
         <div class="art" id="wArt"></div>
         <div class="word" id="wWord"></div>
         <div class="zh" id="wZh"></div>
       </button>
-      <button class="toy arrow" id="wNext" aria-label="下一張">▶</button>
+      <button class="toy arrow" id="wNext" aria-label="下一張"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 10l14 14-14 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
 
   <!-- FIND IT -->
   <section class="screen" id="s-find" hidden>
     <div class="bar">
-      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
       <div class="grow prompt"><div class="en" id="fPrompt"></div><div class="zh" id="fZh"></div></div>
       <div class="lvl" id="fLvl" aria-hidden="true"></div>
       <div class="dots" id="fDots" aria-hidden="true"></div>
-      <button class="toy round speak" id="fSay" aria-label="再聽一次">🔊</button>
+      <button class="toy round speak" id="fSay" aria-label="再聽一次"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(-2 0)"><path d="M8 18h8l10-8v28l-10-8H8z" fill="#22354A" stroke="#22354A" stroke-width="3" stroke-linejoin="round"/><path d="M32 17.5c2.6 1.8 4 4 4 6.5s-1.4 4.7-4 6.5M37.5 11.5c4.6 3.3 7 7.5 7 12.5s-2.4 9.2-7 12.5" stroke="#22354A" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg></button>
     </div>
     <div class="stage" id="fStage" hidden></div>
     <div class="choices" id="fChoices"></div>
@@ -377,11 +381,11 @@ button{font:inherit;color:inherit}
   <!-- POP -->
   <section class="screen" id="s-pop" hidden>
     <div class="bar">
-      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
       <div class="grow prompt"><div class="en" id="pPrompt"></div><div class="zh" id="pZh"></div></div>
       <div class="lvl" id="pLvl" aria-hidden="true"></div>
       <div class="dots" id="pDots" aria-hidden="true"></div>
-      <button class="toy round speak" id="pSay" aria-label="再聽一次">🔊</button>
+      <button class="toy round speak" id="pSay" aria-label="再聽一次"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(-2 0)"><path d="M8 18h8l10-8v28l-10-8H8z" fill="#22354A" stroke="#22354A" stroke-width="3" stroke-linejoin="round"/><path d="M32 17.5c2.6 1.8 4 4 4 6.5s-1.4 4.7-4 6.5M37.5 11.5c4.6 3.3 7 7.5 7 12.5s-2.4 9.2-7 12.5" stroke="#22354A" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg></button>
     </div>
     <div class="pond" id="pond"></div>
   </section>
@@ -389,7 +393,7 @@ button{font:inherit;color:inherit}
   <!-- MEMORY -->
   <section class="screen" id="s-memo" hidden>
     <div class="bar">
-      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
       <div class="grow prompt"><div class="en" id="mPrompt">Find the pairs!</div><div class="zh" id="mZh">翻兩張一樣的牌</div></div>
       <div class="lvl" id="mLvl" aria-hidden="true"></div>
       <div class="dots" id="mDots" aria-hidden="true"></div>
@@ -400,11 +404,11 @@ button{font:inherit;color:inherit}
   <!-- COUNT -->
   <section class="screen" id="s-count" hidden>
     <div class="bar">
-      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
       <div class="grow prompt"><div class="en" id="cPrompt"></div><div class="zh" id="cZh"></div></div>
       <div class="lvl" id="cLvl" aria-hidden="true"></div>
       <div class="dots" id="cDots" aria-hidden="true"></div>
-      <button class="toy round speak" id="cSay" aria-label="再聽一次">🔊</button>
+      <button class="toy round speak" id="cSay" aria-label="再聽一次"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(-2 0)"><path d="M8 18h8l10-8v28l-10-8H8z" fill="#22354A" stroke="#22354A" stroke-width="3" stroke-linejoin="round"/><path d="M32 17.5c2.6 1.8 4 4 4 6.5s-1.4 4.7-4 6.5M37.5 11.5c4.6 3.3 7 7.5 7 12.5s-2.4 9.2-7 12.5" stroke="#22354A" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg></button>
     </div>
     <div class="count-tray" id="cTray"></div>
     <div class="count-row" id="cChoices"></div>
@@ -413,13 +417,13 @@ button{font:inherit;color:inherit}
   <!-- SHOP & CLOSET -->
   <section class="screen" id="s-shop" hidden>
     <div class="bar">
-      <button class="toy round" data-home aria-label="回首頁">🏠</button>
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
       <div class="grow modes">
         <button class="tab" id="modeShop" type="button">🛍️ Shop 商店</button>
         <button class="tab" id="modeCloset" type="button">👗 Closet 更衣室</button>
       </div>
       <div class="coins" aria-label="金幣"><i class="coin" aria-hidden="true"></i><span class="coinN">0</span></div>
-      <button class="toy round" id="toMaker" aria-label="調整 Q 版外型（家長）">✏️</button>
+      <button class="toy round" id="toMaker" aria-label="調整 Q 版外型（家長）"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)"><rect x="18" y="4" width="12" height="30" rx="2" fill="#FFB21E"/><rect x="18" y="4" width="12" height="7" rx="2" fill="#FF8FA3"/><path d="M18 34h12l-6 10z" fill="#F3CF9A"/><path d="M22 40.7h4L24 44z" fill="#22354A"/></g></svg></button>
     </div>
     <div class="room">
       <div class="mirror">
@@ -437,7 +441,7 @@ button{font:inherit;color:inherit}
   <!-- AVATAR MAKER (parents) -->
   <section class="screen" id="s-make" hidden>
     <div class="bar">
-      <button class="toy round" id="mkBack" aria-label="不儲存，返回更衣室">↩️</button>
+      <button class="toy round" id="mkBack" aria-label="不儲存，返回更衣室"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 10 8 24l14 14M9 24h31" stroke="#22354A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="grow"><h2>Make me!<small>做孩子的 Q 版小人（家長操作）</small></h2></div>
       <button class="toy pill go" id="mkDone" type="button">完成 Done</button>
     </div>
@@ -465,7 +469,7 @@ button{font:inherit;color:inherit}
   <div class="panel">
     <div class="mascot" aria-hidden="true">🐳</div>
     <h3>Hello Island</h3>
-    <button class="toy play" id="startBtn" aria-label="開始">▶</button>
+    <button class="toy play" id="startBtn" aria-label="開始"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 10v28l22-14z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></button>
     <p class="note">英文小島：給 3–6 歲小朋友的英文遊戲。<br>請先把音量打開，點 ▶ 開始。</p>
     <div class="warn" id="noVoice" hidden>這個瀏覽器找不到英文語音，遊戲會沒有聲音。請改用 Chrome、Edge 或 Safari 開啟，或在系統設定中安裝英文語音。</div>
   </div>
