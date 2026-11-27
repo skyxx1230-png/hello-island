@@ -2,7 +2,7 @@
 
 給 3–12 歲小朋友玩的英文遊戲，從幼兒園玩到小學，打開網頁就能玩，不用安裝。
 
-**遊戲**：單字卡、Find it! 聽音找圖、Where is it? 介係詞、Pop! 戳氣球、ABC 開頭音、Read it! 認讀、Odd one out、Memory 翻翻牌、Count 數數與加減。每個遊戲有五段難度（⭐～⭐⭐⭐⭐⭐），會依孩子的表現自動升降；升到 ⭐⭐⭐⭐ 以上要一輪全對。
+**遊戲**：單字卡、Find it! 聽音找圖、Where is it? 介係詞、Pop! 戳氣球、ABC 開頭音、Read it! 認讀、Odd one out、Memory 翻翻牌、Count 數數與加減，以及開口說的 Say it!、Talk 和 Story time 故事繪本。除了單字卡和故事繪本，每個遊戲都有五段難度（⭐～⭐⭐⭐⭐⭐），會依孩子的表現自動升降；升到 ⭐⭐⭐⭐ 以上要一輪全對。
 
 | 遊戲 | ⭐⭐⭐⭐ 小學低年級 | ⭐⭐⭐⭐⭐ 小學中高年級 |
 |---|---|---|
@@ -19,7 +19,14 @@
 
 **開口說**：單字卡的 🎤 會錄下孩子的聲音再放給她聽；「Say it!」用語音辨識聽她說單字、片語、句子和回答問題；「Talk」是 8 個情境對話（交朋友、商店、點心、餐廳、公園、看醫生、生日、上學），⭐1–2 點選回答，⭐3 以上用說的。語音辨識需要網路，在 iPad Safari、Android Chrome 和電腦 Chrome 可用；claude.ai 版通常不能用麥克風。
 
-**故事繪本**（製作中）：5 本英文故事的文字在 `assets/stories/*.json`，插圖照 `故事繪本交辦手冊.md` 交給 AI 代理畫，`tools/finalize_stories.py` 轉檔，預覽頁 `tools/preview.html?view=stories`。
+**Story time 故事繪本**：5 本英文故事（三隻小豬、金髮女孩和三隻熊、小紅母雞、薑餅人、龜兔賽跑），一共 58 頁。
+- 畫面上面是圖，下面是英文和中文翻譯。翻到新的一頁會自動唸，唸到哪個字，那個字就會亮起來。
+- 點任何一個字可以單獨聽發音，點圖片會再唸一次這一頁。
+- 按 🎤 可以錄下自己唸的聲音再放出來聽，自己唸過的頁會得到 ⭐。
+- 「▶ 自動唸」會一頁一頁唸下去，自動翻頁，適合睡前聽。
+- 左右滑動圖片也可以翻頁。讀完一本可以拿金幣：只聽得 5 個，每頁都自己唸最多得 10 個。
+
+故事文字在 `assets/stories/*.json`，插圖在 `assets/stories/<id>/`（照 `故事繪本交辦手冊.md` 交給 AI 代理畫），`tools/finalize_stories.py` 負責轉檔，預覽頁是 `tools/preview.html?view=stories`。新增一本故事的步驟：寫好 JSON、加進 `index.json`、畫好圖，再執行 `python build.py`。
 
 ## 使用方式
 
@@ -40,5 +47,5 @@
 - `assets/_template/` 是參考資料，由 `node tools/make_templates.mjs` 從 `index.html` 產生（改了單字或衣服後重跑一次）。
 - `python tools/check_assets.py` 檢查交件；`python -m http.server 8000` 後開 `http://localhost:8000/tools/preview.html` 預覽。
 - `python tools/finalize_words.py` 把 `assets-src/words/` 的原圖去背、置中、轉成 `assets/words/*.webp`（需要 Pillow）。
-- 接進遊戲：`python build.py` 會把 `assets/clothes`（衣服 SVG）和 `assets/packs`（新主題）寫進 `index.html` 的 `@assets:` 區塊，並把 `assets/words`、`assets/ui` 的圖複製到 `docs/assets/`。新增或修改素材後重跑一次就好；`@assets:` 區塊不要手改。
+- 接進遊戲：`python build.py` 會把 `assets/clothes`（衣服 SVG）、`assets/packs`（新主題）和 `assets/stories`（故事文字）寫進 `index.html` 的 `@assets:` 區塊，並把 `assets/words`、`assets/ui`、`assets/stories` 的圖複製到 `docs/assets/`。新增或修改素材後重跑一次就好；`@assets:` 區塊不要手改。
 - 遊戲裡用相對路徑 `assets/words/<slug>.webp` 載入圖片；某張圖不存在或載入失敗時會自動顯示原本的 emoji。

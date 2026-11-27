@@ -280,7 +280,7 @@ def check_ui():
             err(f"ui/{f.name}: 要 512×512、透明背景")
         if f.stat().st_size > WORD_MAX:
             err(f"ui/{f.name}: {f.stat().st_size // 1024} KB，上限 {WORD_MAX // 1024} KB")
-    games = ["words", "find", "prep", "pop", "abc", "read", "odd", "memo", "count", "say", "talk"]
+    games = ["words", "find", "prep", "pop", "abc", "read", "odd", "memo", "count", "say", "talk", "story"]
     todo = [g for g in games if not (folder / f"game-{g}.webp").exists()]
     print(f"  遊戲按鈕圖：{len(games) - len(todo)}/{len(games)}" + (f"（還缺 {', '.join('game-' + g for g in todo)}）" if todo else " ✓"))
 

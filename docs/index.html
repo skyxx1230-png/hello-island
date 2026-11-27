@@ -306,6 +306,49 @@ img.wpic{display:block;width:1.15em;height:1.15em;object-fit:contain;-webkit-use
 @keyframes micpulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.28);opacity:.35}}
 @media (orientation:landscape){#homeGrid{grid-template-columns:repeat(4,1fr)}}
 
+/* ---------- v6: Story time (picture book on top, words below; the word being read lights up) ---------- */
+.t-story{--tile:#FFE8E3;--tile-edge:#F4A99B}
+.shelf{flex:1;min-height:0;overflow:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2.6vmin,26px);
+  align-content:flex-start;padding:1vmin 4px 3vh}
+.bk{flex:0 1 clamp(180px,30%,330px);display:flex;flex-direction:column;align-items:stretch;gap:.5vmin;padding:10px 10px 12px;text-align:center;position:relative;min-width:0}
+.bk img,.bk .bkph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;background:#EEF6FA}
+.bk .bkph{display:grid;place-items:center;font-size:clamp(40px,9vmin,80px)}
+.bk b{font:600 clamp(17px,2.9vmin,26px)/1.15 var(--f-display);text-wrap:balance;margin-top:.4vmin}
+.bk small{font-size:clamp(13px,2vmin,17px);color:var(--ink-soft)}
+.bk .done{position:absolute;top:18px;right:18px;background:var(--leaf);color:#fff;font:600 clamp(13px,2vmin,16px) var(--f-display);
+  border-radius:999px;padding:3px 11px;box-shadow:0 2px 0 #2F8A47}
+.stpg{font:600 clamp(15px,2.6vmin,22px) var(--f-display);background:rgba(255,255,255,.85);border-radius:999px;padding:5px 14px;white-space:nowrap;flex:none}
+.stauto{flex:none;background:#fff;font-size:clamp(14px,2.4vmin,19px);padding:9px 16px}
+.stauto[aria-pressed="true"]{background:var(--grape);--edge:#5D41A8;color:#fff}
+.stview{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:2vmin}
+.stview .arrow[disabled]{visibility:hidden}
+.stpic{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;position:relative;touch-action:pan-y}
+.stpic img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:24px;cursor:pointer;
+  box-shadow:0 0 0 4px #fff,0 8px 0 4px rgba(34,53,74,.10),0 12px 26px var(--shade);-webkit-user-drag:none}
+.stpic.stturn img{animation:stIn .35s ease-out}
+@keyframes stIn{from{opacity:.2;transform:translateX(var(--dx,0))}}
+.stph{width:min(100%,60vmin);aspect-ratio:4/3;border-radius:24px;background:#EEF6FA;display:grid;place-items:center;font-size:clamp(50px,14vmin,120px)}
+.sttip{position:absolute;left:50%;bottom:4%;translate:-50% 0;background:rgba(255,255,255,.95);border-radius:999px;padding:6px 18px;
+  font:600 clamp(15px,2.8vmin,24px)/1.3 var(--f-display);color:var(--ink);white-space:nowrap;box-shadow:0 3px 0 rgba(34,53,74,.15);pointer-events:none}
+.sttip:empty{display:none}
+.stbottom{flex:none;display:flex;align-items:center;justify-content:center;gap:2.4vmin;padding-bottom:1vh}
+.sttext{flex:1;max-width:min(1000px,100%);min-width:0;background:rgba(255,253,246,.94);border-radius:24px;padding:1vmin 2.6vmin 1.2vmin;
+  box-shadow:0 4px 0 var(--edge);text-align:center}
+.stline{margin:0;font:600 clamp(21px,4.3vmin,42px)/1.45 var(--f-display);color:var(--ink);text-wrap:balance}
+.stline.title{font-size:clamp(26px,5.6vmin,54px);color:var(--coral)}
+.stline .w{display:inline-block;border-radius:.3em;padding:0 .07em;cursor:pointer;transition:background-color .12s,transform .12s}
+.stline .w.on{background:#FFE07A;transform:translateY(-.05em)}
+.stline .w.tap{background:#BDEBFF}
+.sttext .zh{margin-top:.15em}
+#stRead.on{background:#FFD24A;box-shadow:0 0 0 5px rgba(255,178,30,.35),0 6px 0 var(--edge)}
+@media (orientation:portrait){
+  /* tall screens: picture uses the full width, page arrows sit under it */
+  .stview{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:1.6vmin 0}
+  .stpic{grid-column:1/-1;grid-row:1}
+  #stPrev{grid-row:2;grid-column:1;justify-self:start}
+  #stNext{grid-row:2;grid-column:2;justify-self:end}
+  .stbottom{flex-wrap:wrap;gap:1.6vmin 6vmin}.sttext{order:-1;flex-basis:100%}}
+
 /* ---------- v3: prepositions ---------- */
 .t-prep{--tile:#FDE7CF;--tile-edge:#EDB57A}
 .choice.pscene{aspect-ratio:5/4;max-width:min(36vmin,320px);padding:1vmin}
@@ -472,6 +515,39 @@ img.wpic{display:block;width:1.15em;height:1.15em;object-fit:contain;-webkit-use
     </div>
   </section>
 
+  <!-- STORY TIME: bookshelf -->
+  <section class="screen" id="s-shelf" hidden>
+    <div class="bar">
+      <button class="toy round" data-home aria-label="回首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23.5h40z" fill="#FF6A58" stroke="#FF6A58" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="22" width="28" height="20" rx="2.5" fill="#FFE6A8"/><rect x="20" y="29" width="8" height="13" rx="2" fill="#22A9BA"/></svg></button>
+      <div class="grow"><h2>Story time<small class="zh">選一本書：聽故事、點字聽發音、按麥克風自己唸</small></h2></div>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <!-- STORY TIME: reader -->
+  <section class="screen" id="s-story" hidden>
+    <div class="bar">
+      <button class="toy round" id="stBack" aria-label="回書架"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="10" height="30" rx="2" fill="#FF6A58"/><rect x="18" y="13" width="9" height="26" rx="2" fill="#22A9BA"/><rect x="30" y="9" width="9" height="30" rx="2" fill="#FFB21E" transform="rotate(14 34.5 39)"/><rect x="4" y="39" width="40" height="4" rx="2" fill="#22354A"/></svg></button>
+      <div class="grow"><h2 id="stTitle"></h2></div>
+      <div class="stpg" id="stPg"></div>
+      <button class="toy pill stauto" id="stAuto" type="button" aria-pressed="false"></button>
+    </div>
+    <div class="stview">
+      <button class="toy arrow" id="stPrev" aria-label="上一頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10 16 24l14 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="stpic" id="stPic">
+        <img class="spic" id="stImg" alt="" draggable="false">
+        <div class="stph" id="stPh" hidden>📖</div>
+        <div class="sttip" id="stTip" aria-live="polite"></div>
+      </div>
+      <button class="toy arrow" id="stNext" aria-label="下一頁"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 10l14 14-14 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="stbottom">
+      <button class="toy round speak" id="stRead" type="button" aria-label="唸給我聽"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(-2 0)"><path d="M8 18h8l10-8v28l-10-8H8z" fill="#22354A" stroke="#22354A" stroke-width="3" stroke-linejoin="round"/><path d="M32 17.5c2.6 1.8 4 4 4 6.5s-1.4 4.7-4 6.5M37.5 11.5c4.6 3.3 7 7.5 7 12.5s-2.4 9.2-7 12.5" stroke="#22354A" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg></button>
+      <div class="sttext"><p class="stline" id="stLine"></p><div class="zh" id="stZh"></div></div>
+      <button class="toy mic" id="stMic" type="button" aria-label="換我唸：錄下自己的聲音"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="25" rx="7" fill="#fff"/><path d="M11 22a13 13 0 0 0 26 0M24 35v7M17 42h14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+  </section>
+
   <!-- FIND IT -->
   <section class="screen" id="s-find" hidden>
     <div class="bar">
@@ -634,7 +710,7 @@ img.wpic{display:block;width:1.15em;height:1.15em;object-fit:contain;-webkit-use
 /* ================= DATA ================= */
 /* @assets:words generated by build.py from assets/words, assets/ui, assets/packs (do not edit by hand) */
 const PICS = new Set(["airplane","angry","ant","apple","baby","ball","balloon","banana","bat","beach","bear","bed","bee","bike","bird","blocks","boat","book","box","bread","brother","bug","bus","butterfly","cake","can","cap","car","carrot","cat","caterpillar","chair","chef","chicken","clap","cloudy","coat","cold","cook","cookie","corn","cow","crab","crayon","cup","dad","dance","desk","dish","doctor","dog","doll","dolphin","dress","drum","duck","ear","egg","elephant","eye","farm","farmer","fire-truck","firefighter","fish","flower","foot","fox","frog","glasses","gloves","glue","goat","grandma","grandpa","grapes","hand","happy","hat","helicopter","hen","horse","hospital","hot","house","ice-cream","jellyfish","juice","key","king","kite","ladybug","leg","library","lion","milk","mom","monkey","mouse","mouth","nose","nurse","octopus","orange","ox","pants","paper","park","pear","pen","pencil","pig","pilot","pin","police-car","police-officer","puzzle","queen","rabbit","rainbow","rainy","rat","read","ride-a-bike","ring","robot","rocket","run","sad","scared","scarf","school","scissors","shark","ship","shirt","shoes","sick","silly","sing","sister","sleep","sleepy","snail","snowy","socks","spider","star","starfish","store","stormy","strawberry","sun","sunny","surprised","swim","taxi","teacher","teddy-bear","tiger","tooth","train","tree","truck","turtle","umbrella","violin","watermelon","whale","windy","worm","write","yo-yo","zebra","zoo"]);
-const UI_PICS = new Set(["abc","count","find","memo","odd","pop","prep","read","words"]);
+const UI_PICS = new Set(["abc","count","find","memo","odd","pop","prep","read","say","story","talk","words"]);
 const PACKS = [
   {"id":"bugs","en":"Bugs","zh":"小蟲蟲","icon":"butterfly","question":"Find the {w}!","sentence":"Look! It is a {w}.","odd":["a bug","bugs"],"items":[{"en":"ant","zh":"螞蟻","sentence":"Look! It is an ant.","e":"🐜"},{"en":"bee","zh":"蜜蜂","e":"🐝"},{"en":"butterfly","zh":"蝴蝶","e":"🦋"},{"en":"ladybug","zh":"瓢蟲","e":"🐞"},{"en":"spider","zh":"蜘蛛","e":"🕷️"},{"en":"worm","zh":"蚯蚓","e":"🪱"},{"en":"snail","zh":"蝸牛","e":"🐌"},{"en":"caterpillar","zh":"毛毛蟲","e":"🐛"}]},
   {"id":"jobs","en":"Jobs","zh":"職業","icon":"doctor","question":"Who is the {w}?","sentence":"I see a {w}.","odd":["a job","jobs"],"items":[{"en":"doctor","zh":"醫生","e":"🧑‍⚕️"},{"en":"nurse","zh":"護理師","e":"🧑‍⚕️"},{"en":"teacher","zh":"老師","e":"🧑‍🏫"},{"en":"firefighter","zh":"消防員","e":"🧑‍🚒"},{"en":"police officer","zh":"警察","e":"👮"},{"en":"chef","zh":"廚師","e":"🧑‍🍳"},{"en":"farmer","zh":"農夫","e":"🧑‍🌾"},{"en":"pilot","zh":"機師","e":"🧑‍✈️"}]},
@@ -644,6 +720,15 @@ const PACKS = [
   {"id":"toys","en":"Toys","zh":"玩具","icon":"robot","question":"Find the {w}!","sentence":"I play with a {w}.","odd":["a toy","toys"],"items":[{"en":"ball","zh":"球","e":"⚽"},{"en":"doll","zh":"洋娃娃","e":"🪆"},{"en":"blocks","zh":"積木","sentence":"I play with blocks.","e":"🧱"},{"en":"robot","zh":"機器人","e":"🤖"},{"en":"puzzle","zh":"拼圖","e":"🧩"},{"en":"drum","zh":"鼓","e":"🥁"},{"en":"kite","zh":"風箏","e":"🪁"},{"en":"teddy bear","zh":"泰迪熊","e":"🧸"}]}
 ];
 /* @end:words */
+/* @assets:stories generated by build.py from assets/stories (do not edit by hand) */
+const STORIES = [
+  {"id":"three-little-pigs","en":"The Three Little Pigs","zh":"三隻小豬","level":2,"cover":1,"pages":[{"text":"Once upon a time, there were three little pigs.","zh":"從前從前，有三隻小豬。","pic":1},{"text":"The first pig made a house of straw.","zh":"第一隻小豬用稻草蓋房子。","pic":1},{"text":"The second pig made a house of sticks.","zh":"第二隻小豬用木棍蓋房子。","pic":1},{"text":"The third pig made a house of bricks. It was hard work!","zh":"第三隻小豬用磚頭蓋房子，好辛苦喔！","pic":1},{"text":"Then a big bad wolf came. “Little pig, little pig, let me come in!”","zh":"後來，大野狼來了。「小豬小豬，讓我進去！」","pic":1},{"text":"“No, no, no!” said the first pig. So the wolf huffed and puffed and blew the straw house down!","zh":"「不行不行！」第一隻小豬說。大野狼用力一吹，把稻草屋吹倒了！","pic":1},{"text":"The first pig ran to the stick house.","zh":"第一隻小豬跑到木棍屋。","pic":1},{"text":"“Little pigs, little pigs, let me come in!” “No, no, no!” The wolf huffed and puffed and blew the stick house down!","zh":"「小豬小豬，讓我進去！」「不行不行！」大野狼用力一吹，把木棍屋也吹倒了！","pic":1},{"text":"The two pigs ran to the brick house.","zh":"兩隻小豬跑到磚頭屋。","pic":1},{"text":"The wolf huffed and puffed, and huffed and puffed. But he could not blow the brick house down!","zh":"大野狼吹了又吹、吹了又吹，可是磚頭屋怎麼吹都吹不倒！","pic":1},{"text":"The wolf climbed down the chimney… SPLASH! He fell into a big pot of cold water!","zh":"大野狼從煙囪爬下來……撲通！掉進一大鍋冷水裡！","pic":1},{"text":"“Brrr!” The wolf ran away and never came back. The three little pigs were safe and happy!","zh":"「好冷！」大野狼逃走了，再也沒有回來。三隻小豬平安又快樂！","pic":1}]},
+  {"id":"goldilocks","en":"Goldilocks and the Three Bears","zh":"金髮女孩和三隻熊","level":3,"cover":1,"pages":[{"text":"Three bears lived in a little house in the woods: Papa Bear, Mama Bear and Baby Bear.","zh":"樹林裡的小房子住著三隻熊：熊爸爸、熊媽媽和熊寶寶。","pic":1},{"text":"The porridge was too hot. So the bears went for a walk.","zh":"粥太燙了，所以三隻熊出去散步。","pic":1},{"text":"A girl named Goldilocks came to the house. Knock, knock! Nobody was home.","zh":"一個叫金髮女孩的小女生來到小屋。叩叩！沒有人在家。","pic":1},{"text":"She tasted the big bowl. “Too hot!” She tasted the middle bowl. “Too cold!”","zh":"她吃了一口大碗的粥：「太燙了！」又吃了一口中碗：「太冷了！」","pic":1},{"text":"She tasted the little bowl. “Just right!” And she ate it all up.","zh":"她吃了一口小碗：「剛剛好！」然後全部吃光光。","pic":1},{"text":"She sat in the big chair. “Too hard!” She sat in the middle chair. “Too soft!”","zh":"她坐上大椅子：「太硬了！」再坐中椅子：「太軟了！」","pic":1},{"text":"She sat in the little chair. “Just right!” But… CRACK! The chair broke!","zh":"她坐上小椅子：「剛剛好！」可是……喀啦！椅子壞了！","pic":1},{"text":"Upstairs, the little bed was just right. She fell asleep.","zh":"樓上的小床剛剛好，她就睡著了。","pic":1},{"text":"The bears came home. “Someone ate my porridge!” cried Baby Bear.","zh":"三隻熊回家了。「有人把我的粥吃光了！」熊寶寶哭著說。","pic":1},{"text":"“And someone broke my chair!” “Someone is sleeping in my bed!”","zh":"「還有人把我的椅子弄壞了！」「有人睡在我的床上！」","pic":1},{"text":"Goldilocks woke up. “Oh no! I'm sorry!” she said. Then she ran home.","zh":"金髮女孩醒來了。「糟糕！對不起！」她說完就跑回家了。","pic":1},{"text":"Goldilocks learned her lesson. Never go into a stranger's house!","zh":"金髮女孩學到了：不可以隨便進別人的家！","pic":1}]},
+  {"id":"little-red-hen","en":"The Little Red Hen","zh":"小紅母雞","level":2,"cover":1,"pages":[{"text":"Little Red Hen found some wheat seeds.","zh":"小紅母雞找到一些麥子種子。","pic":1},{"text":"“Who will help me plant the seeds?” “Not I,” said the cat. “Not I,” said the dog. “Not I,” said the duck.","zh":"「誰要幫我種種子？」「我不要。」貓說。「我不要。」狗說。「我不要。」鴨子說。","pic":1},{"text":"“Then I will do it myself,” said Little Red Hen. And she did.","zh":"「那我自己來。」小紅母雞說。她就自己種了。","pic":1},{"text":"The wheat grew tall. “Who will help me cut the wheat?” “Not I!” “Not I!” “Not I!”","zh":"麥子長高了。「誰要幫我割麥子？」「我不要！」「我不要！」「我不要！」","pic":1},{"text":"“Then I will do it myself.” And she did.","zh":"「那我自己來。」她就自己割了。","pic":1},{"text":"“Who will help me take the wheat to the mill?” “Not I!” “Not I!” “Not I!”","zh":"「誰要幫我把麥子送去磨坊？」「我不要！」「我不要！」「我不要！」","pic":1},{"text":"“Who will help me make the bread?” “Not I!” “Not I!” “Not I!”","zh":"「誰要幫我做麵包？」「我不要！」「我不要！」「我不要！」","pic":1},{"text":"She made the bread all by herself. Mmm! It smelled so good!","zh":"她自己一個人把麵包做好了。嗯～好香喔！","pic":1},{"text":"“Who will help me eat the bread?” “I will!” said the cat. “I will!” said the dog. “I will!” said the duck.","zh":"「誰要幫我吃麵包？」「我要！」貓說。「我要！」狗說。「我要！」鴨子說。","pic":1},{"text":"“No,” said Little Red Hen. “I did all the work. I will eat it with my chicks!”","zh":"「不行，」小紅母雞說，「工作都是我做的，我要和我的小雞一起吃！」","pic":1},{"text":"The next time, the cat, the dog and the duck said, “We will help!”","zh":"下一次，貓、狗和鴨子都說：「我們來幫忙！」","pic":1}]},
+  {"id":"gingerbread-man","en":"The Gingerbread Man","zh":"薑餅人","level":3,"cover":1,"pages":[{"text":"A little old woman made a gingerbread man. She gave him two raisin eyes and three buttons.","zh":"一位老奶奶做了一個薑餅人。她給他兩顆葡萄乾眼睛和三顆鈕扣。","pic":1},{"text":"She put him in the oven. When she opened the door, he jumped out!","zh":"她把他放進烤箱。一打開烤箱門，他就跳了出來！","pic":1},{"text":"“Run, run, as fast as you can! You can't catch me, I'm the Gingerbread Man!”","zh":"「跑啊跑，跑得快快的！你抓不到我，我是薑餅人！」","pic":1},{"text":"The old woman and the old man ran after him. But they could not catch him.","zh":"老奶奶和老爺爺在後面追，可是抓不到他。","pic":1},{"text":"He ran past a cow. “Stop! Stop!” said the cow. But he ran faster.","zh":"他跑過一頭乳牛。「停下來！」乳牛說。可是他跑得更快了。","pic":1},{"text":"He ran past a horse. “Stop! Stop!” said the horse. But he ran faster and faster.","zh":"他跑過一匹馬。「停下來！」馬說。可是他越跑越快。","pic":1},{"text":"Then he came to a river. “Oh no! I can't swim!”","zh":"然後他來到一條河邊。「糟糕！我不會游泳！」","pic":1},{"text":"A fox came by. “Jump on my back,” said the fox. “I will take you across.”","zh":"一隻狐狸走過來。「跳到我背上，」狐狸說，「我載你過河。」","pic":1},{"text":"The Gingerbread Man looked at the fox's big teeth. “No, thank you, Mr. Fox!”","zh":"薑餅人看著狐狸的大牙齒。「不用了，謝謝你，狐狸先生！」","pic":1},{"text":"Just then, a duck swam by. “Hop on, little friend!” said the duck.","zh":"這時候，一隻鴨子游過來。「上來吧，小朋友！」鴨子說。","pic":1},{"text":"The duck took him across the river. “Thank you, Duck!”","zh":"鴨子載他過了河。「謝謝你，鴨子！」","pic":1},{"text":"And the Gingerbread Man ran on and on. Nobody could catch him!","zh":"薑餅人一直跑、一直跑。沒有人抓得到他！","pic":1}]},
+  {"id":"turtle-and-rabbit","en":"The Turtle and the Rabbit","zh":"龜兔賽跑","level":2,"cover":1,"pages":[{"text":"Rabbit was very fast. “I'm the fastest!” he said.","zh":"兔子跑得很快。「我是最快的！」牠說。","pic":1},{"text":"Turtle was very slow. “Let's have a race,” said Turtle.","zh":"烏龜走得很慢。「我們來比賽吧。」烏龜說。","pic":1},{"text":"Rabbit laughed. “You? You are so slow!”","zh":"兔子哈哈大笑。「你？你那麼慢！」","pic":1},{"text":"All the animals came to watch. “Ready, set, go!” said the bird.","zh":"所有動物都來看比賽。「預備，開始！」小鳥說。","pic":1},{"text":"Rabbit ran fast, fast, fast! Turtle walked slow, slow, slow.","zh":"兔子跑得快快快！烏龜走得慢慢慢。","pic":1},{"text":"Rabbit looked back. Turtle was far away. “I have time for a nap,” said Rabbit.","zh":"兔子回頭看，烏龜還好遠。「我有時間睡個午覺。」兔子說。","pic":1},{"text":"Rabbit fell asleep under a tree.","zh":"兔子在大樹下睡著了。","pic":1},{"text":"Turtle walked and walked. He did not stop.","zh":"烏龜一直走、一直走，都沒有停下來。","pic":1},{"text":"Turtle walked past the sleeping Rabbit. Slow and steady!","zh":"烏龜走過睡著的兔子身邊。慢慢來，不放棄！","pic":1},{"text":"Rabbit woke up. “Oh no!” He ran and ran. But Turtle crossed the finish line first!","zh":"兔子醒來了。「糟糕！」牠拚命跑，可是烏龜先抵達終點了！","pic":1},{"text":"“Slow and steady wins the race!” Rabbit said, “Good job, Turtle!”","zh":"「慢慢來、不放棄，就能贏得比賽！」兔子說：「烏龜，你好棒！」","pic":1}]}
+];
+/* @end:stories */
 const CATS = {
   animals:{en:'Animals',zh:'動物',icon:'🐶',pic:'dog',items:[
     ['cat','🐱','貓咪'],['dog','🐶','狗狗'],['pig','🐷','豬'],['cow','🐮','牛'],['duck','🦆','鴨子'],['rabbit','🐰','兔子'],
@@ -728,7 +813,8 @@ const GAMES = [
   {id:'memo', em:'🃏',en:'Memory',zh:'翻翻牌',cls:'t-memo',say:'Memory game!',lv:true},
   {id:'count',em:'🧮',en:'Count',zh:'數一數、加減',cls:'t-count',say:"Let's count!",lv:true},
   {id:'say',  em:'🎤',en:'Say it!',zh:'開口說英文',cls:'t-say',say:'Say it!',lv:true},
-  {id:'talk', em:'💬',en:'Talk',zh:'對話小劇場',cls:'t-talk',say:"Let's talk!",lv:true}
+  {id:'talk', em:'💬',en:'Talk',zh:'對話小劇場',cls:'t-talk',say:"Let's talk!",lv:true},
+  {id:'story',em:'📚',en:'Story time',zh:'故事繪本、跟著唸',cls:'t-story',say:'Story time!'}
 ];
 const PRAISE = ['Great job!','Yes!','Super!','Well done!','Awesome!','You got it!','Wonderful!','Good job!'];
 // spelled-out letter names, so the voice never reads "A" as the word "a"
@@ -997,7 +1083,8 @@ const Speech = (() => {
       || voices.find(v => /en[-_]US/i.test(v.lang)) || voices[0] || null;
   }
   function stop() { if (ok) try { speechSynthesis.cancel(); } catch (e) {} }
-  function say(text, rate = 1) {
+  // hooks (optional): {start(), boundary(event)}, used by Story time to light up each word as it is read
+  function say(text, rate = 1, hooks) {
     return new Promise(res => {
       if (!ok) { setTimeout(res, 400); return; }
       const u = new SpeechSynthesisUtterance(text);
@@ -1008,6 +1095,8 @@ const Speech = (() => {
       const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
       const t = setTimeout(fin, 1500 + text.length * 120 / u.rate);
       u.onend = fin; u.onerror = fin;
+      if (hooks && hooks.start) u.onstart = hooks.start;
+      if (hooks && hooks.boundary) u.onboundary = hooks.boundary;
       const busy = speechSynthesis.speaking || speechSynthesis.pending;
       stop();
       if (busy) setTimeout(() => speechSynthesis.speak(u), 70); else speechSynthesis.speak(u);
@@ -1149,6 +1238,7 @@ function renderHome() {
       else if (id === 'count') startCount();
       else if (id === 'say') startSay();
       else if (id === 'talk') startTalk();
+      else if (id === 'story') openShelf();
       else startQuiz(id);
     });
     g.appendChild(b);
@@ -1982,7 +2072,7 @@ async function countTap(btn, v) {
 const Rec = (() => {
   const ok = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   let blocked = false;
-  async function record({ maxMs = 4000, onLevel } = {}) {
+  async function record({ maxMs = 4000, onLevel, quietMs = 900 } = {}) {
     if (!ok || blocked) return null;
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
@@ -2008,7 +2098,7 @@ const Rec = (() => {
           if (onLevel) onLevel(rms);
           if (rms > 0.05) { loud++; lastLoud = now; }
         }
-        if (now - t0 > maxMs || (loud > 5 && now - lastLoud > 900)) return done();
+        if (now - t0 > maxMs || (loud > 5 && now - lastLoud > quietMs)) return done();
         setTimeout(tick, 50);
       };
       tick();
@@ -2388,6 +2478,204 @@ async function talkListen() {
 }
 $('#tMic').addEventListener('click', () => { Sfx.unlock(); talkListen(); });
 $('#tSay').addEventListener('click', () => { if (T && T.lastLine && !T.busy) say(T.lastLine, 0.85); });
+
+/* ================= STORY TIME: picture books — listen (each word lights up), tap a word, read it yourself ================= */
+const storyDone = store.get('stories', {});            // book id -> times finished
+let ST = null, stCps = 0;                               // stCps: measured reading speed (letters per second) for the timing fallback
+const stSrc = (b, i) => `assets/stories/${b.id}/${i === 0 ? 'cover' : 'p' + String(i).padStart(2, '0')}.webp`;
+const stLast = () => ST.b.pages.length;
+const stPage = () => ST.i === 0 ? { text: ST.b.en, zh: ST.b.zh, pic: ST.b.cover } : ST.b.pages[ST.i - 1];
+// a story picture that is missing: show a placeholder instead of a broken image
+document.addEventListener('error', ev => {
+  const t = ev.target;
+  if (!t || !t.classList || !t.classList.contains('spic')) return;
+  if (t.id === 'stImg') { t.hidden = true; $('#stPh').hidden = false; }
+  else { const s = document.createElement('span'); s.className = 'bkph'; s.textContent = '📖'; t.replaceWith(s); }
+}, true);
+
+function openShelf(speak = true) {
+  if (ST) stCancel();
+  show('shelf'); ST = null;
+  const box = $('#shelf'); box.innerHTML = '';
+  STORIES.forEach(b => {
+    const el = document.createElement('button'), n = storyDone[b.id] || 0;
+    el.type = 'button'; el.className = 'toy bk';
+    el.innerHTML = (b.cover ? `<img class="spic" src="${stSrc(b, 0)}" alt="" draggable="false">` : '<span class="bkph">📖</span>') +
+      `<b>${esc(b.en)}</b><small class="zh">${esc(b.zh)} · ${b.pages.length} 頁</small>` +
+      (n ? `<span class="done">✓ ${n > 1 ? '讀過 ' + n + ' 次' : '讀過'}</span>` : '');
+    el.addEventListener('click', () => { Sfx.tap(); openStory(b.id); });
+    box.appendChild(el);
+  });
+  if (speak) say('Story time! Pick a book.');
+}
+function openStory(id) {
+  const b = STORIES.find(s => s.id === id); if (!b) return;
+  show('story');
+  ST = { b, i: 0, gen: 0, auto: false, busy: false, reading: false, mine: new Set(), toks: [] };
+  $('#stTitle').innerHTML = `${esc(b.en)}<small class="zh">${esc(b.zh)}</small>`;
+  $('#stMic').hidden = !Rec.ok;
+  setAuto(false);
+  storyShow(0);
+}
+function stCancel() {
+  if (ST) { ST.gen++; ST.reading = false; }
+  Speech.stop();
+  $('#stRead').classList.remove('on');
+  document.querySelectorAll('#stLine .w.on').forEach(el => el.classList.remove('on'));
+}
+function storyShow(dir) {
+  stCancel();
+  const p = stPage(), img = $('#stImg'), pic = $('#stPic');
+  $('#stPh').hidden = !!p.pic; img.hidden = !p.pic;
+  if (p.pic) img.src = stSrc(ST.b, ST.i);
+  if (dir) { pic.style.setProperty('--dx', dir > 0 ? '7%' : '-7%'); fx(pic, 'stturn'); }
+  // the words, each in its own span; toks keeps where each one starts so the voice's position maps to a word
+  const line = $('#stLine'); let html = '', pos = 0;
+  ST.toks = [];
+  p.text.split(/(\s+)/).forEach(part => {
+    if (!part) return;
+    if (!/\S/.test(part)) { html += ' '; pos += part.length; return; }
+    html += `<span class="w" data-k="${ST.toks.length}">${esc(part)}</span>`;
+    ST.toks.push({ start: pos, word: part }); pos += part.length;
+  });
+  line.innerHTML = html;
+  line.className = 'stline' + (ST.i === 0 ? ' title' : '');
+  $('#stZh').textContent = p.zh;
+  $('#stPg').textContent = ST.i === 0 ? '封面' : `${ST.i} / ${stLast()}` + (ST.mine.has(ST.i) ? ' ⭐' : '');
+  $('#stPrev').disabled = ST.i === 0;
+  $('#stTip').textContent = ST.i === 0 ? '按綠色箭頭翻開書' : '';
+  $('#stMic').classList.remove('on', 'play');
+  [ST.i + 1, ST.i - 1].forEach(j => { if (j >= 0 && j <= stLast()) { const q = j === 0 ? ST.b.cover : ST.b.pages[j - 1].pic; if (q) new Image().src = stSrc(ST.b, j); } });
+  const n = NAV, gen = ST.gen;
+  wait(dir ? 380 : 250).then(() => { if (n === NAV && ST && ST.gen === gen) storyRead(); });
+}
+// letters per word plus a pause after punctuation: the shape of the timing fallback
+const stWeight = w => w.replace(/[^A-Za-z']/g, '').length + 1.5;
+const stPause = w => /[.!?…]["”’]?$/.test(w) ? 0.45 : /[,;:]["”’]?$/.test(w) ? 0.22 : 0;
+async function storyRead() {
+  if (!ST) return;
+  stCancel();
+  const gen = ST.gen, n = NAV, toks = ST.toks, rate = 0.9;
+  // read SPLASH! and CRACK! as words, not letters (same length, so positions still match)
+  const text = stPage().text.replace(/\b[A-Z]{2,}\b/g, m => m.toLowerCase());
+  const live = () => ST && ST.gen === gen && n === NAV;
+  const spans = $('#stLine').querySelectorAll('.w');
+  const mark = k => { if (live()) spans.forEach((el, j) => el.classList.toggle('on', j === k)); };
+  const kAt = ci => { let k = 0; toks.forEach((tk, j) => { if (tk.start <= ci) k = j; }); return k; };
+  let boundary = false, t0 = 0;
+  const timers = [];
+  // browsers that never report word positions (e.g. Chrome's online voices): estimate when each word is said
+  const estimate = () => {
+    if (boundary || !live()) return;
+    const cps = stCps || 12.5 * Math.max(0.5, Math.min(1.3, settings.rate * rate));
+    let at = 0;
+    toks.forEach((tk, k) => { timers.push(setTimeout(() => { if (!boundary) mark(k); }, at * 1000)); at += stWeight(tk.word) / cps + stPause(tk.word); });
+  };
+  const begin = () => { if (t0) return; t0 = performance.now(); mark(0); timers.push(setTimeout(estimate, 450)); };
+  ST.reading = true; $('#stRead').classList.add('on');
+  timers.push(setTimeout(begin, 1500));                 // in case the voice never says it started
+  await Speech.say(text, rate, {
+    start: begin,
+    boundary: e => {
+      if (e.name && e.name !== 'word') return;
+      if (!boundary) { boundary = true; timers.forEach(clearTimeout); }
+      mark(kAt(e.charIndex));
+    }
+  });
+  timers.forEach(clearTimeout);
+  if (!live()) return;
+  if (t0 && !boundary && Speech.ok) {                    // learn this voice's speed for the next page
+    const secs = (performance.now() - t0) / 1000 - toks.reduce((a, tk) => a + stPause(tk.word), 0);
+    const c = toks.reduce((a, tk) => a + stWeight(tk.word), 0) / secs;
+    if (secs > 0.4 && c > 5 && c < 30) stCps = stCps ? (stCps + c) / 2 : c;
+  }
+  mark(-1); ST.reading = false; $('#stRead').classList.remove('on');
+  if (ST.auto) { await wait(1400); if (live() && ST.auto && !ST.busy) stGo(1); }
+}
+function stGo(d) {
+  if (!ST || ST.busy) return;
+  const j = ST.i + d;
+  if (j < 0) return;
+  if (j > stLast()) { storyEnd(); return; }
+  Sfx.flip(); ST.i = j; storyShow(d);
+}
+function setAuto(on) {
+  if (ST) ST.auto = on;
+  const b = $('#stAuto');
+  b.setAttribute('aria-pressed', String(on));
+  b.textContent = on ? '⏸ 停止' : '▶ 自動唸';
+}
+function storyEnd() {
+  const b = ST.b, total = stLast(), mine = [...ST.mine].filter(i => i > 0).length;
+  stCancel(); setAuto(false);
+  storyDone[b.id] = (storyDone[b.id] || 0) + 1; store.set('stories', storyDone);
+  lastRound = { good: mine, total };                    // 5 coins for listening, up to 10 for reading it yourself
+  reward(() => openStory(b.id), null, null);
+  $('#rTitle').textContent = 'The End!';
+  $('#rZh').textContent = `讀完《${b.zh}》！` + (mine ? `自己唸了 ${mine} 頁！` : '') + $('#rZh').textContent + (mine ? '' : '下次按麥克風自己唸，金幣會更多。');
+}
+async function storyRecord() {
+  if (!ST || ST.busy) return;
+  setAuto(false); stCancel();
+  const n = NAV, i = ST.i, mic = $('#stMic'), tip = $('#stTip');
+  const same = () => n === NAV && ST && ST.i === i;
+  ST.busy = true; Sfx.tap();
+  tip.textContent = 'Your turn! 換你唸'; mic.classList.add('on');
+  const blob = await Rec.record({ maxMs: Math.min(16000, 3500 + ST.toks.length * 650), quietMs: 1800, onLevel: v => MIC_LV(mic, v) });
+  mic.classList.remove('on'); MIC_LV(mic, 0);
+  if (!same()) { if (ST) ST.busy = false; return; }
+  if (!blob) {
+    tip.textContent = Rec.ok ? '沒有錄到聲音，再按一次試試' : '這裡不能用麥克風';
+    $('#stMic').hidden = !Rec.ok; ST.busy = false; return;
+  }
+  mic.classList.add('play'); tip.textContent = 'This is you! 這是你唸的';
+  await Rec.play(blob);
+  mic.classList.remove('play');
+  if (!same()) { if (ST) ST.busy = false; return; }
+  ST.busy = false; ST.mine.add(i);
+  if (i > 0) $('#stPg').textContent = `${i} / ${stLast()} ⭐`;
+  tip.textContent = pick(['Great reading! 唸得真好！', 'Super reader! 好棒！', 'Wonderful! 好厲害！']);
+  Sfx.good(); confetti(10);
+}
+$('#stBack').addEventListener('click', () => { Sfx.tap(); openShelf(false); });
+$('#stPrev').addEventListener('click', () => stGo(-1));
+$('#stNext').addEventListener('click', () => stGo(1));
+$('#stRead').addEventListener('click', () => { if (!ST || ST.busy) return; Sfx.unlock(); setAuto(false); storyRead(); });
+$('#stMic').addEventListener('click', () => { Sfx.unlock(); storyRecord(); });
+$('#stAuto').addEventListener('click', () => {
+  if (!ST || ST.busy) return;
+  Sfx.tap(); const on = !ST.auto; setAuto(on);
+  if (on) { if (!ST.reading) storyRead(); } else stCancel();
+});
+// tap any word to hear it
+$('#stLine').addEventListener('click', e => {
+  const el = e.target.closest('.w');
+  if (!el || !ST || ST.busy) return;
+  setAuto(false); stCancel();
+  const raw = (ST.toks[+el.dataset.k] || {}).word || '';
+  let w = raw.replace(/[’‘]/g, "'").replace(/[^A-Za-z']/g, '').replace(/^'+|'+$/g, '');
+  if (!w) return;
+  if (w.length > 1 && w === w.toUpperCase() && w !== 'I') w = w.toLowerCase();
+  el.classList.add('tap');
+  say(w, 0.8).then(() => el.classList.remove('tap'));
+});
+// swipe the picture to turn the page, tap it to hear the page again
+(() => {
+  const pic = $('#stPic'); let x0 = null, y0 = 0;
+  pic.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  pic.addEventListener('pointerup', e => {
+    if (x0 == null || !ST) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) stGo(dx < 0 ? 1 : -1);
+    else if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && !ST.busy) { setAuto(false); storyRead(); }
+  });
+  pic.addEventListener('pointercancel', () => { x0 = null; });
+})();
+document.addEventListener('keydown', e => {
+  if (!ST || $('#s-story').hidden || !$('#ov-reward').hidden || !$('#ov-parent').hidden) return;
+  if (e.key === 'ArrowRight') stGo(1); else if (e.key === 'ArrowLeft') stGo(-1);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && ST) { setAuto(false); stCancel(); } });
 
 /* ================= AVATAR: data ================= */
 const AV_SKIN = { 'very light': '#FFE3CF', 'light': '#F6CDAA', 'medium': '#E3AE85', 'tan': '#C08560', 'dark': '#8A5636' };

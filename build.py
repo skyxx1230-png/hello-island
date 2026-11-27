@@ -8,6 +8,7 @@ Before that it syncs the drawn assets into the game:
   assets/clothes/clothes.json + *.svg  -> inlined into index.html (ASSET_CLOTHES)
   assets/words/*.webp, assets/ui/*.webp -> list of available pictures (PICS, UI_PICS); files copied to docs/assets/
   assets/packs/*.json                   -> extra word topics (PACKS)
+  assets/stories/<id>.json              -> Story time text (STORIES); pictures copied to docs/assets/stories/
 The generated parts of index.html sit between "@assets:" / "@end:" markers; never edit them by hand.
 
 Run:  python build.py
@@ -90,6 +91,29 @@ def words_block() -> str:
             f"const PACKS = [\n  {rows}\n];")
 
 
+def story_ids() -> list:
+    index = A / "stories" / "index.json"
+    return json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
+
+
+def stories_block() -> str:
+    """Story text for Story time; the pictures stay files (assets/stories/<id>/cover.webp, p01.webp …)."""
+    books = []
+    for sid in story_ids():
+        st = json.loads((A / "stories" / f"{sid}.json").read_text(encoding="utf-8"))
+        folder = A / "stories" / sid
+        pages = []
+        for i, p in enumerate(st["pages"], 1):
+            e = {"text": p["text"], "zh": p["zh"]}
+            if (folder / f"p{i:02d}.webp").exists():
+                e["pic"] = 1
+            pages.append(e)
+        books.append({"id": sid, "en": st["en"], "zh": st["zh"], "level": st.get("level", 1),
+                      "cover": int((folder / "cover.webp").exists()), "pages": pages})
+    rows = ",\n  ".join(js(b) for b in books)
+    return f"const STORIES = [\n  {rows}\n];"
+
+
 def inject(src: str, name: str, body: str) -> str:
     pat = re.compile(r"(/\* @assets:%s [^*]*\*/\n)[\s\S]*?(\n/\* @end:%s \*/)" % (name, name))
     if not pat.search(src):
@@ -113,7 +137,7 @@ def copy_dir(src: Path, dst: Path) -> int:
 def main() -> None:
     ip = ROOT / "index.html"
     body = ip.read_text(encoding="utf-8")
-    new = inject(inject(body, "words", words_block()), "clothes", clothes_block())
+    new = inject(inject(inject(body, "words", words_block()), "clothes", clothes_block()), "stories", stories_block())
     if new != body:
         ip.write_text(new, encoding="utf-8")
         print("index.html: assets synced")
@@ -122,6 +146,11 @@ def main() -> None:
     (ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")
     (ROOT / "英文小島.html").write_text(page, encoding="utf-8")
     n = sum(copy_dir(A / d, ROOT / "docs" / "assets" / d) for d in ("words", "ui"))
+    ids = story_ids()
+    n += sum(copy_dir(A / "stories" / s, ROOT / "docs" / "assets" / "stories" / s) for s in ids if (A / "stories" / s).is_dir())
+    for old in (ROOT / "docs" / "assets" / "stories").glob("*"):
+        if old.is_dir() and old.name not in ids:
+            shutil.rmtree(old)
     print(f"built docs/index.html and 英文小島.html ({n} pictures in docs/assets)")
 
 
