@@ -1,8 +1,19 @@
 # Hello Island 英文小島
 
-給 3–6 歲小朋友玩的英文遊戲，打開網頁就能玩，不用安裝。
+給 3–12 歲小朋友玩的英文遊戲，從幼兒園玩到小學，打開網頁就能玩，不用安裝。
 
-**遊戲**：單字卡、Find it! 聽音找圖、Where is it? 介係詞、Pop! 戳氣球、ABC 開頭音、Read it! 認讀、Odd one out、Memory 翻翻牌、Count 數數與加法。每個遊戲有三段難度，會依孩子的表現自動升降。
+**遊戲**：單字卡、Find it! 聽音找圖、Where is it? 介係詞、Pop! 戳氣球、ABC 開頭音、Read it! 認讀、Odd one out、Memory 翻翻牌、Count 數數與加減。每個遊戲有五段難度（⭐～⭐⭐⭐⭐⭐），會依孩子的表現自動升降；升到 ⭐⭐⭐⭐ 以上要一輪全對。
+
+| 遊戲 | ⭐⭐⭐⭐ 小學低年級 | ⭐⭐⭐⭐⭐ 小學中高年級 |
+|---|---|---|
+| Find it! | 聽英文謎語猜東西；11–20 | 同主題四選一的謎語；21–99；「Find the red fruit」 |
+| Where is it? | 自己讀句子找圖 | 看圖選正確句子，加上 between |
+| Pop! | 聽字戳短單字（cat / hat / bat） | 常見字（was / saw、where / were） |
+| ABC | 補中間的母音（c_t） | 聽單字，按順序拼出整個字 |
+| Read it! | 自己讀謎語猜東西 | 英文問答：How old are you? / What time is it? / Who is she? |
+| Odd one out | 讀字找不同 | 動腦找不同：會飛、有輪子、住在海裡、顏色 |
+| Memory | 圖和字配對，6 組 | 相反詞配對（big ↔ small） |
+| Count | 減法（take away） | 11–20，十個一框 |
 
 **獎勵**：玩完一輪得到金幣，可以在商店買衣服和配件，替自己的 Q 版小人換裝。每樣東西都用英文標示，點一下會唸出來。
 

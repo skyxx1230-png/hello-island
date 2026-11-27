@@ -245,6 +245,28 @@ img.wpic{display:block;width:1.15em;height:1.15em;object-fit:contain;-webkit-use
 .lvlup{font:600 clamp(18px,3.6vmin,30px) var(--f-display);color:var(--coral)}
 .lvlinfo{font-size:14px;color:var(--ink-soft);line-height:1.7}
 
+/* ---------- v4: ⭐4–5 (elementary school) ---------- */
+.choice.wordbtn.long span{font-size:clamp(20px,4.6vmin,44px)}
+.choices.list{grid-template-columns:1fr;gap:clamp(8px,1.6vmin,16px)}
+.choice.sentbtn,.has-stage .choice.sentbtn{aspect-ratio:auto;width:100%;max-width:min(92vw,680px);min-height:0;padding:1.3vmin 3vmin}
+.choice.sentbtn span{font:600 clamp(18px,3.4vmin,30px)/1.25 var(--f-display);color:var(--ink);text-align:center}
+.choices.spell{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.choices.spell .choice,.has-stage .choices.spell .choice{max-width:min(15vmin,15vh,120px)}
+.choices.spell .lettxt{font-size:min(10vmin,10vh,80px)}
+.choice.used{opacity:.3}
+.stage .spellw i{display:inline-block;min-width:.62em;margin:0 .05em;border-bottom:.08em solid var(--coral);font-style:normal;text-align:center;color:var(--grape)}
+.stage .spellw i:empty::before{content:"\00a0"}
+.riddle{display:block;max-width:min(80vw,760px);font:600 clamp(20px,4.2vmin,40px)/1.35 var(--f-display);color:var(--ink);text-align:center}
+.stage .many{display:flex;flex-wrap:wrap;justify-content:center;gap:.12em;max-width:5.4em;font-size:min(7vmin,7vh,58px)}
+.stage .many img.wpic{width:1em;height:1em}
+.count-tray span.gone{position:relative;color:rgba(34,53,74,.3)}
+.count-tray span.gone img{opacity:.3;filter:grayscale(1)}
+.count-tray span.gone::after{content:"";position:absolute;left:0;right:0;top:46%;height:.11em;background:#E8382F;transform:rotate(-35deg);border-radius:1em}
+.count-tray.teens{gap:3vmin}
+.count-tray .tf{display:grid;grid-template-columns:repeat(5,auto);gap:.8vmin 1.2vmin;padding:1.2vmin;border-radius:18px;align-content:start}
+.count-tray .tf.ten{border:3px dashed #8FB8D8;background:rgba(220,235,255,.6);transition:background .2s}
+.count-tray .ten.lit{background:#FFF3BF;box-shadow:0 0 0 4px #FFD24A}
+
 /* ---------- v3: prepositions ---------- */
 .t-prep{--tile:#FDE7CF;--tile-edge:#EDB57A}
 .choice.pscene{aspect-ratio:5/4;max-width:min(36vmin,320px);padding:1vmin}
@@ -514,6 +536,7 @@ img.wpic{display:block;width:1.15em;height:1.15em;object-fit:contain;-webkit-use
         <li>跟著一起大聲說英文，孩子會模仿你。</li>
         <li>答錯沒關係，遊戲會唸出她點到的東西，這也是在學。</li>
         <li>「Read it!」是認讀單字：⭐⭐ 起不會唸出答案，要靠她自己看字。</li>
+        <li>⭐⭐⭐⭐、⭐⭐⭐⭐⭐ 是小學程度：聽謎語猜東西、拼字、常見字、讀句子、英文問答（例如 What time is it?）、減法和 11–20。</li>
         <li>生活中指著實物說：「Look! A red car!」效果最好。</li>
       </ul>
       進度、金幣、衣服和 Q 版外型只存在這台裝置的瀏覽器裡；照片不會被儲存。</div>
@@ -614,14 +637,14 @@ const STICKERS = [
 ];
 const GAMES = [
   {id:'words',em:'📖',en:'Words',zh:'單字卡',cls:'t-words',say:'Words!'},
-  {id:'find', em:'🔍',en:'Find it!',zh:'聽一聽，找一找',cls:'t-find',say:'Find it!',lv:true},
+  {id:'find', em:'🔍',en:'Find it!',zh:'聽一聽，找一找、猜謎',cls:'t-find',say:'Find it!',lv:true},
   {id:'prep', em:'📦',en:'Where is it?',zh:'在哪裡？介係詞',cls:'t-prep',say:'Where is it?',lv:true},
-  {id:'pop',  em:'🎈',en:'Pop!',zh:'戳氣球：顏色、字母',cls:'t-pop',say:'Pop the balloons!',lv:true},
-  {id:'abc',  em:'🔤',en:'ABC',zh:'字母開頭音',cls:'t-abc',say:'A B C!',lv:true},
-  {id:'read', em:'👀',en:'Read it!',zh:'認讀單字',cls:'t-read',say:'Read it!',lv:true},
+  {id:'pop',  em:'🎈',en:'Pop!',zh:'戳氣球：顏色、字母、單字',cls:'t-pop',say:'Pop the balloons!',lv:true},
+  {id:'abc',  em:'🔤',en:'ABC',zh:'字母、拼字',cls:'t-abc',say:'A B C!',lv:true},
+  {id:'read', em:'👀',en:'Read it!',zh:'認讀單字、句子',cls:'t-read',say:'Read it!',lv:true},
   {id:'odd',  em:'🤔',en:'Odd one out',zh:'哪個不一樣',cls:'t-odd',say:'Which one is different?',lv:true},
   {id:'memo', em:'🃏',en:'Memory',zh:'翻翻牌',cls:'t-memo',say:'Memory game!',lv:true},
-  {id:'count',em:'🧮',en:'Count',zh:'數一數、加一加',cls:'t-count',say:"Let's count!",lv:true}
+  {id:'count',em:'🧮',en:'Count',zh:'數一數、加減',cls:'t-count',say:"Let's count!",lv:true}
 ];
 const PRAISE = ['Great job!','Yes!','Super!','Well done!','Awesome!','You got it!','Wonderful!','Good job!'];
 // spelled-out letter names, so the voice never reads "A" as the word "a"
@@ -651,6 +674,156 @@ const ODD_CATS = {animals:['an animal','animals'],food:['food','food'],vehicles:
 // topics that overlap (a bee is also an animal), never paired in Odd one out
 const ODD_CLASH = [['animals', 'bugs', 'ocean'], ['family', 'jobs'], ['toys', 'school']];
 const PLURAL = ['pants', 'socks', 'shoes', 'gloves', 'glasses', 'grapes', 'scissors', 'blocks'];
+
+/* ================= DATA: ⭐4–5, elementary-school level ================= */
+const MAXLV = 5;
+const NUM20 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const numWord = n => n <= 20 ? NUM20[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? '-' + NUM20[n % 10] : '') : String(n);
+// riddles: heard in Find it! ⭐4–5, read in Read it! ⭐4. Each one fits only its answer within its topic and never names it.
+const RIDDLES = {
+  cat: 'It is a small pet. It says meow.', dog: 'It is a pet. It says woof, woof.', pig: 'It is pink and fat. It says oink.',
+  cow: 'It lives on a farm. It gives us milk.', duck: 'It swims in the pond. It says quack.', rabbit: 'It has long ears. It loves carrots.',
+  lion: 'It is the king of the jungle. It has a big mane.', monkey: 'It can climb trees. It loves bananas.',
+  elephant: 'It is very big and gray. It has a long nose.', fish: 'It lives in the water. It can swim, but it cannot walk.',
+  bird: 'It has wings and feathers. It can fly and sing.', frog: 'It is green. It can jump. It says ribbit.',
+  bear: 'It is big and brown. It sleeps all winter.', tiger: 'It is a big orange cat. It has black stripes.',
+  horse: 'You can ride on it. It runs very fast.', chicken: 'It lays eggs. It says cluck, cluck.',
+  apple: 'It is a red fruit. It grows on a tree.', banana: 'It is a long yellow fruit. Monkeys love it.',
+  grapes: 'They are small and purple. They grow in a bunch.', strawberry: 'It is a small red fruit. It has tiny seeds on the outside.',
+  orange: 'It is a round fruit. Its name is a color, too.', watermelon: 'It is green on the outside and red on the inside. It is big and juicy.',
+  egg: 'A hen lays it. It has a shell.', milk: 'It is white. You drink it. It comes from a cow.', cake: 'It is sweet. You eat it on your birthday.',
+  'ice cream': 'It is cold and sweet. It melts in the sun.', bread: 'You make a sandwich with it.',
+  cookie: 'It is round and sweet. It has chocolate chips.', carrot: 'It is a long orange vegetable. Rabbits love it.',
+  corn: 'It is a yellow vegetable. It has lots of little yellow seeds.',
+  car: 'It has four wheels. Your family can drive it.', bus: 'It is big and yellow. It takes kids to school.',
+  train: 'It is very long. It runs on tracks.', airplane: 'It has two big wings. It flies people to other countries.',
+  boat: 'It goes on the water. The wind pushes its sail.', bike: 'It has two wheels. You push the pedals.',
+  truck: 'It is big and strong. It carries heavy things.', rocket: 'It goes up, up, up to the moon.',
+  helicopter: 'It can fly straight up and down. It has a big propeller on top.', 'fire truck': 'It is red. It has a long ladder and a hose.',
+  'police car': 'It is blue and white. It has a siren and flashing lights.', taxi: 'It is a yellow car. People pay the driver to ride in it.',
+  eye: 'You see with it. You close it when you sleep.', ear: 'You hear with it. It is on the side of your head.',
+  nose: 'You smell with it. It is in the middle of your face.', mouth: 'You eat and talk with it.', hand: 'It has five fingers. You wave hello with it.',
+  foot: 'It has five toes. You stand on it.', leg: 'It is long. Your knee is in the middle of it.', tooth: 'It is white and hard. You brush it every day.',
+  happy: 'She is smiling. She is having fun.', sad: 'She is crying. Tears are falling.', angry: 'She is mad. Her face is red.',
+  scared: 'She is shaking. She is afraid.', sleepy: 'She is yawning. She wants to go to bed.', surprised: 'Wow! Her eyes and mouth are wide open.',
+  silly: 'She is sticking out her tongue. She is making a funny face.', sick: 'She has a fever. She needs to see a doctor.',
+  sunny: 'The sun is shining in the blue sky.', rainy: 'Water falls from the clouds. Take your umbrella!', cloudy: 'The sky is gray. The sun is hiding.',
+  snowy: 'Snow is falling from the clouds. Let\'s make a snowman!', windy: 'The air is moving fast. Kites fly high.',
+  stormy: 'There is thunder and lightning. It is very loud.', hot: 'She is sweating. She is fanning her face.',
+  cold: 'Brrr! She is shaking. She wears a scarf.', rainbow: 'It has seven colors. You see it after the rain.',
+  hat: 'You wear it on your head.', shirt: 'You wear it on your body. It has short sleeves.', pants: 'You wear them on your legs. They are long.',
+  dress: 'Girls wear it. It is a top and a skirt together.', shoes: 'You wear them on your feet when you go outside.',
+  socks: 'You wear them on your feet, inside your shoes.', coat: 'You wear it over your clothes when it is cold.',
+  glasses: 'You wear them on your face to see better.', gloves: 'You wear them on your hands.', scarf: 'You wear it around your neck.',
+  mom: 'She is your mother.', dad: 'He is your father.', baby: 'It is very little. It cannot walk or talk yet.',
+  grandma: 'She is your mom\'s mom.', grandpa: 'He is your dad\'s dad.', brother: 'He is a boy. He has the same mom and dad as you.',
+  sister: 'She is a girl. She has the same mom and dad as you.',
+  run: 'Move your legs very fast!', swim: 'You do this in the water.', dance: 'You move your body to the music.', sing: 'You make music with your voice.',
+  read: 'You do this with a book.', 'ride a bike': 'You sit on it and push the pedals.', cook: 'You make food in the kitchen.',
+  write: 'You make letters with a pencil.', sleep: 'You do this in bed at night.', clap: 'You hit your hands together.',
+  ant: 'It is very small. Many of them live together in a hill.', bee: 'It can fly. It makes honey.',
+  butterfly: 'It has pretty wings. It was a caterpillar before.', ladybug: 'It is red with black dots.', spider: 'It has eight legs. It makes a web.',
+  worm: 'It is long and thin. It has no legs. It lives in the dirt.', snail: 'It is very slow. It carries its house on its back.',
+  caterpillar: 'It is long and has many little legs. One day it will be a butterfly.',
+  doctor: 'This person helps you when you are sick.', nurse: 'This person works with the doctor at the hospital.',
+  teacher: 'This person teaches you at school.', firefighter: 'This person puts out fires.',
+  'police officer': 'This person keeps us safe and catches bad guys.', chef: 'This person cooks food in a restaurant.',
+  farmer: 'This person grows food and feeds the animals.', pilot: 'This person flies an airplane.',
+  whale: 'It is the biggest animal in the sea.', shark: 'It lives in the sea. It has many sharp teeth.', octopus: 'It lives in the sea. It has eight arms.',
+  crab: 'It has two big claws. It walks sideways.', turtle: 'It has a hard shell. It swims in the sea.', starfish: 'It lives in the sea. It looks like a star.',
+  jellyfish: 'It is soft and you can see through it. It can sting you.', dolphin: 'It is smart and friendly. It jumps out of the water.',
+  park: 'You play on the slide and the swings here.', school: 'You learn with your teacher and friends here.', zoo: 'You can see lions and elephants here.',
+  beach: 'There is sand and sea water. You build sandcastles here.', store: 'You buy things here.', farm: 'Cows, pigs and chickens live here.',
+  library: 'You borrow books here. Please be quiet!', hospital: 'Doctors and nurses help sick people here.',
+  crayon: 'You color pictures with it.', pencil: 'You write with it. You can erase it.', book: 'It has many pages. You read it.',
+  glue: 'It is sticky. It sticks paper together.', scissors: 'You cut paper with them.', paper: 'You draw and write on it.',
+  chair: 'You sit on it.', desk: 'You put your books on it in the classroom.',
+  ball: 'It is round. You kick it or throw it.', doll: 'It looks like a little girl. You can comb its hair.',
+  blocks: 'You stack them up to build a tower.', robot: 'It is made of metal. It walks and beeps.',
+  puzzle: 'It has many pieces. You put them together.', drum: 'You hit it with sticks. Boom, boom, boom!',
+  kite: 'It flies high in the wind on a long string.', 'teddy bear': 'It is soft and furry. You hug it in bed.'
+};
+// the main colour of each drawn picture, and what kind of thing it is (Find it! colours ⭐4–5, Read it! ⭐5)
+const COLOR_OF = { apple: 'red', strawberry: 'red', car: 'red', ladybug: 'red', 'fire truck': 'red', crab: 'red',
+  banana: 'yellow', sun: 'yellow', corn: 'yellow', star: 'yellow', duck: 'yellow', taxi: 'yellow', bus: 'yellow',
+  frog: 'green', tree: 'green', pear: 'green', shirt: 'green', grapes: 'purple', octopus: 'purple',
+  carrot: 'orange', orange: 'orange', tiger: 'orange', fox: 'orange', cat: 'orange', pig: 'pink', dress: 'pink', jellyfish: 'pink', worm: 'pink',
+  whale: 'blue', bird: 'blue', pants: 'blue', dolphin: 'blue', bear: 'brown', monkey: 'brown', horse: 'brown', box: 'brown',
+  milk: 'white', egg: 'white', rabbit: 'white', chicken: 'white', tooth: 'white' };
+const KIND_OF = { fruit: ['apple', 'strawberry', 'banana', 'pear', 'orange'],
+  animal: ['crab', 'ladybug', 'duck', 'frog', 'octopus', 'tiger', 'fox', 'cat', 'pig', 'jellyfish', 'whale', 'bird', 'dolphin', 'bear', 'monkey', 'horse', 'rabbit', 'chicken'],
+  vehicle: ['car', 'fire truck', 'taxi', 'bus'] };
+const KIND_ZH = { fruit: '水果', animal: '動物', vehicle: '交通工具' };
+// Odd one out ⭐5: three things share something, one doesn't
+const PROPS = [
+  { yes: 'can fly', no: "can't fly", they: 'can fly', in: ['bird', 'bee', 'butterfly', 'airplane', 'helicopter', 'rocket', 'bat'],
+    out: ['car', 'bus', 'fish', 'cat', 'dog', 'pig', 'cow', 'train', 'truck', 'elephant', 'turtle', 'snail', 'worm', 'bike', 'boat', 'horse'] },
+  { yes: 'lives in the sea', no: "doesn't live in the sea", they: 'live in the sea', in: ['fish', 'whale', 'shark', 'octopus', 'dolphin', 'jellyfish', 'starfish', 'crab'],
+    out: ['cat', 'dog', 'lion', 'tiger', 'cow', 'bird', 'bee', 'monkey', 'horse', 'rabbit', 'elephant', 'ant', 'spider', 'bear', 'pig'] },
+  { yes: 'has wheels', no: "doesn't have wheels", they: 'have wheels', in: ['car', 'bus', 'truck', 'bike', 'taxi', 'train', 'fire truck', 'police car'],
+    out: ['boat', 'ship', 'rocket', 'helicopter', 'horse', 'house', 'kite', 'elephant'] },
+  { yes: 'is a fruit', no: "isn't a fruit", they: 'are fruits', in: ['apple', 'banana', 'strawberry', 'orange', 'watermelon', 'pear'],
+    out: ['carrot', 'corn', 'bread', 'cake', 'cookie', 'egg', 'ice cream'] },
+  { yes: 'is yellow', no: "isn't yellow", they: 'are yellow', in: ['banana', 'sun', 'corn', 'star', 'duck', 'taxi', 'bus'],
+    out: ['apple', 'frog', 'pig', 'whale', 'strawberry', 'elephant', 'tree', 'car', 'bird'] },
+  { yes: 'is red', no: "isn't red", they: 'are red', in: ['apple', 'strawberry', 'car', 'ladybug', 'fire truck', 'crab'],
+    out: ['banana', 'frog', 'whale', 'sun', 'tree', 'elephant', 'corn', 'bird'] },
+  { yes: 'has four legs', no: "doesn't have four legs", they: 'have four legs', in: ['cat', 'dog', 'cow', 'horse', 'pig', 'lion', 'tiger', 'elephant', 'zebra', 'fox', 'bear'],
+    out: ['bird', 'duck', 'chicken', 'fish', 'spider', 'ant', 'bee', 'whale', 'octopus', 'snail', 'worm', 'crab'] }
+];
+// ABC ⭐4: one short vowel is missing · ⭐5: spell the whole word
+const VOWEL_WORDS = ['cat', 'hat', 'bat', 'rat', 'can', 'cap', 'pig', 'pin', 'pen', 'hen', 'bed', 'leg', 'bus', 'bug', 'sun', 'cup', 'fox', 'box',
+  'dog', 'fish', 'ship', 'dish', 'duck', 'frog', 'crab', 'drum', 'desk', 'doll', 'king', 'ring', 'ant', 'egg'];
+const SPELL_WORDS = ['cat', 'dog', 'pig', 'cow', 'bus', 'car', 'sun', 'hat', 'egg', 'cup', 'bed', 'key', 'bee', 'ant', 'ear', 'eye', 'leg', 'zoo',
+  'fish', 'duck', 'frog', 'bird', 'bear', 'lion', 'cake', 'milk', 'book', 'ball', 'kite', 'tree', 'star', 'ring', 'king', 'boat', 'ship', 'crab',
+  'desk', 'drum', 'doll', 'park', 'farm', 'hand', 'foot', 'nose', 'coat', 'corn', 'pear', 'apple', 'horse', 'zebra', 'tiger', 'train', 'truck',
+  'mouse', 'house', 'snail', 'whale', 'shark', 'robot', 'chair', 'dress', 'juice'];
+// Pop! ⭐4: short words that look alike · ⭐5: sight words (no two words in a group sound the same)
+const POP_WORDS = [['cat', 'hat', 'bat', 'rat', 'can', 'cap'], ['pig', 'big', 'dig', 'pin', 'pen', 'pan'], ['sun', 'run', 'fun', 'bun', 'bus', 'bug'],
+  ['dog', 'log', 'dot', 'hot', 'hop', 'pot'], ['bed', 'red', 'ten', 'hen', 'pet', 'net'], ['cup', 'pup', 'cut', 'nut', 'hut', 'up'],
+  ['box', 'fox', 'six', 'mix', 'fix', 'ox'], ['map', 'man', 'mat', 'van', 'fan', 'cap']];
+const SIGHT_WORDS = [['the', 'they', 'then', 'them', 'there', 'three'], ['was', 'saw', 'way', 'say'], ['where', 'were', 'what', 'when', 'who', 'why'],
+  ['said', 'sad', 'side', 'say'], ['come', 'came', 'some', 'home'], ['of', 'off', 'on', 'for', 'or'], ['this', 'that', 'these', 'those', 'with'],
+  ['have', 'has', 'had', 'his', 'her', 'here'], ['look', 'book', 'took', 'cook', 'good', 'could'], ['go', 'do', 'so', 'no', 'to'],
+  ['like', 'little', 'live', 'love', 'look'], ['can', 'come', 'cat', 'can\'t', 'call']];
+// Memory ⭐5: opposites
+const OPPOSITES = [['big', 'small'], ['hot', 'cold'], ['happy', 'sad'], ['up', 'down'], ['day', 'night'], ['fast', 'slow'], ['tall', 'short'],
+  ['old', 'new'], ['open', 'close'], ['in', 'out'], ['yes', 'no'], ['black', 'white'], ['boy', 'girl'], ['left', 'right'], ['wet', 'dry'],
+  ['full', 'empty'], ['push', 'pull'], ['go', 'stop'], ['top', 'bottom'], ['light', 'dark'], ['loud', 'quiet'], ['hard', 'soft']];
+// Read it! ⭐5: question → [right answer, wrong, wrong] (the everyday sentence patterns of elementary-school English)
+const QA = [
+  ['How are you?', "I'm fine, thank you.", "I'm seven years old.", 'My name is Amy.'],
+  ["What's your name?", 'My name is Amy.', "I'm fine, thank you.", "It's a cat."],
+  ['How old are you?', "I'm seven years old.", "I'm fine, thank you.", "It's seven o'clock."],
+  ['Do you like apples?', 'Yes, I do.', 'Yes, I am.', 'Yes, it is.'],
+  ['Can you swim?', 'Yes, I can.', 'Yes, I do.', 'Yes, it is.'],
+  ['Are you hungry?', 'Yes, I am.', 'Yes, I can.', 'Yes, I do.'],
+  ['Is this your book?', 'Yes, it is.', 'Yes, I am.', 'Yes, I can.'],
+  ['Thank you!', "You're welcome.", "I'm sorry.", 'Good morning!'],
+  ["I'm sorry.", "That's OK.", "You're welcome.", 'Yes, I can.'],
+  ['Nice to meet you.', 'Nice to meet you, too.', "I'm six years old.", 'Yes, it is.'],
+  ['Goodbye!', 'See you tomorrow!', 'Good morning!', 'Nice to meet you.'],
+  ['What day is it today?', "It's Monday.", "It's sunny.", "It's three o'clock."],
+  ['How much is it?', "It's ten dollars.", "It's ten o'clock.", "I'm ten years old."],
+  ['When is your birthday?', "It's in May.", "It's on the desk.", "I'm five years old."],
+  ["What's your favorite color?", 'I like blue.', "It's Tuesday.", 'I can swim.'],
+  ['What do you want?', 'I want some juice, please.', "It's under the bed.", 'Yes, I am.'],
+  ['Can I have a cookie?', 'Sure. Here you are.', "I'm fine, thank you.", "No, it isn't."],
+  ['Do you have a pencil?', 'Yes, I do. Here you are.', 'Yes, I am.', 'Yes, it is.'],
+  ["Let's play ball!", 'OK! That sounds fun!', "I'm seven years old.", "No, it isn't."],
+  ['What did you do yesterday?', 'I played in the park.', "I'm playing in the park.", 'I will play in the park.'],
+  ['Where are you from?', "I'm from Taiwan.", "I'm fine.", "It's on the table."],
+  ['How do you go to school?', 'I go to school by bus.', 'I go to school at eight.', 'I like my school.'],
+  ['What time do you get up?', 'I get up at seven.', 'I get up by bus.', "It's Monday."],
+  ['Whose bag is this?', "It's my bag.", "It's a big bag.", 'Yes, it is.'],
+  ['What are you doing?', "I'm reading a book.", 'I read a book yesterday.', 'Yes, I do.']
+];
+const CAN_DO = [['fish', 'swim', 1], ['fish', 'fly', 0], ['bird', 'fly', 1], ['elephant', 'fly', 0], ['duck', 'swim', 1], ['pig', 'fly', 0],
+  ['whale', 'swim', 1], ['bee', 'fly', 1], ['snail', 'run', 0], ['frog', 'jump', 1], ['rabbit', 'jump', 1], ['turtle', 'fly', 0], ['monkey', 'climb', 1],
+  ['horse', 'run', 1], ['dolphin', 'swim', 1], ['cow', 'fly', 0]];
+const HE_SHE = { mom: 'she', dad: 'he', grandma: 'she', grandpa: 'he', brother: 'he', sister: 'she' };
 
 /* ================= PICTURES: drawn word pictures (assets/words), emoji when a picture is missing ================= */
 const slug = w => String(w).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -710,7 +883,8 @@ function roundDone(g, good, total) {          // adaptive difficulty: returns 'u
   if (settings.level !== 'auto') return null;
   const cur = levels[g] || 1;
   let next = cur;
-  if (good >= total - 1 && cur < 3) next = cur + 1;
+  const need = cur >= 3 ? total : total - 1;      // ⭐4–5 are school level: only a perfect round moves up there
+  if (good >= need && cur < MAXLV) next = cur + 1;
   else if (good <= total - 3 && cur > 1) next = cur - 1;
   levels[g] = next; store.set('levels', levels);
   return next > cur ? 'up' : next < cur ? 'down' : null;
@@ -966,6 +1140,7 @@ function quizNext() {
   $('#s-find').classList.toggle('has-stage', !!q.stage);
   const box = $('#fChoices'); box.innerHTML = '';
   box.style.setProperty('--n', q.opts.length); box.classList.toggle('n2', q.opts.length === 2);
+  box.classList.toggle('list', !!q.list); box.classList.toggle('spell', !!q.spell);
   q.opts.forEach(o => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'toy choice' + (o.cls ? ' ' + o.cls : '');
@@ -980,7 +1155,12 @@ $('#fSay').addEventListener('click', () => { if (Q && Q.cur) say(Q.cur.line, 0.8
 async function quizTap(btn, o) {
   if (Q.busy) return;
   const q = Q.cur, n = NAV;
-  if (o.ok) {
+  let ok = o.ok;
+  if (q.step) {                                    // several taps per question (spelling)
+    ok = q.step(o, btn);
+    if (ok === 'more') { Sfx.tap(); fx(btn, 'bounce'); return; }
+  }
+  if (ok) {
     Q.busy = true; Q.q++; if (q.tries === 0) Q.good++;
     btn.classList.add('right'); fx(btn, 'bounce'); Sfx.good(); confetti(14);
     document.querySelectorAll('#fChoices .choice').forEach(b => { if (b !== btn) b.classList.add('dim'); });
@@ -1004,6 +1184,12 @@ const pic = (w, e) => `<span class="art"><span class="emo">${wpic(w, e)}</span><
 /* --- Find it! L1: 3 pictures · L2: 4 pictures · L3: two-part phrases ("Find three ducks", "Find the red star") --- */
 function genFind(L, cat, Q) {
   const c = pick(poolCats(cat)), kind = CATS[c].kind;
+  if (L >= 4) {                                     // ⭐4–5: riddles, colour + kind, big numbers
+    if (kind === 'color') return genColorFind(L, Q);
+    if (kind === 'number') return genNumFind(L, Q);
+    if (kind === 'shape') return qColorShape();
+    return genRiddle(L, cat === 'mix' ? poolCats('mix') : [c], Q, false);
+  }
   if (L >= 3 && Math.random() < 0.5) {
     if (kind === 'color' || kind === 'shape') return qColorShape();
     if (!kind || kind === 'number') return qCountThing();
@@ -1047,6 +1233,8 @@ function qColorShape() {
 
 /* --- ABC L1: picture → first letter (A B C) · L2: lowercase with look-alikes (b d p q) · L3: hear a letter → find the picture --- */
 function genAbc(L, _, Q) {
+  if (L === 4) return genVowel(Q);
+  if (L >= 5) return genSpell(Q);
   const items = CATS.abc.items.filter(x => x[0] !== 'X');            // "box" doesn't start with X
   const ans = pickNew(items, Q), [U, w, e] = ans, u = U.toLowerCase();
   if (L <= 2) {
@@ -1082,6 +1270,8 @@ const READ_POOL = [];
   if (!/[\s-]/.test(it[0]) && it[0].length <= 6 && !READ_POOL.some(x => x[0] === it[0])) READ_POOL.push([it[0], it[1], k]);
 }));
 function genRead(L, _, Q) {
+  if (L === 4) return genRiddle(4, Object.keys(CATS), Q, true);
+  if (L >= 5) return genQA(Q);
   let ans, opts;
   if (L >= 3) {
     const g = pick(READ_GROUPS);
@@ -1115,17 +1305,20 @@ function genRead(L, _, Q) {
 /* --- Odd one out: L1 3 pictures · L2 4 · L3 4 pictures from closer topics (clothes vs body) --- */
 const ODD_CLOSE = [['clothes', 'body'], ['body', 'clothes'], ['animals', 'family'], ['family', 'animals'], ['food', 'animals'], ['vehicles', 'clothes']];
 function genOdd(L) {
+  if (L >= 5) return genOddProp();
   const clash = (a, b) => ODD_CLASH.some(g => g.includes(a) && g.includes(b));
+  const words = L === 4;                            // ⭐4: the same idea, but written words to read
   let A, B;
-  if (L >= 3) [A, B] = pick(ODD_CLOSE);
+  if (L === 3) [A, B] = pick(ODD_CLOSE);
   else { const keys = shuffle(Object.keys(ODD_CATS)); A = keys[0]; B = keys.find(k => k !== A && !clash(A, k)); }
   const n = L === 1 ? 3 : 4;
   const same = shuffle(CATS[A].items).slice(0, n - 1), odd = pick(CATS[B].items.filter(it => !CATS[A].items.some(x => x[0] === it[0])));
   const label = (k, it) => (k === 'family' ? cap(it[0]) : 'The ' + it[0]) + (PLURAL.includes(it[0]) ? ' are ' : ' is ');
   return {
-    line: 'Which one is different?', zh: '哪一個跟別人不一樣？',
+    line: words ? 'Read the words. Which one is different?' : 'Which one is different?',
+    zh: words ? '自己讀字：哪一個跟別人不一樣？' : '哪一個跟別人不一樣？',
     opts: shuffle([...same.map(it => ({ it, ok: false })), { it: odd, ok: true }])
-      .map(o => ({ ...o, html: pic(o.it[0], o.it[1]), name: o.it[0] })),
+      .map(o => ({ ...o, name: o.it[0], ...(words ? { html: `<span>${o.it[0]}</span>`, cls: 'wordbtn' + (o.it[0].length > 7 ? ' long' : '') } : { html: pic(o.it[0], o.it[1]) }) })),
     right: () => `Yes! ${label(B, odd)}${ODD_CATS[B][0]}. The others are ${ODD_CATS[A][1]}.`,
     wrong: o => `${label(A, o.it)}${ODD_CATS[A][0]}. Look again!`
   };
@@ -1146,7 +1339,10 @@ function prepScene(ob, cont, p) {
     : `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${e}</text>`;
   const floor = '<line x1="0" y1="140" x2="200" y2="140" stroke="#CDB98F" stroke-width="3" stroke-linecap="round"/>';
   let body = '';
-  if (cont === 'table') {
+  if (cont === 'boxes') {                           // two small boxes, for "between"
+    const bx = x0 => `<path d="M${x0},98 L${x0 + 56},98 L${x0 + 48},86 L${x0 + 8},86 Z" fill="#EDBE82" stroke="#B9803F" stroke-width="2"/><rect x="${x0}" y="98" width="56" height="42" rx="3" fill="#E0A868" stroke="#B9803F" stroke-width="2"/>`;
+    body = bx(6) + bx(138) + t(100, 137, 44);
+  } else if (cont === 'table') {
     const table = '<rect x="25" y="76" width="120" height="11" rx="4" fill="#B07A4A"/><rect x="33" y="86" width="10" height="54" rx="3" fill="#94643A"/><rect x="127" y="86" width="10" height="54" rx="3" fill="#94643A"/>';
     if (p === 'on') body = table + t(85, 76);
     else if (p === 'under') body = table + t(85, 136);
@@ -1164,6 +1360,8 @@ function prepScene(ob, cont, p) {
   return `<svg class="prep" viewBox="0 0 200 160" aria-hidden="true">${floor}${body}</svg>`;
 }
 function genPrep(L, _, Q) {
+  if (L === 4) return genPrepRead(Q);
+  if (L >= 5) return genPrepSent(Q);
   const contKey = L === 1 ? pick(['box', 'table']) : (Math.random() < 0.65 ? 'box' : 'table');
   const C = PREP_CONT[contKey], ob = pick(PREP_OBJ);
   const pool = L === 1 ? C.preps.filter(p => p !== 'behind' && p !== 'in front of') : C.preps;
@@ -1188,6 +1386,234 @@ function genPrep(L, _, Q) {
     wrong: o => `Not ${o.name}. Look again! Where is the ${ob[1]}?`
   };
 }
+/* ================= ⭐4–5: elementary-school level ================= */
+const EMO = {};               // any word → its emoji (shown only when its picture can't load)
+Object.values(CATS).forEach(c => { if (!c.kind) c.items.forEach(it => { EMO[it[0]] = EMO[it[0]] || it[1]; }); });
+CATS.abc.items.forEach(it => { EMO[it[1]] = EMO[it[1]] || it[2]; });
+READ_GROUPS.flat().forEach(([w, e]) => { EMO[w] = EMO[w] || e; });
+COUNT_THINGS.forEach(t => { EMO[t[1]] = EMO[t[1]] || t[0]; });
+Object.assign(EMO, { pear: EMO.pear || '🍐', star: EMO.star || '⭐', tree: EMO.tree || '🌳', sun: EMO.sun || '☀️', ship: EMO.ship || '🚢', house: EMO.house || '🏠' });
+const picOf = w => pic(w, EMO[w] || '⭐');
+const aw = w => `${an(w)} ${w}`, Aw = w => cap(aw(w));
+const isAre = w => PLURAL.includes(w) ? 'are' : 'is';
+const COLOR_ZH = Object.fromEntries(CATS.colors.items.map(c => [c[0], c[2]]));
+const kindOf = w => Object.keys(KIND_OF).find(k => KIND_OF[k].includes(w));
+const sentOpts = (right, wrongs) => shuffle([right, ...wrongs]).map(s => ({ html: `<span>${esc(s)}</span>`, cls: 'sentbtn', name: s, ok: s === right }));
+
+/* Find it! ⭐4–5 and Read it! ⭐4: riddles. ⭐4: 3 pictures from other topics · ⭐5: 4 pictures from the same topic */
+const riddleItems = keys => keys.flatMap(k => CATS[k] && !CATS[k].kind ? CATS[k].items.filter(it => RIDDLES[it[0]]).map(it => ({ k, it })) : []);
+function genRiddle(L, keys, Q, read) {
+  const pool = riddleItems(keys);
+  let ans; do { ans = pick(pool); } while (pool.length > 1 && Q.last === ans.it[0]); Q.last = ans.it[0];
+  const all = riddleItems(Object.keys(CATS)).filter(x => x.it[0] !== ans.it[0]);
+  const same = all.filter(x => x.k === ans.k), other = all.filter(x => x.k !== ans.k);
+  const n = read || L === 4 ? 3 : 4;
+  const dis = (!read && L >= 5 && same.length >= n - 1 ? shuffle(same) : shuffle(other)).slice(0, n - 1);
+  const clue = RIDDLES[ans.it[0]], that = thatIs(ans.k, ans.it);
+  const ask = ['jobs', 'family'].includes(ans.k) ? 'Who is it?' : ans.k === 'feelings' ? 'How does she feel?' : 'What is it?';
+  const opts = shuffle([ans, ...dis]).map(x => ({ html: `<span class="art">${art(x.k, x.it)}</span>`, name: x.it[0], it: x.it, k: x.k, ok: x === ans }));
+  if (read) return {
+    line: pick([`Read the clues. ${ask}`, 'Read it. Can you guess?']), text: 'Read and guess!', zh: '自己讀提示，猜猜是什麼',
+    stage: `<span class="riddle">${clue}</span>`, opts,
+    right: () => `${clue} ${pick(PRAISE)} ${that}`,
+    wrong: o => `${thatIs(o.k, o.it)} Read it again!`
+  };
+  const line = `${clue} ${ask}`;
+  return {
+    line, text: `Listen! ${ask}`, zh: '聽英文提示，猜猜是什麼', opts,
+    right: () => `${pick(PRAISE)} ${that}`,
+    wrong: (o, q) => `${thatIs(o.k, o.it)} ${q.tries > 1 ? 'Listen again. ' + line : 'Try again!'}`
+  };
+}
+/* Find it! colours ⭐4: "Find something red" · ⭐5: "Find the red fruit" */
+function genColorFind(L, Q) {
+  const words = Object.keys(COLOR_OF);
+  const descr = w => kindOf(w) ? `The ${w} is ${aw(COLOR_OF[w] + ' ' + kindOf(w))}.` : `The ${w} ${isAre(w)} ${COLOR_OF[w]}.`;
+  if (L === 4) {
+    const t = pickNew(words, Q), c = COLOR_OF[t], dis = [];
+    for (const w of shuffle(words)) if (COLOR_OF[w] !== c && !dis.some(d => COLOR_OF[d] === COLOR_OF[w])) { dis.push(w); if (dis.length === 3) break; }
+    const line = pick([`Find something ${c}!`, `Which one is ${c}?`]);
+    return {
+      line, zh: `找出${COLOR_ZH[c]}的東西`, opts: shuffle([t, ...dis]).map(w => ({ html: picOf(w), name: w, ok: w === t })),
+      right: () => `${pick(PRAISE)} The ${t} ${isAre(t)} ${c}.`,
+      wrong: (o, q) => `The ${o.name} ${isAre(o.name)} ${COLOR_OF[o.name]}. ${q.tries > 1 ? line : 'Try again!'}`
+    };
+  }
+  const t = pickNew(words.filter(kindOf), Q), c = COLOR_OF[t], g = kindOf(t);
+  const a = pick(words.filter(w => COLOR_OF[w] === c && kindOf(w) !== g));
+  const b = pick(words.filter(w => kindOf(w) === g && COLOR_OF[w] !== c));
+  const d = pick(words.filter(w => COLOR_OF[w] !== c && kindOf(w) !== g && w !== a && COLOR_OF[w] !== COLOR_OF[b]));
+  const line = `Find the ${c} ${g}!`;
+  return {
+    line, zh: `找出${COLOR_ZH[c]}的${KIND_ZH[g]}`,
+    opts: shuffle([...new Set([t, a, b, d].filter(Boolean))]).map(w => ({ html: picOf(w), name: w, ok: w === t })),
+    right: () => `${pick(PRAISE)} ${descr(t)}`,
+    wrong: (o, q) => `${descr(o.name)} ${q.tries > 1 ? line : 'Try again!'}`
+  };
+}
+/* Find it! numbers ⭐4: 11–20 (fifteen or fifty?) · ⭐5: 21–99 */
+function genNumFind(L, Q) {
+  let t; do { t = L === 4 ? 11 + rnd(10) : 21 + rnd(79); } while (t === Q.last); Q.last = t;
+  const near = L === 4
+    ? [t >= 13 && t <= 19 ? (t - 10) * 10 : null, t === 20 ? 12 : null, t - 1, t + 1, t - 2, t + 2].filter(v => v && v >= 11 && v <= (v % 10 ? 20 : 90))
+    : [t % 10 && Math.floor(t / 10) !== t % 10 ? (t % 10) * 10 + Math.floor(t / 10) : null, t % 10 ? t - t % 10 : t + 1, t + 10 <= 99 ? t + 10 : t - 10, t - 1, t + 1].filter(v => v && v >= 11 && v <= 99);
+  const set = new Set([t, ...near]);
+  while (set.size < 4) set.add(L === 4 ? 11 + rnd(10) : 21 + rnd(79));
+  const opts = shuffle([...set].slice(0, 4));
+  const line = pick([`Find ${numWord(t)}!`, `Where is number ${numWord(t)}?`]);
+  return {
+    line, zh: '聽英文，找出這個數字',
+    opts: opts.map(v => ({ html: `<span class="numtxt">${v}</span>`, name: numWord(v), aria: String(v), ok: v === t })),
+    right: () => `${pick(PRAISE)} ${cap(numWord(t))}!`,
+    wrong: (o, q) => `That's ${o.name}. ${q.tries > 1 ? line : 'Try again!'}`
+  };
+}
+/* ABC ⭐4: the missing vowel (c_t) */
+function genVowel(Q) {
+  const w = pickNew(VOWEL_WORDS, Q), i = w.search(/[aeiou]/), v = w[i];
+  const letters = shuffle([v, ...shuffle('aeiou'.split('').filter(x => x !== v)).slice(0, 3)]);
+  const shown = hide => `${w.slice(0, i)}${hide ? `<u>${v}</u>` : `<span style="color:var(--coral)">${v}</span>`}${w.slice(i + 1)}`;
+  return {
+    line: `${cap(w)}. What letter is missing?`, text: 'Which letter is missing?', zh: '看圖、聽單字：中間少了哪個字母？',
+    stage: `${picOf(w)}<span class="word">${shown(true)}</span>`, reveal: `${picOf(w)}<span class="word">${shown(false)}</span>`,
+    opts: letters.map(x => ({ html: `<span class="lettxt">${x}</span>`, name: x, aria: x, ok: x === v })),
+    right: () => `Yes! ${w.split('').map(LS).join(', ')}. ${cap(w)}!`,
+    wrong: o => `That's ${LS(o.name)}. ${cap(w)}. Try again!`
+  };
+}
+/* ABC ⭐5: spell the word, one letter at a time */
+function genSpell(Q) {
+  const w = pickNew(SPELL_WORDS, Q), letters = w.split('');
+  const extra = shuffle('abcdefghijklmnoprstuwy'.split('').filter(x => !w.includes(x))).slice(0, 2);
+  let pos = 0;
+  return {
+    line: `Spell ${w}. ${cap(w)}!`, text: 'Spell the word!', zh: '聽單字，按順序點字母拼出來', spell: true,
+    stage: `${picOf(w)}<span class="word spellw">${letters.map(() => '<i></i>').join('')}</span>`,
+    opts: shuffle([...letters, ...extra]).map(x => ({ html: `<span class="lettxt">${x}</span>`, name: x, aria: x })),
+    step(o, btn) {
+      if (o.name !== letters[pos]) return false;
+      btn.disabled = true; btn.classList.add('used');
+      const slot = document.querySelectorAll('#fStage .spellw i')[pos]; if (slot) slot.textContent = o.name;
+      pos++;
+      if (pos < letters.length) { say(LS(o.name), 1.1); return 'more'; }
+      return true;
+    },
+    right: () => `${letters.map(LS).join(', ')}. ${cap(w)}! ${pick(PRAISE)}`,
+    wrong: (o, q) => `That's ${LS(o.name)}. ${q.tries > 1 ? `Find ${LS(letters[pos])}.` : 'Try again!'}`
+  };
+}
+/* Read it! ⭐5: read a question, choose the right answer */
+const QA_NOUNS = ['animals', 'food', 'vehicles', 'school', 'toys', 'ocean', 'bugs'].flatMap(k => CATS[k] ? CATS[k].items.map(it => it[0]) : [])
+  .filter(w => !PLURAL.includes(w) && !['milk', 'bread', 'glue', 'paper', 'corn', 'ice cream'].includes(w));
+function clockSVG(h) {
+  const p = (deg, r) => [+(50 + r * Math.sin(deg * Math.PI / 180)).toFixed(1), +(50 - r * Math.cos(deg * Math.PI / 180)).toFixed(1)];
+  const ticks = Array.from({ length: 12 }, (_, i) => { const [a, b] = p(i * 30, 37), [c, d] = p(i * 30, 42); return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`; }).join('');
+  const [hx, hy] = p((h % 12) * 30, 22);
+  return `<svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#22354A" stroke-width="5"/>` +
+    `<g stroke="#22354A" stroke-width="3" stroke-linecap="round">${ticks}</g><g font-size="12" font-weight="700" fill="#22354A" text-anchor="middle" font-family="sans-serif">` +
+    `<text x="50" y="25">12</text><text x="80" y="54">3</text><text x="50" y="84">6</text><text x="20" y="54">9</text></g>` +
+    `<line x1="50" y1="50" x2="50" y2="14" stroke="#2F7BE8" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#E8382F" stroke-width="6.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4.5" fill="#22354A"/></svg>`;
+}
+const QA_GEN = [
+  () => { const [q, a, ...w] = pick(QA); return { q, a, w }; },
+  () => { const [q, a, ...w] = pick(QA); return { q, a, w }; },
+  () => { const [q, a, ...w] = pick(QA); return { q, a, w }; },
+  () => { const [x, y, z] = shuffle(QA_NOUNS); return { q: "What's this?", stage: picOf(x), a: `It's ${aw(x)}.`, w: [`It's ${aw(y)}.`, `It's ${aw(z)}.`] }; },
+  () => {
+    const [x, y] = shuffle(QA_NOUNS), same = Math.random() < 0.5, ask = same ? x : y;
+    return { q: `Is it ${aw(ask)}?`, stage: picOf(x), a: same ? 'Yes, it is.' : `No, it isn't. It's ${aw(x)}.`,
+      w: same ? ["No, it isn't.", 'Yes, I am.'] : ['Yes, it is.', `No, it isn't. It's ${aw(y)}.`] };
+  },
+  () => {
+    const x = pick(Object.keys(COLOR_OF).filter(w => !PLURAL.includes(w))), c = COLOR_OF[x];
+    const [o1, o2] = shuffle([...new Set(Object.values(COLOR_OF))].filter(v => v !== c));
+    return { q: 'What color is it?', stage: picOf(x), a: `It's ${c}.`, w: [`It's ${o1}.`, `It's ${o2}.`] };
+  },
+  () => {
+    const th = pick(COUNT_THINGS.filter(t => t[1] !== t[2])), k = 2 + rnd(6), [k2, k3] = shuffle([k - 1, k + 1, k + 2].filter(v => v >= 2));
+    return { q: `How many ${th[2]}?`, stage: `<span class="many">${wpic(th[1], th[0]).repeat(k)}</span>`,
+      a: `There are ${NUM20[k]} ${th[2]}.`, w: [`There are ${NUM20[k2]} ${th[2]}.`, `There are ${NUM20[k3]} ${th[2]}.`] };
+  },
+  () => {
+    const h = 1 + rnd(12), others = shuffle([...new Set([12, h % 12 + 1, (h + 5) % 12 + 1, (h + 8) % 12 + 1])].filter(v => v !== h)).slice(0, 2);
+    return { q: 'What time is it?', stage: `<span class="art">${clockSVG(h)}</span>`, a: `It's ${NUM20[h]} o'clock.`, w: others.map(v => `It's ${NUM20[v]} o'clock.`) };
+  },
+  () => {
+    const [x, y, z] = shuffle(['sunny', 'rainy', 'cloudy', 'snowy', 'windy', 'stormy']);
+    return { q: "How's the weather?", stage: picOf(x), a: `It's ${x}.`, w: [`It's ${y}.`, `It's ${z}.`] };
+  },
+  () => {
+    const [x, y, z] = shuffle(CATS.actions.items);
+    return { q: 'What is she doing?', stage: pic(x[0], x[1]), a: `She's ${x[3]}.`, w: [`She's ${y[3]}.`, `She's ${z[3]}.`] };
+  },
+  () => {
+    const ck = pick(['box', 'table']), C = PREP_CONT[ck], ob = pick(PREP_OBJ), [p, ...o] = shuffle(C.preps);
+    return { q: `Where is the ${ob[1]}?`, stage: `<span class="scene-big">${prepScene(ob, ck, p)}</span>`,
+      a: `It's ${p} the ${C.en}.`, w: o.slice(0, 2).map(x => `It's ${x} the ${C.en}.`) };
+  },
+  () => {
+    const ws = Object.keys(HE_SHE), x = pick(ws), pr = HE_SHE[x], P = cap(pr);
+    const opp = pick(ws.filter(w => HE_SHE[w] !== pr)), same = pick(ws.filter(w => HE_SHE[w] === pr && w !== x));
+    return { q: `Who is ${pr}?`, stage: picOf(x), a: `${P}'s my ${x}.`, w: [`${cap(HE_SHE[opp])}'s my ${opp}.`, `${P}'s my ${same}.`] };
+  },
+  () => {
+    const [f, g] = shuffle(['happy', 'sad', 'angry', 'scared', 'sleepy', 'sick']), yes = Math.random() < 0.5;
+    return { q: `Is she ${yes ? f : g}?`, stage: picOf(f), a: yes ? 'Yes, she is.' : `No, she isn't. She's ${f}.`,
+      w: yes ? ["No, she isn't.", 'Yes, I am.'] : ['Yes, she is.', `No, she isn't. She's ${g}.`] };
+  },
+  () => {
+    const [x, v, ok] = pick(CAN_DO);
+    return { q: `Can ${aw(x)} ${v}?`, stage: picOf(x), a: ok ? 'Yes, it can.' : "No, it can't.", w: ok ? ["No, it can't.", 'Yes, it is.'] : ['Yes, it can.', "No, it isn't."] };
+  }
+];
+function genQA(Q) {
+  let r; do { r = pick(QA_GEN)(); } while (r.q === Q.last && !r.stage); Q.last = r.q;
+  return {
+    line: r.q, text: r.q, zh: '讀一讀，選出正確的回答', stage: r.stage, list: true,
+    opts: sentOpts(r.a, r.w),
+    right: () => `${pick(PRAISE)} ${r.q} ${r.a}`,
+    wrong: o => `${o.name} Hmm, not this one. Try again!`
+  };
+}
+/* Where is it? ⭐4: read the sentence, find the picture · ⭐5: look at the picture, choose the sentence (adds "between") */
+function genPrepRead(Q) {
+  const ck = pick(['box', 'table']), C = PREP_CONT[ck], [ob, ob2] = shuffle(PREP_OBJ);
+  let t; do { t = pick(C.preps); } while (C.preps.length > 1 && t === Q.last); Q.last = t;
+  const p2 = pick(C.preps.filter(p => p !== t)), sent = `The ${ob[1]} is ${t} the ${C.en}.`;
+  const opts = shuffle([[ob, t], [ob, p2], [ob2, t], [ob2, p2]]);
+  return {
+    line: pick(['Read it! Which picture is it?', 'Read the sentence. Find the picture!']), text: sent, zh: '自己讀句子，找出對的圖',
+    opts: opts.map(([o, p]) => ({ html: prepScene(o, ck, p), cls: 'pscene', name: `${o[1]} ${p}`, aria: `${o[1]} ${p}`, ob: o, p, ok: o === ob && p === t })),
+    right: () => `${pick(PRAISE)} ${sent}`,
+    wrong: o => `That's the ${o.ob[1]} ${o.p} the ${C.en}. Read it again!`
+  };
+}
+function genPrepSent(Q) {
+  const [ob, ob2] = shuffle(PREP_OBJ), between = Math.random() < 0.35;
+  const ck = between ? 'boxes' : pick(['box', 'table']);
+  const place = (p, k) => p === 'between' ? 'between the boxes' : `${p} the ${PREP_CONT[k] ? PREP_CONT[k].en : 'box'}`;
+  const t = between ? 'between' : pick(PREP_CONT[ck].preps);
+  const pOther = between ? pick(['next to', 'in', 'on']) : pick([...PREP_CONT[ck].preps.filter(p => p !== t), 'between']);
+  const kOther = pOther === 'between' ? 'boxes' : between ? 'box' : ck;
+  const right = `The ${ob[1]} is ${place(t, ck)}.`;
+  return {
+    line: 'Look at the picture. Which sentence is right?', text: 'Which sentence is right?', zh: '看圖，選出正確的句子', list: true,
+    stage: `<span class="scene-big">${prepScene(ob, ck, t)}</span>`,
+    opts: sentOpts(right, [`The ${ob[1]} is ${place(pOther, kOther)}.`, `The ${ob2[1]} is ${place(t, ck)}.`]),
+    right: () => `${pick(PRAISE)} ${right}`,
+    wrong: o => `${o.name} Hmm, look again!`
+  };
+}
+/* Odd one out ⭐5: three things share something (can fly, have wheels…), one doesn't */
+function genOddProp() {
+  const P = pick(PROPS), same = shuffle(P.in).slice(0, 3), odd = pick(P.out);
+  return {
+    line: 'Which one is different? Think!', zh: '想一想：哪一個跟別人不一樣？（會飛？有輪子？什麼顏色？）',
+    opts: shuffle([...same.map(w => ({ w, ok: false })), { w: odd, ok: true }]).map(o => ({ ...o, html: picOf(o.w), name: o.w })),
+    right: () => `Yes! ${Aw(odd)} ${P.no}. The others ${P.they}.`,
+    wrong: o => `${Aw(o.w)} ${P.yes}. Look again!`
+  };
+}
 const QGEN = { find: genFind, prep: genPrep, abc: genAbc, read: genRead, odd: genOdd };
 
 /* ================= GAME: POP  (L1 colors · L2 capital letters · L3 small letters with look-alikes) ================= */
@@ -1205,6 +1631,15 @@ function startPop() {
     P.line = `Pop the ${target.key} balloons!`;
     $('#pPrompt').innerHTML = `Pop the <span style="color:${target.key === 'white' ? 'var(--ink-soft)' : target.color};text-shadow:0 2px 0 rgba(0,0,0,.12)">${target.key}</span> balloons!`;
     $('#pZh').textContent = `戳破「${target.zh}」的氣球`;
+  } else if (L >= 4) {                              // ⭐4 short look-alike words · ⭐5 sight words: hear it, find it
+    const prev = P && P.target && P.target.key, g = pick(L === 4 ? POP_WORDS : SIGHT_WORDS);
+    const t = pick(g.filter(w => w !== prev));
+    palette = [t, ...shuffle(g.filter(w => w !== t)).slice(0, 3)].map(k => ({ key: k, label: k }));
+    target = palette[0];
+    P = { mode: 'word', target, palette };
+    P.line = `Pop the word ${t}! ${t}.`;
+    $('#pPrompt').innerHTML = 'Pop the word you hear! <span aria-hidden="true">👂</span>';
+    $('#pZh').textContent = L === 4 ? '聽一聽，戳破聽到的那個字（按右上角可以再聽）' : '常見字：聽一聽，戳破聽到的那個字';
   } else {
     const low = L === 3;
     const t = pick('abcdefghijklmnoprstuwy'.split(''));
@@ -1218,7 +1653,7 @@ function startPop() {
     $('#pPrompt').innerHTML = `Pop the letter <span style="color:var(--coral)">${target.label}</span>!`;
     $('#pZh').textContent = low ? `戳破小寫的「${t}」` : `戳破字母「${target.label}」`;
   }
-  Object.assign(P, { got: 0, need: ROUND, miss: 0, balloons: [], lastSpawn: 0, spawned: 0, speed: L === 3 ? 1.25 : 1 });
+  Object.assign(P, { got: 0, need: ROUND, miss: 0, balloons: [], lastSpawn: 0, spawned: 0, speed: L === 3 ? 1.25 : L >= 4 ? 1.1 : 1 });
   dots($('#pDots'), P.need, 0);
   $('#pond').innerHTML = '';
   const n = NAV;
@@ -1235,7 +1670,7 @@ function startPop() {
 }
 function popSpawn() {
   const pond = $('#pond'), W0 = pond.clientWidth, H0 = pond.clientHeight;
-  const size = Math.max(70, Math.min(130, Math.min(W0, H0) * 0.2));
+  const size = Math.max(P.mode === 'word' ? 96 : 70, Math.min(130, Math.min(W0, H0) * 0.2));
   // every third balloon is guaranteed to be the target
   const e = (P.spawned % 3 === 0 || Math.random() < 0.3) ? P.target : pick(P.palette);
   P.spawned++;
@@ -1244,7 +1679,7 @@ function popSpawn() {
   b.type = 'button'; b.className = 'bubble' + (color === '#FFFFFF' ? ' white' : '');
   b.setAttribute('aria-label', (e.label || e.key) + ' balloon');
   b.style.setProperty('--c', color); b.style.setProperty('--s', size + 'px');
-  if (e.label) b.innerHTML = `<span class="lbl">${e.label}</span>`;
+  if (e.label) b.innerHTML = `<span class="lbl"${e.label.length > 1 ? ` style="font-size:calc(var(--s)*${[0, .5, .4, .31, .26][e.label.length] || .22})"` : ''}>${e.label}</span>`;
   const ball = { el: b, e, x: Math.random() * Math.max(1, W0 - size), y: H0 + 10, speed: P.speed * H0 / (9000 + Math.random() * 3000), sway: Math.random() * 6.28, dead: false };
   b.addEventListener('pointerdown', ev => { ev.preventDefault(); popHit(ball); });
   b.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); popHit(ball); } });
@@ -1262,7 +1697,7 @@ function popTick(now, dt) {
   });
   P.balloons = P.balloons.filter(b => !b.dead);
 }
-const popName = e => P.mode === 'color' ? e.key : LS(e.key);
+const popName = e => P.mode === 'letter' ? LS(e.key) : e.key;
 async function popHit(ball) {
   if (ball.dead || P.got >= P.need) return;
   const n = NAV;
@@ -1280,7 +1715,7 @@ async function popHit(ball) {
   } else {
     P.miss++;
     fx(ball.el, 'wiggle'); Sfx.bad();
-    say(`That's ${popName(ball.e)}. Pop ${popName(P.target)}!`);
+    say(P.mode === 'word' ? `That one says ${ball.e.key}. Pop ${P.target.key}!` : `That's ${popName(ball.e)}. Pop ${popName(P.target)}!`);
   }
 }
 $('#pSay').addEventListener('click', () => { if (P) say(P.line, 0.85); });
@@ -1290,44 +1725,51 @@ let M = null;
 function startMemo() {
   show('memo');
   const L = lvl('memo'); lvlBadge('#mLvl', 'memo');
-  const words = L === 3, pairs = L === 1 ? 3 : L === 2 ? 6 : 4;
-  const cat = pick(['animals', 'food', 'vehicles', 'clothes', 'animals', ...['ocean', 'bugs', 'toys'].filter(k => CATS[k])]);
-  const pool = CATS[cat].items.filter(it => !words || it[0].length <= 7);
-  const chosen = shuffle(pool).slice(0, pairs);
-  const deck = shuffle([...chosen.map(it => ({ it, word: false })), ...chosen.map(it => ({ it, word: words }))]);
+  // ⭐1 3 pairs · ⭐2 6 pairs · ⭐3 picture ↔ word, 4 pairs · ⭐4 picture ↔ word, 6 pairs · ⭐5 opposites (big ↔ small)
+  const opp = L >= 5, words = L === 3 || L === 4, pairs = L === 1 ? 3 : L === 3 ? 4 : 6;
+  const txt = s => `<span class="wtxt">${s}</span>`;
+  let deck;
+  if (opp) {
+    deck = shuffle(OPPOSITES).slice(0, pairs).flatMap(([a, b], i) => [{ key: i, html: txt(a), say: a, pair: [a, b] }, { key: i, html: txt(b), say: b, pair: [a, b] }]);
+  } else {
+    const cat = pick(['animals', 'food', 'vehicles', 'clothes', 'animals', ...['ocean', 'bugs', 'toys'].filter(k => CATS[k])]);
+    const pool = CATS[cat].items.filter(it => !words || it[0].length <= 7);
+    deck = shuffle(pool).slice(0, pairs).flatMap((it, i) => [{ key: i, html: wpic(it[0], it[1]), say: it[0] }, { key: i, html: words ? txt(it[0]) : wpic(it[0], it[1]), say: it[0] }]);
+  }
+  deck = shuffle(deck);
   M = { open: [], done: 0, pairs, miss: 0, lock: false };
   const total = deck.length, portrait = window.innerHeight > window.innerWidth;
   const board = $('#board'); board.innerHTML = '';
   board.style.setProperty('--cols', portrait && total > 6 ? (total === 8 ? 2 : 3) : (total <= 6 ? 3 : 4));
   board.style.setProperty('--mf', total > 8 ? '9vmin' : '12vmin');
-  $('#mPrompt').textContent = words ? 'Match the picture and the word!' : 'Find the pairs!';
-  $('#mZh').textContent = words ? '把圖片和英文字配成一對' : '翻兩張一樣的牌';
+  $('#mPrompt').textContent = opp ? 'Find the opposites!' : words ? 'Match the picture and the word!' : 'Find the pairs!';
+  $('#mZh').textContent = opp ? '找出意思相反的兩個字，例如 big 和 small' : words ? '把圖片和英文字配成一對' : '翻兩張一樣的牌';
   dots($('#mDots'), pairs, 0);
   deck.forEach(card => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'mcard'; b.setAttribute('aria-label', '翻牌');
-    b.innerHTML = `<div class="in"><div class="b"></div><div class="f">${card.word ? `<span class="wtxt">${card.it[0]}</span>` : wpic(card.it[0], card.it[1])}</div></div>`;
-    b.addEventListener('click', () => memoFlip(b, card.it));
+    b.innerHTML = `<div class="in"><div class="b"></div><div class="f">${card.html}</div></div>`;
+    b.addEventListener('click', () => memoFlip(b, card));
     board.appendChild(b);
   });
-  say(words ? 'Match the picture and the word!' : 'Find the pairs!');
+  say(opp ? 'Find the opposites! Big and small!' : words ? 'Match the picture and the word!' : 'Find the pairs!');
 }
 async function memoFlip(card, it) {
   if (M.lock || card.classList.contains('up')) return;
   const n = NAV;
-  card.classList.add('up'); card.setAttribute('aria-label', it[0]);
-  Sfx.flip(); say(cap(it[0]) + '.');
+  card.classList.add('up'); card.setAttribute('aria-label', it.say);
+  Sfx.flip(); say(cap(it.say) + '.');
   M.open.push({ card, it });
   if (M.open.length < 2) return;
   M.lock = true;
   const [a, b] = M.open; M.open = [];
   await wait(700);
   if (n !== NAV) return;
-  if (a.it === b.it) {
+  if (a.it.key === b.it.key) {
     a.card.classList.add('done'); b.card.classList.add('done');
     fx(a.card, 'bounce'); fx(b.card, 'bounce'); Sfx.good();
     M.done++; dots($('#mDots'), M.pairs, M.done);
-    await say(`${cap(it[0])} and ${it[0]}! ${pick(PRAISE)}`);
+    await say(it.pair ? `${cap(it.pair[0])} and ${it.pair[1]}! They are opposites. ${pick(PRAISE)}` : `${cap(it.say)} and ${it.say}! ${pick(PRAISE)}`);
     if (n !== NAV) return;
     M.lock = false;
     if (M.done >= M.pairs) {
@@ -1356,9 +1798,25 @@ function startCount() {
 function countNext() {
   const L = lvl('count'), thing = pick(COUNT_THINGS);
   const pl = k => k === 1 ? thing[1] : thing[2];
-  const tray = $('#cTray'), spans = k => Array.from({ length: k }, () => `<span>${wpic(thing[1], thing[0])}</span>`).join('');
-  let k, line, zh;
-  if (L === 3 && Math.random() < 0.7) {
+  const tray = $('#cTray'), spans = (k, cls = '') => Array.from({ length: k }, () => `<span${cls ? ` class="${cls}"` : ''}>${wpic(thing[1], thing[0])}</span>`).join('');
+  let k, line, zh, rightLine = null, ten = false, lo = 1, hi = 10;
+  tray.classList.remove('teens');
+  if (L === 4 && Math.random() < 0.7) {            // ⭐4: take away
+    const a = 3 + rnd(7), b = 1 + rnd(a - 1); k = a - b;
+    line = `${cap(NUMW[a])} ${pl(a)}. Take away ${NUMW[b]}. How many are left?`;
+    zh = `${a} 個${thing[3]}，拿走 ${b} 個，還剩幾個？`;
+    rightLine = `${cap(NUMW[a])} take away ${NUMW[b]} is ${NUMW[k]}!`;
+    tray.style.setProperty('--cs', a > 6 ? 'min(9vmin,9vh)' : 'min(12vmin,12vh)');
+    tray.innerHTML = spans(k) + spans(b, 'gone');
+  } else if (L >= 5) {                              // ⭐5: 11–20, a full ten-frame plus some more
+    k = 11 + rnd(10); ten = true; lo = 11; hi = 20;
+    if (k === C.last) k = k === 20 ? 19 : k + 1;
+    line = `How many ${thing[2]}? Count by ten!`;
+    zh = `有幾個${thing[3]}？框框裡是 10 個`;
+    tray.classList.add('teens');
+    tray.style.setProperty('--cs', 'min(6.4vmin,6.4vh)');
+    tray.innerHTML = `<div class="tf ten">${spans(10)}</div><div class="tf">${spans(k - 10)}</div>`;
+  } else if ((L === 3 || L === 4) && Math.random() < 0.7) {
     const a = 1 + rnd(4), b = 1 + rnd(3); k = a + b;
     line = `${cap(NUMW[a])} ${pl(a)} and ${NUMW[b]} more. How many ${thing[2]}?`;
     zh = `${a} 個${thing[3]}，再加 ${b} 個，一共有幾個？`;
@@ -1373,14 +1831,14 @@ function countNext() {
     tray.innerHTML = spans(k);
   }
   C.last = k;
-  C.cur = { k, thing, line, tries: 0 };
+  C.cur = { k, thing, line, tries: 0, rightLine, ten };
   C.busy = false;
   $('#cPrompt').textContent = line;
   $('#cZh').textContent = zh;
   dots($('#cDots'), ROUND, C.q);
   const nums = new Set([k]);
-  const lo = Math.max(1, k - 2), hi = Math.min(10, k + 2);
-  while (nums.size < 3) nums.add(lo + rnd(hi - lo + 1));
+  const a = Math.max(lo, k - 2), b = Math.min(hi, k + 2);
+  while (nums.size < 3) nums.add(a + rnd(b - a + 1));
   const row = $('#cChoices'); row.innerHTML = '';
   shuffle([...nums]).forEach(v => {
     const b = document.createElement('button');
@@ -1392,12 +1850,18 @@ function countNext() {
   say(line);
 }
 async function countAloud(upto, n) {
-  const spans = [...document.querySelectorAll('#cTray span')];
-  for (let i = 0; i < upto; i++) {
+  const spans = [...document.querySelectorAll('#cTray span:not(.gone)')], tenBox = document.querySelector('#cTray .ten');
+  const clear = () => { spans.forEach(s => s.classList.remove('lit')); if (tenBox) tenBox.classList.remove('lit'); };
+  let i = 0;
+  if (C.cur.ten && tenBox) {                       // a full ten-frame counts as "ten" in one go
+    clear(); tenBox.classList.add('lit'); Sfx.tap();
+    await say('Ten!', 1.1); i = 10;
+  }
+  for (; i < upto; i++) {
     if (n !== NAV) return;
-    spans.forEach(s => s.classList.remove('lit'));
+    clear();
     spans[i].classList.add('lit'); Sfx.tap();
-    await say(cap(NUMW[i + 1]) + '!', 1.1);
+    await say(cap(numWord(i + 1)) + '!', 1.1);
   }
 }
 async function countTap(btn, v) {
@@ -1410,17 +1874,17 @@ async function countTap(btn, v) {
     await countAloud(k, n);
     if (n !== NAV) return;
     C.q++; dots($('#cDots'), ROUND, C.q); confetti(14);
-    await say(`${cap(NUMW[k])} ${k === 1 ? thing[1] : thing[2]}! ${pick(PRAISE)}`);
+    await say(C.cur.rightLine ? `${C.cur.rightLine} ${pick(PRAISE)}` : `${cap(numWord(k))} ${k === 1 ? thing[1] : thing[2]}! ${pick(PRAISE)}`);
     await wait(300);
     if (n !== NAV) return;
     C.q >= ROUND ? reward(startCount, roundDone('count', C.good, ROUND), 'count') : countNext();
   } else {
     C.cur.tries++;
     fx(btn, 'wiggle'); Sfx.bad();
-    await say(`That's ${NUMW[v]}. Let's count together!`);
+    await say(`That's ${numWord(v)}. Let's count together!`);
     await countAloud(k, n);
     if (n !== NAV) return;
-    document.querySelectorAll('#cTray span').forEach(s => s.classList.remove('lit'));
+    document.querySelectorAll('#cTray span, #cTray .ten').forEach(s => s.classList.remove('lit'));
     C.busy = false;
   }
 }
@@ -1919,15 +2383,15 @@ function fillVoices() {
 onVoices = () => { fillVoices(); $('#noVoice').hidden = !(Speech.ok === false || Speech.voices.length === 0) || !voicesSettled; };
 function lvlInfo() {
   const names = { find: '找一找', prep: '在哪裡', pop: '戳氣球', abc: 'ABC', read: '認讀', odd: '哪個不一樣', memo: '翻翻牌', count: '數一數' };
-  $('#lvlInfo').textContent = settings.level === 'auto'
-    ? '目前等級：' + Object.keys(names).map(k => `${names[k]} ${'⭐'.repeat(levels[k] || 1)}`).join('、') + '。一輪 5 題答對 4 題以上會升級，錯 3 題以上會降級。'
-    : '所有遊戲固定在這個難度。';
+  $('#lvlInfo').textContent = '⭐～⭐⭐⭐ 幼兒園，⭐⭐⭐⭐ 小學低年級，⭐⭐⭐⭐⭐ 小學中高年級。' + (settings.level === 'auto'
+    ? '目前等級：' + Object.keys(names).map(k => `${names[k]} ${'⭐'.repeat(levels[k] || 1)}`).join('、') + '。一輪 5 題答對 4 題以上會升級（升到 ⭐⭐⭐⭐ 以上要全對），錯 3 題以上會降級。'
+    : '所有遊戲固定在這個難度。');
 }
 function openParent() {
   Speech.stop();
   fillVoices();
   seg($('#setRate'), 'rate', [[0.7, '很慢'], [0.85, '慢一點'], [1, '正常']], () => say('Hello! I am a cat.'));
-  seg($('#setLevel'), 'level', [['auto', '自動'], [1, '⭐ 簡單'], [2, '⭐⭐ 中等'], [3, '⭐⭐⭐ 挑戰']], () => { lvlInfo(); renderHome(); });
+  seg($('#setLevel'), 'level', [['auto', '自動'], [1, '⭐'], [2, '⭐⭐'], [3, '⭐⭐⭐'], [4, '⭐⭐⭐⭐'], [5, '⭐⭐⭐⭐⭐']], () => { lvlInfo(); renderHome(); });
   lvlInfo();
   seg($('#setZh'), 'zh', [[true, '顯示'], [false, '隱藏']], setZh);
   $('#ov-parent').hidden = false;
