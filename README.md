@@ -2,7 +2,7 @@
 
 給 3–12 歲小朋友玩的英文遊戲，從幼兒園玩到小學，打開網頁就能玩，不用安裝。
 
-**遊戲**：單字卡、Find it! 聽音找圖、Where is it? 介係詞、Pop! 戳氣球、ABC 開頭音、Read it! 認讀、Odd one out、Memory 翻翻牌、Count 數數與加減，以及開口說的 Say it!、Talk 和 Story time 故事繪本。除了單字卡和故事繪本，每個遊戲都有五段難度（⭐～⭐⭐⭐⭐⭐），會依孩子的表現自動升降；升到 ⭐⭐⭐⭐ 以上要一輪全對。
+**遊戲**：單字卡、Find it! 聽音找圖、Where is it? 介係詞、Pop! 戳氣球、ABC 開頭音、Read it! 認讀、Odd one out、Memory 翻翻牌、Count 數數與加減，開口說的 Say it!、Talk、Story time 故事繪本，以及 Coloring 著色畫畫。除了單字卡、故事繪本和著色，每個遊戲都有五段難度（⭐～⭐⭐⭐⭐⭐），會依孩子的表現自動升降；升到 ⭐⭐⭐⭐ 以上要一輪全對。
 
 | 遊戲 | ⭐⭐⭐⭐ 小學低年級 | ⭐⭐⭐⭐⭐ 小學中高年級 |
 |---|---|---|
@@ -26,7 +26,17 @@
 - 「▶ 自動唸」會一頁一頁唸下去，自動翻頁，適合睡前聽。
 - 左右滑動圖片也可以翻頁。讀完一本可以拿金幣：只聽得 5 個，每頁都自己唸最多得 10 個。
 
-故事文字在 `assets/stories/*.json`，插圖在 `assets/stories/<id>/`（照 `故事繪本交辦手冊.md` 交給 AI 代理畫），`tools/finalize_stories.py` 負責轉檔，預覽頁是 `tools/preview.html?view=stories`。新增一本故事的步驟：寫好 JSON、加進 `index.json`、畫好圖，再執行 `python build.py`。
+故事文字在 `assets/stories/*.json`，插圖在 `assets/stories/<id>/`（照 `故事繪本交辦手冊.md` 交給 AI 代理畫），`tools/finalize_stories.py` 負責轉檔，預覽頁是 `tools/preview.html?view=stories`。新增一本故事的步驟：寫好 JSON、加進 `index.json`、畫好圖，執行 `python tools/make_lineart.py <故事 id>` 做出著色線稿，再執行 `python build.py`。
+
+**Coloring 著色畫畫**：5 本故事書的 63 張插圖都做成了線稿，可以著色；也可以拿一張白紙自由畫。
+- 顏料桶：點一塊空白，就會塗滿那一塊。畫筆有細、中、粗三種。
+- 27 種顏色（包含彩虹），點顏色會唸出英文名稱，例如 light blue、dark green。
+- 顏料不會蓋掉用畫筆畫的線，所以在白紙上可以先畫一個圈圈，再把顏色倒進去。用顏料桶點畫筆的線，可以替線換顏色。
+- ↩ 回上一步；🗑 全部清掉（清掉後也可以按 ↩ 拿回來）。
+- 每一筆都會自動存檔，「我的畫」裡可以接著畫，最多保留 40 張。
+- 一張圖第一次按 ✓ 畫好了，可以拿 5–10 個金幣。
+
+線稿由 `tools/make_lineart.py` 從 `assets-src/stories/` 的原圖產生，放在 `assets/coloring/`。這個工具需要 numpy、scipy 和 Pillow。
 
 ## 使用方式
 
@@ -47,5 +57,5 @@
 - `assets/_template/` 是參考資料，由 `node tools/make_templates.mjs` 從 `index.html` 產生（改了單字或衣服後重跑一次）。
 - `python tools/check_assets.py` 檢查交件；`python -m http.server 8000` 後開 `http://localhost:8000/tools/preview.html` 預覽。
 - `python tools/finalize_words.py` 把 `assets-src/words/` 的原圖去背、置中、轉成 `assets/words/*.webp`（需要 Pillow）。
-- 接進遊戲：`python build.py` 會把 `assets/clothes`（衣服 SVG）、`assets/packs`（新主題）和 `assets/stories`（故事文字）寫進 `index.html` 的 `@assets:` 區塊，並把 `assets/words`、`assets/ui`、`assets/stories` 的圖複製到 `docs/assets/`。新增或修改素材後重跑一次就好；`@assets:` 區塊不要手改。
+- 接進遊戲：`python build.py` 會把 `assets/clothes`（衣服 SVG）、`assets/packs`（新主題）和 `assets/stories`（故事文字）寫進 `index.html` 的 `@assets:` 區塊，並把 `assets/words`、`assets/ui`、`assets/stories`、`assets/coloring` 的圖複製到 `docs/assets/`。新增或修改素材後重跑一次就好；`@assets:` 區塊不要手改。
 - 遊戲裡用相對路徑 `assets/words/<slug>.webp` 載入圖片；某張圖不存在或載入失敗時會自動顯示原本的 emoji。

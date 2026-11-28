@@ -9,6 +9,7 @@ Before that it syncs the drawn assets into the game:
   assets/words/*.webp, assets/ui/*.webp -> list of available pictures (PICS, UI_PICS); files copied to docs/assets/
   assets/packs/*.json                   -> extra word topics (PACKS)
   assets/stories/<id>.json              -> Story time text (STORIES); pictures copied to docs/assets/stories/
+  assets/coloring/<id>/*.webp           -> Coloring pages (line art from tools/make_lineart.py); copied to docs/assets/coloring/
 The generated parts of index.html sit between "@assets:" / "@end:" markers; never edit them by hand.
 
 Run:  python build.py
@@ -97,19 +98,24 @@ def story_ids() -> list:
 
 
 def stories_block() -> str:
-    """Story text for Story time; the pictures stay files (assets/stories/<id>/cover.webp, p01.webp …)."""
+    """Story text for Story time; the pictures stay files (assets/stories/<id>/cover.webp, p01.webp …).
+    ln:1 marks a page that also has a coloring page (assets/coloring/<id>/p01.webp …)."""
     books = []
     for sid in story_ids():
         st = json.loads((A / "stories" / f"{sid}.json").read_text(encoding="utf-8"))
         folder = A / "stories" / sid
+        lines = A / "coloring" / sid
         pages = []
         for i, p in enumerate(st["pages"], 1):
             e = {"text": p["text"], "zh": p["zh"]}
             if (folder / f"p{i:02d}.webp").exists():
                 e["pic"] = 1
+            if (lines / f"p{i:02d}.webp").exists():
+                e["ln"] = 1
             pages.append(e)
         books.append({"id": sid, "en": st["en"], "zh": st["zh"], "level": st.get("level", 1),
-                      "cover": int((folder / "cover.webp").exists()), "pages": pages})
+                      "cover": int((folder / "cover.webp").exists()),
+                      "coverLn": int((lines / "cover.webp").exists()), "pages": pages})
     rows = ",\n  ".join(js(b) for b in books)
     return f"const STORIES = [\n  {rows}\n];"
 
@@ -148,9 +154,11 @@ def main() -> None:
     n = sum(copy_dir(A / d, ROOT / "docs" / "assets" / d) for d in ("words", "ui"))
     ids = story_ids()
     n += sum(copy_dir(A / "stories" / s, ROOT / "docs" / "assets" / "stories" / s) for s in ids if (A / "stories" / s).is_dir())
-    for old in (ROOT / "docs" / "assets" / "stories").glob("*"):
-        if old.is_dir() and old.name not in ids:
-            shutil.rmtree(old)
+    n += sum(copy_dir(A / "coloring" / s, ROOT / "docs" / "assets" / "coloring" / s) for s in ids if (A / "coloring" / s).is_dir())
+    for kind in ("stories", "coloring"):
+        for old in (ROOT / "docs" / "assets" / kind).glob("*"):
+            if old.is_dir() and old.name not in ids:
+                shutil.rmtree(old)
     print(f"built docs/index.html and 英文小島.html ({n} pictures in docs/assets)")
 
 
